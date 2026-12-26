@@ -26,7 +26,7 @@ function Map() {
         referrerPolicy="strict-origin-when-cross-origin"
         sandbox="allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox"
         onLoad={() => setLoaded(true)}
-        className={cn("size-full border-0 transition-opacity duration-500", loaded ? "opacity-100" : "opacity-0")}
+        className={cn("size-full border-0 transition-opacity duration-500 dark:hue-rotate-180 dark:invert-[.9]", loaded ? "opacity-100" : "opacity-0")}
       />
     </div>
   );

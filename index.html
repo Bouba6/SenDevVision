@@ -9,9 +9,11 @@
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
   <link rel="alternate icon" href="/favicon.ico" sizes="any" />
   <link rel="apple-touch-icon" href="/apple-touch-icon-180.png" />
+  <script src="/boot.js"></script>
   <style>
     /* Shown only until React mounts and replaces the content of #root. */
     .boot { position: fixed; inset: 0; display: grid; place-items: center; background: #fff; }
+    [data-mode="dark"] .boot { background: #080d1a; }
     .boot img { width: 56px; height: 56px; animation: boot 1.4s ease-in-out infinite; }
     @keyframes boot { 50% { opacity: .35; } }
     @media (prefers-reduced-motion: reduce) { .boot img { animation: none; } }

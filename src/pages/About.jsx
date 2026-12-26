@@ -26,7 +26,7 @@ export default function AboutPage() {
         <TeamGrid />
       </section>
 
-      <section className="section-y on-ink bg-ink text-white">
+      <section className="section-y on-ink bg-navy text-white">
         <div className="shell grid items-center gap-x-8 gap-y-14 lg:grid-cols-12">
           <div className="lg:col-span-7">
             <h2 className="text-lead text-emerald">Notre vision</h2>

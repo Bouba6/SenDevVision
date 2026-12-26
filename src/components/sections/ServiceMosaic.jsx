@@ -71,7 +71,7 @@ export function ServiceMosaic({ active }) {
       viewBox="0 0 764 632"
       role="img"
       aria-label="Illustration : une boutique en ligne, une application de paiement, un assistant IA, un déploiement cloud et un système connecté"
-      className="block h-auto w-full select-none overflow-visible"
+      className="art block h-auto w-full select-none overflow-visible"
     >
       {rows.map(({ ground, fill, accent, Scene }, index) => (
         <g key={accent} transform={`translate(0 ${index * ROW})`}>

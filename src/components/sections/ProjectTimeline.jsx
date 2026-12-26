@@ -14,7 +14,7 @@ const percent = (weeks) => `${(weeks / TOTAL) * 100}%`;
 export function ProjectTimeline() {
   const reduced = useReducedMotion();
   return (
-    <section className="on-ink section-y bg-ink text-white">
+    <section className="on-ink section-y bg-navy text-white">
       <div className="shell">
         <SectionHeader title="De l'idée au lancement" inverse>
           Cinq phases, un calendrier clair. Voici le temps que prend chacune, à l'échelle.

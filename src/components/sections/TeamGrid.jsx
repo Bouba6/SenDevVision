@@ -87,7 +87,7 @@ export function TeamGrid() {
         <li>
           <Link
             to="/contact"
-            className="on-ink group flex aspect-[4/5] flex-col justify-between rounded-br-[clamp(3rem,8vw,7rem)] bg-ink p-5 text-white transition-colors duration-200 hover:bg-ink-raised sm:p-7"
+            className="on-ink group flex aspect-[4/5] flex-col justify-between rounded-br-[clamp(3rem,8vw,7rem)] bg-navy p-5 text-white transition-colors duration-200 hover:bg-navy-raised sm:p-7"
           >
             <span className="vee size-6 sm:size-9" aria-hidden="true" />
             <span className="text-lg font-semibold leading-snug sm:text-heading">

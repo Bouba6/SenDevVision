@@ -167,7 +167,7 @@ const scenes = { "dev-web": Website, "ui-ux": MobileApp, branding: ConnectedSyst
 export function ServiceScene({ id, className }) {
   const Scene = scenes[id];
   return (
-    <svg viewBox="0 0 640 440" aria-hidden="true" className={cn("block h-auto w-full select-none", className)}>
+    <svg viewBox="0 0 640 440" aria-hidden="true" className={cn("art block h-auto w-full select-none", className)}>
       <Scene />
     </svg>
   );

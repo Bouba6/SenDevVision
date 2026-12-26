@@ -81,7 +81,7 @@ function CurvedCard({ content, angle, y = 0, width, height, className }) {
           <div className={cn("absolute top-0 overflow-hidden rounded-l-[0.3em] rounded-r-[3em]", className)} style={face(index)}>{content}</div>
         </div>
         <div className="absolute overflow-hidden backface-hidden" style={{ ...place, transform: `${turn} rotateY(180deg)` }}>
-          <div className="absolute top-0 rounded-l-[3em] rounded-r-[0.3em] bg-[#34425f]" style={face(count - 1 - index)} />
+          <div className="absolute top-0 rounded-l-[3em] rounded-r-[0.3em] bg-[color-mix(in_oklab,var(--color-navy-raised),white_14%)]" style={face(count - 1 - index)} />
         </div>
       </div>
     );

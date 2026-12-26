@@ -2,8 +2,12 @@ import { useEffect, useState } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { Menu, X } from "lucide-react";
 import logo from "@/assets/brand/sdv-horizontal-color.svg";
+import logoReversed from "@/assets/brand/sdv-horizontal-reversed.svg";
+import { Garland } from "@/components/theme/Garland";
+import { ThemeMenu } from "@/components/theme/ThemeMenu";
 import { Button } from "@/components/ui/Button";
 import { contact, navItems } from "@/data/site";
+import { useTheme } from "@/lib/theme";
 import { cn } from "@/lib/utils";
 
 const isCurrent = (pathname, to) =>
@@ -13,6 +17,7 @@ const isCurrent = (pathname, to) =>
 
 export function Header() {
   const { pathname } = useLocation();
+  const { theme } = useTheme();
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
 
@@ -39,15 +44,12 @@ export function Header() {
   }, [open]);
 
   return (
-    <header
-      className={cn(
-        "sticky top-0 z-40 border-b bg-paper transition-colors duration-200",
-        scrolled || open ? "border-line" : "border-transparent"
-      )}
-    >
-      <div className="shell flex h-[72px] items-center justify-between gap-6">
-        <Link to="/accueil" onClick={() => setOpen(false)} aria-label="SenDevVision, accueil" className="shrink-0">
-          <img src={logo} alt="" width="217" height="32" className="h-7 w-auto lg:h-8" />
+    <header className="sticky top-0 z-40">
+      <Garland id={theme.id} hidden={scrolled || open || (theme.opening && isCurrent(pathname, "/accueil"))} />
+      <div className={cn("border-b bg-paper transition-colors duration-200", scrolled || open ? "border-line" : "border-transparent")}>
+      <div className="shell flex h-[72px] items-center gap-6 md:gap-4 lg:gap-6">
+        <Link to="/accueil" onClick={() => setOpen(false)} aria-label="SenDevVision, accueil" className="mr-auto shrink-0">
+          <img src={theme.mode === "dark" ? logoReversed : logo} alt="" width="217" height="32" className="h-7 w-auto lg:h-8" />
         </Link>
 
         <nav aria-label="Navigation principale" className="hidden h-full items-center gap-7 md:flex lg:gap-9">
@@ -77,6 +79,8 @@ export function Header() {
           <Button to="/contact" className="ml-1 min-h-11 max-lg:hidden">Démarrer un projet</Button>
         </nav>
 
+        <ThemeMenu onOpen={() => setOpen(false)} className="max-md:-mr-6" />
+
         <button
           type="button"
           onClick={() => setOpen((value) => !value)}
@@ -87,6 +91,7 @@ export function Header() {
         >
           {open ? <X className="size-6" /> : <Menu className="size-6" />}
         </button>
+      </div>
       </div>
 
       {open && (

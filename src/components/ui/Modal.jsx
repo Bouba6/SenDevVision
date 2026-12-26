@@ -58,7 +58,7 @@ function Dialog({ onClose, labelledBy, onKeyDown, children }) {
   return (
     <div className="fixed inset-0 z-50 flex items-end justify-center sm:items-center sm:p-6" onKeyDown={handleKeyDown}>
       <motion.div
-        className="absolute inset-0 bg-ink/60"
+        className="absolute inset-0 bg-black/65"
         onClick={onClose}
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}

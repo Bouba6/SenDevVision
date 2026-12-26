@@ -84,5 +84,5 @@ const scenes = [Analysis, Design, Development, Launch];
 
 export function MethodScene({ step, className }) {
   const Scene = scenes[step];
-  return <svg viewBox="0 0 320 222" aria-hidden="true" className={cn("block h-auto", className)}><Scene /></svg>;
+  return <svg viewBox="0 0 320 222" aria-hidden="true" className={cn("art block h-auto", className)}><Scene /></svg>;
 }

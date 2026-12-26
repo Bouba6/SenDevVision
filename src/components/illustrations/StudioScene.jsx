@@ -80,7 +80,7 @@ const scenes = [Strategy, Build, Partnership];
 /* Fills a 68:46 frame, meant to be clipped by `form-a`. */
 export function StudioScene({ index }) {
   const Scene = scenes[index];
-  return <svg viewBox="0 0 680 460" preserveAspectRatio="xMidYMid slice" aria-hidden="true" className="size-full"><Scene /></svg>;
+  return <svg viewBox="0 0 680 460" preserveAspectRatio="xMidYMid slice" aria-hidden="true" className="art size-full"><Scene /></svg>;
 }
 
 /* Seven people, side by side: the team born at school. */
@@ -121,5 +121,5 @@ const about = { histoire: Story, mission: Mission };
 export function AboutScene({ id, className }) {
   const Scene = about[id];
   if (!Scene) return null;
-  return <svg viewBox="0 0 560 280" aria-hidden="true" className={cn("block h-auto w-full", className)}><Scene /></svg>;
+  return <svg viewBox="0 0 560 280" aria-hidden="true" className={cn("art block h-auto w-full", className)}><Scene /></svg>;
 }

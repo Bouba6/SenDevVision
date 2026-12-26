@@ -1,11 +1,16 @@
-import { useEffect, useRef } from "react";
+import { lazy, Suspense, useEffect, useRef } from "react";
 import { Outlet, useLocation } from "react-router-dom";
+import { useTheme } from "@/lib/theme";
 import { cn } from "@/lib/utils";
 import { ShapeDefs } from "@/components/ui/Shapes";
 import { Footer } from "./Footer";
 import { Header } from "./Header";
 
+/* Loaded only with a festive theme. */
+const FestiveSky = lazy(() => import("@/components/theme/FestiveSky"));
+
 export function Layout() {
+  const { theme } = useTheme();
   const { pathname } = useLocation();
   const initialPath = useRef(pathname);
   const navigated = useRef(false);
@@ -19,17 +24,18 @@ export function Layout() {
 
   return (
     <div className="flex min-h-dvh flex-col">
+      {theme.festive && <Suspense fallback={null}><FestiveSky key={theme.id} /></Suspense>}
       <ShapeDefs />
       {/* A button, not an anchor: the hash belongs to the router. */}
       <button
         type="button"
         onClick={skipToContent}
-        className="fixed left-4 top-0 z-50 -translate-y-full bg-ink px-5 py-3 font-medium text-white focus:translate-y-4"
+        className="fixed left-4 top-0 z-50 -translate-y-full bg-navy px-5 py-3 font-medium text-white focus:translate-y-4"
       >
         Aller au contenu
       </button>
       <Header />
-      <main id="contenu" tabIndex={-1} key={pathname} className={cn("flex-1 outline-none", navigated.current && "page-in")}>
+      <main id="contenu" tabIndex={-1} key={pathname} className={cn("flex-1 outline-none", navigated.current && "page-in", theme.festive && "max-lg:[&>:is(section,div):first-of-type]:border-t-[1.25rem] max-lg:[&>:is(section,div):first-of-type]:border-transparent")}>
         <Outlet />
       </main>
       <Footer />

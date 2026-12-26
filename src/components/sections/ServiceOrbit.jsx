@@ -31,11 +31,11 @@ const Pin = () => (
 
 /* For each service: its icon, then the picture that follows it on the ring. */
 const looks = {
-  "dev-web": [Globe2D, Shirt, "bg-mint"],
-  "ui-ux": [Mobile, Pin, "bg-emerald"],
-  branding: [Box, Card, "bg-haze"],
-  "data-ia": [Model, Chart, "bg-white"],
-  cloud: [CloudIcon, () => <Check x={4} y={4} size={52} fill={WHITE} />, "bg-emerald"],
+  "dev-web": [Globe2D, Shirt, "on-light bg-mint"],
+  "ui-ux": [Mobile, Pin, "on-light bg-emerald"],
+  branding: [Box, Card, "on-light bg-haze"],
+  "data-ia": [Model, Chart, "on-light bg-white"],
+  cloud: [CloudIcon, () => <Check x={4} y={4} size={52} fill={WHITE} />, "on-light bg-emerald"],
 };
 
 const Picture = ({ of: Item, className }) => (
@@ -51,7 +51,7 @@ const cards = services.flatMap(({ id, title }, index) => {
       angle: index * gap,
       width: 14.4,
       height: 6,
-      className: "bg-white text-ink",
+      className: "on-light bg-white",
       content: (
         <div className="flex h-full items-center gap-[0.9em] pl-[1.1em] pr-[1.2em]">
           <Picture of={icon} className="size-[3em] shrink-0" />
@@ -77,7 +77,7 @@ export function ServiceOrbit() {
       <OrbitCards cards={cards}>
         <div className="pointer-events-none relative size-[29em]">
           {/* Solid, so that the cards disappear behind the globe. The inset matches the canvas margin around the sphere. */}
-          <div className="absolute inset-[3.7%] rounded-full bg-ink-raised" />
+          <div className="absolute inset-[3.7%] rounded-full bg-navy-raised" />
           <div className="absolute inset-0">
             <Suspense fallback={null}>
               <Globe label="Globe terrestre centré sur Dakar, entouré de nos services" home={dakar} routes={routes} focus={dakar} />

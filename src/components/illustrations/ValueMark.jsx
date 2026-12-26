@@ -65,5 +65,5 @@ const marks = {
 };
 
 export function ValueMark({ name, className }) {
-  return <svg viewBox="0 0 96 96" aria-hidden="true" className={cn("block", className)}>{marks[name]}</svg>;
+  return <svg viewBox="0 0 96 96" aria-hidden="true" className={cn("art block", className)}>{marks[name]}</svg>;
 }

@@ -10,7 +10,7 @@ const linkClasses = "inline-block py-1.5 text-slate-inverse transition-colors du
 export function Footer() {
   const reduced = useReducedMotion();
   return (
-    <footer className="on-ink bg-ink text-white">
+    <footer className="on-ink bg-navy text-white">
       <div className="shell grid gap-x-8 gap-y-12 py-16 sm:grid-cols-2 lg:grid-cols-12 lg:py-20">
         <div className="sm:col-span-2 lg:col-span-5">
           <p className="max-w-md text-[clamp(1.5rem,1.2rem+1.1vw,2.125rem)] font-semibold leading-tight tracking-tight">

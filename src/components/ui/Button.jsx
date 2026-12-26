@@ -8,8 +8,8 @@ const base =
   "active:scale-[0.98] disabled:opacity-60 disabled:active:scale-100";
 
 const variants = {
-  primary: "bg-ink text-white hover:bg-ink-raised",
-  accent: "bg-emerald text-ink hover:bg-mint",
+  primary: "bg-action text-on-action hover:bg-action-hover",
+  accent: "bg-emerald text-on-accent hover:bg-accent-soft",
   outline: "border border-line-strong text-ink hover:border-ink hover:bg-mist",
   "outline-dark": "border border-ink/40 text-ink hover:border-ink hover:bg-ink/5",
 };

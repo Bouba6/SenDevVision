@@ -30,7 +30,7 @@ export function ServiceShowcase({ detailed = false }) {
               )}
               <span className="mt-7 inline-flex items-center gap-4 font-medium">
                 Découvrir ce service
-                <span className="grid size-11 place-items-center rounded-l-[4px] rounded-r-full bg-mint transition-colors duration-200 group-hover:bg-emerald">
+                <span className="grid size-11 place-items-center rounded-l-[4px] rounded-r-full bg-mint transition-colors duration-200 group-hover:bg-emerald group-hover:text-on-accent">
                   <ArrowRight className="size-5" aria-hidden="true" />
                 </span>
               </span>

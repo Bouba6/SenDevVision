@@ -6,15 +6,25 @@
    Everything derives from the logo: navy + emerald, half-round ends,
    a constant 2:1 diagonal cut, and an even gap between shapes.
    ------------------------------------------------------------------ */
+@custom-variant dark (&:where([data-mode="dark"], [data-mode="dark"] *));
+
 @theme {
   --font-sans: "Host Grotesk Variable", ui-sans-serif, system-ui, sans-serif;
 
   /* Brand */
-  --color-ink: #0b1530;
-  --color-ink-raised: #18233f;
+  --color-ink: #0b1530; /* text */
   --color-emerald: #10b981;
   --color-emerald-deep: #047857; /* emerald for text on light surfaces */
   --color-mint: #c4efdf;
+
+  /* Roles. `ink` is the text color and flips in dark themes; these do not follow it. */
+  --color-navy: #0b1530; /* dark bands */
+  --color-navy-raised: #18233f;
+  --color-action: #0b1530; /* main button */
+  --color-action-hover: #18233f;
+  --color-on-action: #ffffff;
+  --color-on-accent: #0b1530; /* text on emerald */
+  --color-accent-soft: #c4efdf;
 
   /* Neutrals, tinted from the navy */
   --color-paper: #ffffff;
@@ -49,9 +59,169 @@
   --ease-brand: cubic-bezier(0.22, 0.8, 0.24, 1);
 }
 
+/* ------------------------------------------------------------------
+   Themes. The dark base comes first, then what each theme changes.
+   List and dates: src/lib/theme.js
+   ------------------------------------------------------------------ */
+[data-mode="dark"] {
+  color-scheme: dark;
+  --color-paper: #080d1a;
+  --color-ink: #eef2f9;
+  --color-navy: #101a33;
+  --color-navy-raised: #1d2a4b;
+  --color-mist: #0f1729;
+  --color-haze: #1c2844;
+  --color-line: #232f4a;
+  --color-line-strong: #6b7890;
+  --color-line-inverse: #2f3d60;
+  --color-slate: #aab5c9;
+  --color-emerald-deep: #34d399;
+  --color-mint: #14392f;
+  --color-danger: #fb8a80;
+  --color-action: var(--color-emerald);
+  --color-action-hover: #34d399;
+  --color-on-action: #08101f;
+  --shadow-float: 0 1px 2px rgb(0 0 0 / 0.4), 0 16px 40px -8px rgb(0 0 0 / 0.7);
+  --art-ink: #2e3f69;
+}
+[data-theme="noel"] {
+  --color-paper: #071512;
+  --color-navy: #0d241d;
+  --color-navy-raised: #17372d;
+  --color-mist: #0b1d18;
+  --color-haze: #17332a;
+  --color-line: #1e3b32;
+  --color-line-inverse: #29493f;
+  --color-slate: #a9c0b7;
+  --color-slate-inverse: #a9c0b7;
+  --vee: #e5484d;
+  --art-ink: #1f4639;
+}
+[data-theme="nouvel-an"] {
+  --color-paper: #0c0a12;
+  --color-navy: #17131f;
+  --color-navy-raised: #272034;
+  --color-mist: #131019;
+  --color-haze: #272134;
+  --color-line: #2d2739;
+  --color-line-inverse: #3a3249;
+  --color-slate: #b8b2c4;
+  --color-slate-inverse: #b8b2c4;
+  --color-emerald: #e8b949;
+  --color-emerald-deep: #f0c75e;
+  --color-mint: #3a2f16;
+  --color-action-hover: #f4d27c;
+  --color-accent-soft: #f7e6b5;
+  --art-ink: #3b3254;
+  --art-mint: #f5e4b8;
+  --art-emerald-deep: #7d5a00;
+}
+[data-theme="korite"] {
+  --color-paper: #090d22;
+  --color-navy: #111738;
+  --color-navy-raised: #202856;
+  --color-mist: #0f1430;
+  --color-haze: #212954;
+  --color-line: #28315c;
+  --color-line-inverse: #353f70;
+  --color-slate: #adb4d2;
+  --color-slate-inverse: #adb4d2;
+  --vee: #f0c75e;
+  --art-ink: #303b77;
+}
+[data-theme="independance"] {
+  --color-emerald: #16a65d;
+  --color-emerald-deep: #00703a;
+  --color-mint: #fbf3a6;
+  --color-accent-soft: #fbf3a6;
+  --vee: #e31b23;
+  --art-mint: #fbf3a6;
+}
+[data-theme="magal"] {
+  --color-paper: #fdfbf6;
+  --color-ink: #0b2f33;
+  --color-navy: #0b3b3f;
+  --color-navy-raised: #15504f;
+  --color-line-inverse: #24605f;
+  --color-slate-inverse: #b9d0cc;
+  --color-slate: #4b6466;
+  --color-mist: #f5f0e4;
+  --color-haze: #e9e1cd;
+  --color-line: #e5dcc8;
+  --color-mint: #cfe9dd;
+  --color-action: #0b3b3f;
+  --color-action-hover: #15504f;
+  --vee: #d2a03a;
+  --light-ink: #0b2f33;
+}
+[data-theme="octobre-rose"] {
+  --color-ink: #2f0c20;
+  --color-navy: #4a1030;
+  --color-navy-raised: #641c44;
+  --color-line-inverse: #74305a;
+  --color-slate-inverse: #e3bfd0;
+  --color-slate: #6d5061;
+  --color-mist: #fdf3f7;
+  --color-haze: #f3dfe8;
+  --color-line: #f0dbe5;
+  --color-emerald: #f0709f;
+  --color-emerald-deep: #b3245f;
+  --color-on-accent: #2f0c20;
+  --color-accent-soft: #fbd9e6;
+  --color-mint: #fbd0e0;
+  --color-action: #4a1030;
+  --color-action-hover: #641c44;
+  --art-mint: #fbd0e0;
+  --art-emerald-deep: #b3245f;
+  --light-ink: #2f0c20;
+}
+[data-theme="lions"] {
+  --color-ink: #06301b;
+  --color-navy: #00592d;
+  --color-navy-raised: #006e39;
+  --color-line-inverse: #218050;
+  --color-slate-inverse: #cfe5d8;
+  --color-slate: #48634f;
+  --color-mist: #f3f8f1;
+  --color-haze: #dcebdc;
+  --color-line: #d8e6d9;
+  --color-emerald: #f9d71c;
+  --color-emerald-deep: #00753a;
+  --color-on-accent: #06301b;
+  --color-accent-soft: #fff0a0;
+  --color-mint: #bfe6c9;
+  --color-action: #00592d;
+  --color-action-hover: #006e39;
+  --art-mint: #bfe6c9;
+  --art-emerald-deep: #00753a;
+  --vee: #e31b23;
+  --light-ink: #06301b;
+}
+
+/* Light surfaces and drawings inside a dark theme go back to the light palette. */
+.on-light,
+[data-mode="dark"] .art {
+  --color-ink: var(--light-ink, #0b1530);
+  --color-paper: #ffffff;
+  --color-mist: #f3f6f9;
+  --color-haze: #dbe4ee;
+  --color-line-strong: #8791a5;
+  --color-slate: #55617a;
+  --color-emerald-deep: var(--art-emerald-deep, #047857);
+  --color-mint: var(--art-mint, #c4efdf);
+  --color-action: var(--light-ink, #0b1530);
+  --color-action-hover: #18233f;
+  --color-on-action: #ffffff;
+  color: var(--color-ink);
+}
+[data-mode="dark"] .art {
+  --color-ink: var(--art-ink);
+  --color-haze: #c9d4e3;
+}
+
 @layer base {
+  :root:not([data-mode="dark"]) { color-scheme: light; }
   html {
-    color-scheme: light;
     -webkit-text-size-adjust: 100%;
   }
   body {
@@ -92,7 +262,7 @@
   flex: none;
   width: 0.625rem;
   height: 0.625rem;
-  background: var(--color-emerald);
+  background: var(--vee, var(--color-emerald));
   clip-path: polygon(0 0, 100% 0, 50% 100%);
 }
 
@@ -128,6 +298,23 @@
 @keyframes slide-from-right { from { transform: translateX(36px); } }
 @keyframes phrase-in { from { opacity: 0; transform: translateY(0.35em); } }
 @keyframes pop-in { from { opacity: 0; transform: translateY(-6px); } }
+
+/* Celebrations */
+@keyframes glow { 50% { opacity: 0.35; } }
+@keyframes sway { from { transform: rotate(-5deg); } to { transform: rotate(5deg); } }
+@keyframes drive { from { transform: translateX(-14rem); } to { transform: translateX(100vw); } }
+@keyframes bounce-road { 50% { transform: translateY(-1.5px); } }
+@keyframes scroll-dot { 0% { transform: translateY(0); opacity: 1; } 45% { transform: translateY(14px); opacity: 0; } 46% { transform: translateY(-14px); opacity: 0; } 80%, 100% { transform: translateY(0); opacity: 1; } }
+@keyframes wheel { to { transform: rotate(360deg); } }
+.glow { animation: glow 2.4s ease-in-out infinite; }
+.sway { animation: sway 2.6s ease-in-out infinite alternate; transform-box: fill-box; transform-origin: 50% 0; }
+.drive { animation: drive 24s linear infinite; }
+.bounce-road { animation: bounce-road 0.5s ease-in-out infinite; }
+.scroll-dot { animation: scroll-dot 2.2s ease-in-out infinite; }
+.wheel { animation: wheel 1.2s linear infinite; transform-box: fill-box; transform-origin: center; }
+[data-still] :is(.scroll-dot, .glow, .sway, .bounce-road, .wheel, .drive) { animation: none; }
+[data-still] .drive { transform: translateX(calc(100vw - 14rem)); }
+@media (prefers-reduced-motion: reduce) { .drive { animation: none; transform: translateX(calc(100vw - 14rem)); } }
 
 .data-flow { animation: data-flow 2.4s linear infinite; }
 .map-ring { animation: map-ring 3s ease-out infinite; }

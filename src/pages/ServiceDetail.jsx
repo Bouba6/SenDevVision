@@ -87,7 +87,7 @@ export default function ServiceDetailPage() {
 
   return (
     <>
-      <section className="on-ink bg-ink text-white">
+      <section className="on-ink bg-navy text-white">
         <div className="shell pb-16 pt-8 lg:pb-24 lg:pt-12">
           <Link to="/services" className="inline-flex items-center gap-2.5 py-2 text-slate-inverse transition-colors hover:text-white">
             <ArrowLeft className="size-4" /> Tous les services
