@@ -1,10 +1,10 @@
 import { Button, TextLink } from "@/components/ui/Button";
 import { SectionHeader } from "@/components/ui/SectionHeader";
 import { CallToAction } from "@/components/sections/CallToAction";
-import { DakarGlobe } from "@/components/sections/DakarGlobe";
 import { ProjectTimeline } from "@/components/sections/ProjectTimeline";
 import { ServiceShowcase } from "@/components/sections/ServiceShowcase";
 import { ValueMark } from "@/components/illustrations/ValueMark";
+import { ServiceOrbit } from "@/components/sections/ServiceOrbit";
 import { ServiceMosaic } from "@/components/sections/ServiceMosaic";
 import { addedValues, heroPhrases } from "@/data/content";
 import { useCycle, usePageTitle } from "@/lib/hooks";
@@ -41,21 +41,18 @@ function Hero() {
 
 function WhyUs() {
   return (
-    <section className="section-y bg-mist">
-      <div className="shell grid items-center gap-x-16 gap-y-12 lg:grid-cols-2">
-        <DakarGlobe />
+    <section className="on-ink section-y overflow-hidden bg-ink text-white">
+      <div className="shell grid gap-x-16 gap-y-6 lg:grid-cols-2">
+        <h2 className="text-title">Portés par une vision, guidés par l'impact</h2>
         <div>
-          <h2 className="text-title">Portés par une vision, guidés par l'impact</h2>
-          <p className="mt-6 text-lead text-slate">
+          <p className="text-lead text-slate-inverse">
             Nous combinons expertise technique, créativité débordante et passion authentique pour transformer
             vos idées en réalités exceptionnelles.
           </p>
-          <p className="mt-4 text-lead text-slate">
-            Chaque projet est une nouvelle aventure où nous investissons notre savoir-faire pour dépasser vos attentes.
-          </p>
-          <TextLink to="/apropos" className="mt-8 inline-block">Rencontrer l'équipe</TextLink>
+          <TextLink to="/apropos" className="mt-6 inline-block">Rencontrer l'équipe</TextLink>
         </div>
       </div>
+      <div className="mt-8 lg:mt-10"><ServiceOrbit /></div>
     </section>
   );
 }
