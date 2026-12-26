@@ -306,6 +306,8 @@
 @keyframes bounce-road { 50% { transform: translateY(-1.5px); } }
 @keyframes scroll-dot { 0% { transform: translateY(0); opacity: 1; } 45% { transform: translateY(14px); opacity: 0; } 46% { transform: translateY(-14px); opacity: 0; } 80%, 100% { transform: translateY(0); opacity: 1; } }
 @keyframes wheel { to { transform: rotate(360deg); } }
+/* Hidden behind the opening: no need to draw it, nor to keep it in graphics memory. */
+[data-opening] .festive-sky { display: none; }
 .glow { animation: glow 2.4s ease-in-out infinite; }
 .sway { animation: sway 2.6s ease-in-out infinite alternate; transform-box: fill-box; transform-origin: 50% 0; }
 .drive { animation: drive 24s linear infinite; }

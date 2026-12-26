@@ -15,6 +15,7 @@ export function OrbitCards({ cards, children, duration = 60, className }) {
   const grabbed = useRef(null);
   const hovered = useRef(false);
   const visible = useInView(root);
+  const near = useInView(root, { margin: "300px 0px" });
   const still = useReducedMotion();
   const angle = useMotionValue(0);
   const transform = useMotionTemplate`rotateY(${angle}deg)`;
@@ -46,8 +47,9 @@ export function OrbitCards({ cards, children, duration = 60, className }) {
       >
         <div className="absolute inset-0 transform-3d">
           <div className="absolute inset-0 grid place-items-center">{children}</div>
+          {/* Far from the screen it is not drawn: its many strips would fill the graphics memory. */}
           {/* Tilted so that the near side passes low, under the middle of what it circles. */}
-          <div aria-hidden="true" className="absolute left-1/2 top-[18.5em] transform-3d" style={{ transform: "rotateX(-15deg) rotateZ(-3deg)" }}>
+          <div aria-hidden="true" className={cn("absolute left-1/2 top-[18.5em] transform-3d", !near && "hidden")} style={{ transform: "rotateX(-15deg) rotateZ(-3deg)" }}>
             <div
               className="absolute rounded-full border border-current opacity-25"
               style={{ width: `${radius * 2}em`, height: `${radius * 2}em`, left: `${-radius}em`, top: `${-radius}em`, transform: "rotateX(90deg)" }}

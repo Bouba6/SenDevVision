@@ -1,8 +1,8 @@
 import { useReducedMotion } from "framer-motion";
 import { useEffect, useRef, } from "react";
 
-/** Sizes a canvas for sharp pixels and draws it every frame, only while it is on screen. */
-export function useCanvas(canvas, draw) {
+/** Sizes a canvas for sharp pixels and draws it every frame, only while it is on screen. A lower `sharpness` saves graphics memory. */
+export function useCanvas(canvas, draw, sharpness = 2) {
   const latest = useRef(draw);
   latest.current = draw;
   const still = useReducedMotion() ?? false;
@@ -32,7 +32,7 @@ export function useCanvas(canvas, draw) {
       frame = requestAnimationFrame(loop);
     };
     const resize = new ResizeObserver(() => {
-      const ratio = Math.min(devicePixelRatio, 2);
+      const ratio = Math.min(devicePixelRatio, sharpness);
       element.width = element.clientWidth * ratio;
       element.height = element.clientHeight * ratio;
       context.setTransform(ratio, 0, 0, ratio, 0, 0);
@@ -64,5 +64,5 @@ export function useCanvas(canvas, draw) {
       window.removeEventListener("pointermove", onMove);
       document.removeEventListener("pointerleave", onLeave);
     };
-  }, [canvas, still]);
+  }, [canvas, still, sharpness]);
 }

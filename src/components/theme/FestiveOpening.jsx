@@ -5,7 +5,9 @@ import santaHat from "@/assets/brand/santa-hat.svg";
 import partyHat from "@/assets/brand/party-hat.svg";
 import { SantaHatLogo } from "@/components/effects/SantaHatLogo";
 import { useTheme } from "@/lib/theme";
-import { NewYearCity } from "./NewYearCity";
+import noelLandscape from "@/assets/festive/noel-landscape.svg";
+import newYearCity from "@/assets/festive/new-year-city.svg";
+import { Backdrop, Fireworks } from "./Backdrop";
 
 /* The original logo, untouched. A canvas only needs to be told its size. */
 const logo = `data:image/svg+xml,${encodeURIComponent(symbol.replace("<svg ", '<svg width="1040" height="1040" '))}`;
@@ -13,38 +15,10 @@ const logo = `data:image/svg+xml,${encodeURIComponent(symbol.replace("<svg ", '<
 /* The drooping end of the Santa hat, as fractions of the drawing: it swings on its own. */
 const tail = [[0.655, 0.375], [0.79, 0.2], [0.995, 0.2], [0.995, 0.74], [0.742, 0.74], [0.742, 0.54], [0.705, 0.42]];
 
-const Pine = ({ x, y, size, fill }) => (
-  <path transform={`translate(${x} ${y}) scale(${size})`} d="M0 -100L22 -62H12L32 -32H18L40 0H5V12H-5V0H-40L-18 -32H-32L-12 -62H-22Z" fill={fill} />
-);
-
-function Landscape() {
-  return (
-    <svg viewBox="0 0 1600 900" preserveAspectRatio="xMidYMax slice" aria-hidden="true" className="absolute inset-0 size-full">
-      <defs>
-        <linearGradient id="noel-sky" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" stopColor="#071512" />
-          <stop offset=".75" stopColor="#14493b" />
-        </linearGradient>
-        <linearGradient id="noel-snow" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" stopColor="#5f9484" />
-          <stop offset=".45" stopColor="#2a5d4e" />
-          <stop offset="1" stopColor="#071512" />
-        </linearGradient>
-      </defs>
-      <path d="M0 0H1600V900H0Z" fill="url(#noel-sky)" />
-      <path d="M0 610C220 530 420 590 640 570C900 545 1120 500 1600 600V900H0Z" fill="#103a2f" />
-      {[[90, 600, 0.9], [190, 588, 1.25], [300, 590, 0.8], [1250, 566, 0.9], [1360, 580, 1.35], [1480, 594, 1]].map(([x, y, size]) => (
-        <Pine key={x} x={x} y={y} size={size} fill="#0c2d25" />
-      ))}
-      <path d="M0 690C300 610 520 680 800 672C1100 662 1320 610 1600 690V900H0Z" fill="url(#noel-snow)" />
-    </svg>
-  );
-}
-
 /* What changes from one celebration to the other. Positions are fractions of the logo. */
 const looks = {
   noel: {
-    Backdrop: Landscape,
+    backdrop: noelLandscape,
     alt: "Logo SenDevVision coiffé d'un bonnet de Noël",
     action: "Lancer le bonnet",
     far: "#0f3a2f",
@@ -52,7 +26,8 @@ const looks = {
     ground: { groundLight: "rgb(214 234 227)", groundShade: "rgb(104 156 140)" },
   },
   "nouvel-an": {
-    Backdrop: NewYearCity,
+    backdrop: newYearCity,
+    fireworks: true,
     alt: "Logo SenDevVision coiffé d'un chapeau de fête doré",
     action: "Lancer le chapeau",
     far: "#2c2244",
@@ -83,7 +58,7 @@ function triangleIn(width, height) {
 
 function Scene({ onEnter, still }) {
   const { greeting, theme } = useTheme();
-  const { Backdrop, alt, action, hat, ground } = looks[theme.id];
+  const { backdrop, fireworks, alt, action, hat, ground } = looks[theme.id];
   const api = useRef(null);
   const timers = useRef([]);
   useEffect(() => () => timers.current.forEach(clearTimeout), []);
@@ -95,8 +70,9 @@ function Scene({ onEnter, still }) {
 
   return (
     <>
-      <div data-zoom className="absolute inset-0 origin-top-left will-change-transform">
-        <Backdrop still={still} />
+      <div data-zoom className="absolute inset-0 origin-top-left">
+        <Backdrop src={backdrop} />
+        {fireworks && !still && <Fireworks />}
         <SantaHatLogo
           className="!absolute inset-0"
           src={logo}
@@ -168,9 +144,13 @@ function MovingOpening({ far, children }) {
     const progress = Math.min(1, Math.max(0, scroll / runway.current.offsetHeight));
     const done = progress >= 0.86;
     section.style.display = done ? "none" : "";
+    document.documentElement.toggleAttribute("data-opening", !done);
     const content = inside.lastElementChild;
     const [paper, tint] = inside.children;
-    paper.style.opacity = 1 - ease(progress, 0.88, 1);
+    /* Under a solid emerald nothing else shows, so nothing else is drawn. */
+    const covered = progress <= 0.3;
+    paper.style.opacity = covered ? 0 : 1 - ease(progress, 0.88, 1);
+    content.style.opacity = covered ? 0 : "";
     tint.style.opacity = 1 - ease(progress, 0.3, 0.66);
     inside.style.opacity = ease(progress, 0.04, 0.2);
     inside.style.pointerEvents = progress > 0.6 ? "" : "none";
@@ -193,7 +173,9 @@ function MovingOpening({ far, children }) {
     const [x, y] = [center[0] + (width / 2 - center[0]) * slide, center[1] + (height / 2 - center[1]) * slide];
     const scene = section.querySelector("[data-zoom]");
     /* Gone before the enlarged drawing gets blurry: only the triangle is left. */
-    scene.style.opacity = 1 - ease(progress, 0.22, 0.44);
+    const faded = ease(progress, 0.22, 0.44);
+    scene.style.opacity = 1 - faded;
+    scene.style.visibility = faded === 1 ? "hidden" : "";
     scene.style.transform = `translate(${x - center[0] * zoom}px, ${y - center[1] * zoom}px) scale(${zoom})`;
     inside.style.clipPath = `polygon(${points.map(([px, py]) => `${x + (px - center[0]) * zoom}px ${y + (py - center[1]) * zoom}px`).join(", ")})`;
     const words = section.querySelector("[data-words]");
@@ -213,6 +195,7 @@ function MovingOpening({ far, children }) {
     window.addEventListener("touchstart", stop, { passive: true });
     return () => {
       stop();
+      document.documentElement.removeAttribute("data-opening");
       window.removeEventListener("resize", update);
       window.removeEventListener("wheel", stop);
       window.removeEventListener("touchstart", stop);

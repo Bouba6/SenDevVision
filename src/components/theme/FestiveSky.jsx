@@ -178,7 +178,7 @@ export default function FestiveSky() {
       context.restore();
     }
     if (theme.id === "nouvel-an" && animated) drawFireworks(show.current, { context, width, height, delta, time });
-  });
+  }, 1.5);
 
-  return <canvas ref={canvas} aria-hidden="true" className="pointer-events-none fixed inset-0 -z-10 size-full" />;
+  return <canvas ref={canvas} aria-hidden="true" className="festive-sky pointer-events-none fixed inset-0 -z-10 size-full" />;
 }

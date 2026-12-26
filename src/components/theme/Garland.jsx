@@ -100,8 +100,8 @@ export function Garland({ id, hidden }) {
     <div
       aria-hidden="true"
       className={cn(
-        "pointer-events-none absolute inset-x-0 top-full -z-10 flex overflow-hidden transition-transform duration-500 ease-brand",
-        hidden && "-translate-y-full"
+        "pointer-events-none absolute inset-x-0 top-full -z-10 flex overflow-hidden transition-[translate,visibility] duration-500 ease-brand",
+        hidden && "invisible -translate-y-full [&_*]:animate-none!"
       )}
     >
       {Array.from({ length: 14 }, (_, index) => (
