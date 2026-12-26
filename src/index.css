@@ -6,7 +6,6 @@
    Everything derives from the logo: navy + emerald, half-round ends,
    a constant 2:1 diagonal cut, and an even gap between shapes.
    ------------------------------------------------------------------ */
-@custom-variant low (@media (max-height: 480px) and (orientation: landscape));
 @custom-variant dark (&:where([data-mode="dark"], [data-mode="dark"] *));
 
 @theme {

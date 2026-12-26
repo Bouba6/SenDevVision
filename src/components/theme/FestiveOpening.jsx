@@ -1,12 +1,14 @@
 import { useEffect, useRef } from "react";
+import { animate, useMotionValueEvent, useScroll, useSpring } from "framer-motion";
 import symbol from "@/assets/brand/sdv-symbol-reversed.svg?raw";
 import santaHat from "@/assets/brand/santa-hat.svg";
 import partyHat from "@/assets/brand/party-hat.svg";
+import ramHorns from "@/assets/brand/ram-horns.svg";
 import { SantaHatLogo } from "@/components/effects/SantaHatLogo";
 import { useTheme } from "@/lib/theme";
-import { ease, HEADER, stage, useRunway } from "./useRunway";
 import noelLandscape from "@/assets/festive/noel-landscape.svg";
 import newYearCity from "@/assets/festive/new-year-city.svg";
+import eidNight from "@/assets/festive/eid-night.svg";
 import { Backdrop, Fireworks } from "./Backdrop";
 
 /* The original logo, untouched. A canvas only needs to be told its size. */
@@ -15,7 +17,7 @@ const logo = `data:image/svg+xml,${encodeURIComponent(symbol.replace("<svg ", '<
 /* The drooping end of the Santa hat, as fractions of the drawing: it swings on its own. */
 const tail = [[0.655, 0.375], [0.79, 0.2], [0.995, 0.2], [0.995, 0.74], [0.742, 0.74], [0.742, 0.54], [0.705, 0.42]];
 
-/* What changes from one celebration to the other. Positions are fractions of the logo. */
+/* What changes from one celebration to the other. Positions are fractions of the logo. `stays`: thrown only by the visitor. */
 const looks = {
   noel: {
     backdrop: noelLandscape,
@@ -34,10 +36,26 @@ const looks = {
     hat: { hat: partyHat, hatWidth: 0.56, hatX: 0.42, hatY: 0.055, hatRotate: -9, hatAnchor: [0.5, 0.95], snow: 0 },
     ground: { groundLight: "rgb(226 214 240)", groundShade: "rgb(140 120 170)" },
   },
+  aid: {
+    backdrop: eidNight,
+    alt: "Logo SenDevVision portant des cornes de bélier",
+    action: "Lancer les cornes",
+    stays: true,
+    far: "#17493a",
+    hat: { hat: ramHorns, hatWidth: 1.673, hatX: 0.5, hatY: 0.022, hatRotate: 0, hatAnchor: [0.5, 0.4853], snow: 0 },
+    ground: { groundLight: "rgb(238 214 160)", groundShade: "rgb(150 148 104)" },
+  },
 };
 
 const LOGO_SIZE = 0.32;
 const LOGO_BASE = 0.8;
+const HEADER = 72;
+
+/* 0 before `from`, 1 after `to`, eased in between. */
+const ease = (value, from, to) => {
+  const t = Math.min(1, Math.max(0, (value - from) / (to - from)));
+  return t * t * (3 - 2 * t);
+};
 
 /* Where the logo's emerald triangle stands on screen. Same placement as SantaHatLogo; the drawing is 104 units wide. */
 function triangleIn(width, height) {
@@ -51,14 +69,15 @@ function triangleIn(width, height) {
 
 function Scene({ onEnter, still }) {
   const { greeting, theme } = useTheme();
-  const { backdrop, fireworks, alt, action, hat, ground } = looks[theme.id];
+  const { backdrop, fireworks, alt, action, stays, hat, ground } = looks[theme.id];
   const api = useRef(null);
   const timers = useRef([]);
   useEffect(() => () => timers.current.forEach(clearTimeout), []);
 
   /* Shows once that the hat is alive, then leaves it to the visitor. */
   const wake = () => {
-    timers.current = [setTimeout(() => api.current?.tip(), 2300), setTimeout(() => api.current?.toss(), 4300)];
+    timers.current = [setTimeout(() => api.current?.tip(), 2300)];
+    if (!stays) timers.current.push(setTimeout(() => api.current?.toss(), 4300));
   };
 
   return (
@@ -103,6 +122,8 @@ function Scene({ onEnter, still }) {
   );
 }
 
+const stage = "h-[calc(100svh-72px)] min-h-[32rem]";
+
 /* Without motion: the opening, then the page below it. */
 function StillOpening({ children }) {
   const section = useRef(null);
@@ -125,6 +146,9 @@ function MovingOpening({ far, children }) {
   const opening = useRef(null);
   const page = useRef(null);
   const runway = useRef(null);
+  const glide = useRef(null);
+  const { scrollY } = useScroll();
+  const smooth = useSpring(scrollY, { stiffness: 170, damping: 30, mass: 0.35 });
 
   const render = (scroll) => {
     const [section, inside] = [opening.current, page.current];
@@ -173,13 +197,37 @@ function MovingOpening({ far, children }) {
     words.style.visibility = gone === 1 ? "hidden" : "";
   };
 
-  const enter = useRunway(runway, render);
+  useMotionValueEvent(smooth, "change", render);
+  useEffect(() => {
+    const update = () => render(smooth.get());
+    const stop = () => glide.current?.stop();
+    update();
+    window.addEventListener("resize", update);
+    window.addEventListener("wheel", stop, { passive: true });
+    window.addEventListener("touchstart", stop, { passive: true });
+    return () => {
+      stop();
+      document.documentElement.removeAttribute("data-opening");
+      window.removeEventListener("resize", update);
+      window.removeEventListener("wheel", stop);
+      window.removeEventListener("touchstart", stop);
+    };
+  }, [smooth]);
+
+  const enter = () => {
+    glide.current?.stop();
+    glide.current = animate(window.scrollY, runway.current.offsetHeight, {
+      duration: 2.4,
+      ease: [0.45, 0, 0.25, 1],
+      onUpdate: (value) => window.scrollTo(0, value),
+    });
+  };
 
   return (
     <div className="relative max-lg:border-t-0!">
       {/* No height of its own, so that the page starts at the same place. */}
       <div className="sticky top-[72px] h-0">
-        <section ref={opening} className={`relative isolate overflow-hidden ${stage}`} style={{ background: far }}><Scene onEnter={() => enter()} /></section>
+        <section ref={opening} className={`relative isolate overflow-hidden ${stage}`} style={{ background: far }}><Scene onEnter={enter} /></section>
       </div>
       <div
         ref={page}
@@ -195,7 +243,7 @@ function MovingOpening({ far, children }) {
   );
 }
 
-/* Opening of the home page for Christmas and New Year. `children` is the first screen of the site. */
+/* Opening of the home page for Christmas, New Year, Korité and Tabaski. `children` is the first screen of the site. */
 export default function FestiveOpening({ children }) {
   const { animated, theme } = useTheme();
   return animated ? <MovingOpening key={theme.id} far={looks[theme.id].far}>{children}</MovingOpening> : <StillOpening key={theme.id}>{children}</StillOpening>;

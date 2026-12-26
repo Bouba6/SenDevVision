@@ -4,13 +4,11 @@ import logo from "@/assets/brand/sdv-horizontal-reversed.svg";
 import { contact, navItems } from "@/data/site";
 import { services } from "@/data/services";
 import { useReducedMotion } from "@/lib/hooks";
-import { useTheme } from "@/lib/theme";
 
 const linkClasses = "inline-block py-1.5 text-slate-inverse transition-colors duration-200 hover:text-white";
 
 export function Footer() {
   const reduced = useReducedMotion();
-  const { theme } = useTheme();
   return (
     <footer className="on-ink bg-navy text-white">
       <div className="shell grid gap-x-8 gap-y-12 py-16 sm:grid-cols-2 lg:grid-cols-12 lg:py-20">
@@ -47,12 +45,6 @@ export function Footer() {
       <div className="shell pb-10 lg:pb-14">
         <div className="flex flex-wrap items-center justify-between gap-x-8 gap-y-2 border-t border-line-inverse py-5 text-[0.9375rem] text-slate-inverse">
           <p>© {new Date().getFullYear()} SenDevVision. Tous droits réservés.</p>
-          {theme.id === "aid" && (
-            <p lang="en">
-              Ram: <a href="https://sketchfab.com/3d-models/the-white-sheep-3d-model-18882a0b90254c089560a3cf15ac13c3" target="_blank" rel="noreferrer" className="underline underline-offset-4 hover:text-white">The White sheep 3d Model</a> by iRahulRajput,{" "}
-              <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noreferrer" className="underline underline-offset-4 hover:text-white">CC BY 4.0</a>, modified
-            </p>
-          )}
           <button
             type="button"
             onClick={() => window.scrollTo({ top: 0, behavior: reduced ? "auto" : "smooth" })}

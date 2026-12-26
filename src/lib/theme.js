@@ -2,7 +2,7 @@ import { createContext, useContext } from "react";
 
 /*
  * Every theme of the site. Colors live in index.css under [data-theme="id"].
- * `opening` starts the home page on a scene: the logo wearing a hat (FestiveOpening.jsx), or the ram (AidOpening.jsx).
+ * `opening` starts the home page on the logo wearing a hat, or horns (FestiveOpening.jsx).
  * `mode` picks the light or dark base, `bar` colors the phone browser's top bar.
  */
 export const themes = [
@@ -67,7 +67,8 @@ export function greetingFor(id, date) {
   if (id === "nouvel-an") return `Bonne année ${date.getFullYear() + (date.getMonth() > 5 ? 1 : 0)}`;
   if (id === "independance") return "Bonne fête de l'Indépendance";
   if (id === "korite") return "Bon Ramadan";
-  if (id === "aid") return "Eid Mubarak";
+  /* Korité is Aïd el-Fitr, on the first days of month 10. Tabaski keeps the general greeting. */
+  if (id === "aid") return islamicDate(date).month === 10 ? "Aïd el-Fitr Mubarak" : "Eid Mubarak";
   if (id === "magal") {
     const moon = islamicDate(date);
     return isMagal(moon) ? "Bon Magal" : isGamou(moon) ? "Bon Gamou" : "Bon Magal, bon Gamou";

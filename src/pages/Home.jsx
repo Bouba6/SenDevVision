@@ -13,10 +13,8 @@ import { useCycle, usePageTitle } from "@/lib/hooks";
 import { useTheme } from "@/lib/theme";
 import { cn } from "@/lib/utils";
 
-/* Christmas and New Year open on the logo wearing a hat. The space is kept while it loads. */
+/* Christmas, New Year, Korité and Tabaski open on the logo wearing a hat, or horns. The space is kept while it loads. */
 const FestiveOpening = lazy(() => import("@/components/theme/FestiveOpening"));
-/* Korité and Tabaski open on a 3D ram. */
-const AidOpening = lazy(() => import("@/components/aid/AidOpening"));
 
 function Hero() {
   const { theme, greeting } = useTheme();
@@ -102,11 +100,10 @@ function Values() {
 export default function Home() {
   usePageTitle();
   const { theme } = useTheme();
-  const Opening = theme.id === "aid" ? AidOpening : FestiveOpening;
   return (
     <>
       {theme.opening ? (
-        <Suspense fallback={<div className="min-h-dvh" />}><Opening><Hero /></Opening></Suspense>
+        <Suspense fallback={<div className="min-h-dvh" />}><FestiveOpening><Hero /></FestiveOpening></Suspense>
       ) : (
         <Hero />
       )}
