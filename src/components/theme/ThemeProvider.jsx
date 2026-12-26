@@ -5,7 +5,7 @@ import { useMedia, useReducedMotion } from "@/lib/hooks";
 /* While developing, ?theme=lions in the address shows a theme before its date. Never in production. */
 const preview = import.meta.env.DEV ? themeById(new URLSearchParams(window.location.search).get("theme")) : undefined;
 
-/* The theme is automatic: the celebration of the day, else dark or light like the visitor's device. */
+/* The theme is automatic: the celebration of the day or the everyday theme (lib/theme.js), else dark or light like the visitor's device. */
 export function ThemeProvider({ children }) {
   const [today] = useState(() => new Date());
   const dark = useMedia("(prefers-color-scheme: dark)");

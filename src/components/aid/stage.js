@@ -130,7 +130,7 @@ function studio(renderer) {
  * The Eid scene. Resolves once the ram is ready; the film starts at the first frame drawn.
  * `onGreeting` is called when the words may appear.
  */
-export async function createStage(canvas, { files, small, onGreeting, signal, start = 0 }) {
+export async function createStage(canvas, { files, small, onGreeting, signal }) {
   const renderer = new WebGLRenderer({ canvas, antialias: true, powerPreference: "high-performance" });
   renderer.toneMapping = ACESFilmicToneMapping;
   renderer.shadowMap.enabled = true;
@@ -225,7 +225,7 @@ export async function createStage(canvas, { files, small, onGreeting, signal, st
   const ears = [spring(260, 13), spring(260, 13)];
   const stamp = spring(120, 17);
   const flash = spring(20, 8);
-  let [time, exit, frame, previous, running, greeted] = [start, 0, 0, 0, false, false];
+  let [time, exit, frame, previous, running, greeted] = [0, 0, 0, 0, false, false];
   let [hovered, nextFlick, ratio, portrait] = [false, 7, 1, false];
   /* Lighter settings for a device that cannot follow: fewer fibers, then fewer pixels. */
   const lighter = [() => ram.fluff && (ram.fluff.geometry.instanceCount = 4), () => (ratio = 0.8), () => {
@@ -389,6 +389,8 @@ export async function createStage(canvas, { files, small, onGreeting, signal, st
         frame = requestAnimationFrame(loop);
       } else renderer.setSize(1, 1, false);
     },
+    /* Goes straight to the last image of the film. */
+    skip: () => (time = cue.end),
     leave: (progress) => (exit = progress),
     /* Pointer position, from -1 to 1. */
     point(x, y) {

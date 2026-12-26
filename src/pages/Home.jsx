@@ -15,7 +15,7 @@ import { cn } from "@/lib/utils";
 
 /* Christmas and New Year open on the logo wearing a hat. The space is kept while it loads. */
 const FestiveOpening = lazy(() => import("@/components/theme/FestiveOpening"));
-/* Korité and Tabaski open on a 3D ram. */
+/* The everyday opening, also for Korité and Tabaski: a 3D ram. */
 const AidOpening = lazy(() => import("@/components/aid/AidOpening"));
 
 function Hero() {
