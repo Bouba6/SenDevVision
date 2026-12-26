@@ -23,7 +23,8 @@ function Map() {
         title="Carte : Groupe ISM Dakar"
         loading="lazy"
         allowFullScreen
-        referrerPolicy="no-referrer-when-downgrade"
+        referrerPolicy="strict-origin-when-cross-origin"
+        sandbox="allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox"
         onLoad={() => setLoaded(true)}
         className={cn("size-full border-0 transition-opacity duration-500", loaded ? "opacity-100" : "opacity-0")}
       />

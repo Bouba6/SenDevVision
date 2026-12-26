@@ -5,7 +5,7 @@ import { LoaderCircle } from "lucide-react";
 import { Button } from "@/components/ui/Button";
 import { Field } from "@/components/ui/Field";
 import { Select } from "@/components/ui/Select";
-import { emptyForm, sendContactForm, suggestEmail, validateField, validateForm } from "@/lib/contactForm";
+import { emptyForm, maxLengths, sendContactForm, suggestEmail, validateField, validateForm } from "@/lib/contactForm";
 
 const serviceOptions = [
   "Développement Web",
@@ -90,6 +90,7 @@ export function ContactForm() {
     onChange: handleChange,
     onBlur: handleBlur,
     error: errors[name],
+    maxLength: maxLengths[name],
   });
   const suggestion = suggestEmail(values.email);
   const emailHint = suggestion && (
@@ -109,6 +110,8 @@ export function ContactForm() {
 
   return (
     <form ref={form} onSubmit={handleSubmit} noValidate>
+      {/* Trap for robots: Web3Forms drops any message where this box is ticked. */}
+      <input type="checkbox" name="botcheck" className="hidden" tabIndex={-1} autoComplete="off" aria-hidden="true" />
       <h2 className="text-[1.75rem] leading-tight tracking-tight">Décrivez votre projet</h2>
       <p className="mt-2 text-slate">Plus vous nous en dites, mieux nous pouvons vous aider.</p>
       <div className="mt-8 grid gap-x-5 gap-y-6 sm:grid-cols-2">
