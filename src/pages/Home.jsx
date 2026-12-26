@@ -1,7 +1,7 @@
 import { lazy, Suspense } from "react";
 import { Button, TextLink } from "@/components/ui/Button";
 import { SectionHeader } from "@/components/ui/SectionHeader";
-import { CallToAction } from "@/components/sections/CallToAction";
+import { LaunchCall } from "@/components/sections/LaunchCall";
 import { ProjectTimeline } from "@/components/sections/ProjectTimeline";
 import { ServiceShowcase } from "@/components/sections/ServiceShowcase";
 import { ValueMark } from "@/components/illustrations/ValueMark";
@@ -116,10 +116,10 @@ export default function Home() {
       </section>
       <ProjectTimeline />
       <Values />
-      <CallToAction title="Travaillons ensemble">
+      <LaunchCall>
         Transformons vos idées en réalité numérique. L'intelligence artificielle et la créativité humaine
         s'unissent pour créer des expériences extraordinaires.
-      </CallToAction>
+      </LaunchCall>
     </>
   );
 }

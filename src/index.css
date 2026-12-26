@@ -336,6 +336,64 @@
 .wheel { animation: wheel 1.2s linear infinite; transform-box: fill-box; transform-origin: center; }
 @media (prefers-reduced-motion: reduce) { .drive { animation: none; transform: translateX(calc(100vw - 14rem)); } }
 
+/* Closing panel of the home page: a switch in the headline, and the wave of color it sends. */
+.launch-wave { position: absolute; inset: 0; z-index: -1; }
+.launch-wave > span {
+  position: absolute;
+  left: var(--wave-x, 50%);
+  top: var(--wave-y, 50%);
+  width: var(--wave-size, 0px);
+  aspect-ratio: 1;
+  margin: calc(var(--wave-size, 0px) / -2) 0 0 calc(var(--wave-size, 0px) / -2);
+  border-radius: 50%;
+  transform: scale(0);
+  transition: transform 0.9s cubic-bezier(0.45, 0.05, 0.25, 1);
+}
+/* The second disc leaves a little later: the first one shows as a light ring at its edge. */
+.launch-wave[data-on="true"] > span { transform: scale(1); }
+.launch-wave[data-on="true"] > span:last-child { transition-delay: 0.09s; }
+.launch-wave[data-on="false"] > span:first-child { transition-delay: 0.09s; }
+.launch-switch {
+  position: relative;
+  display: inline-block;
+  width: 1.36em;
+  height: 0.72em;
+  margin-inline: 0.07em;
+  vertical-align: -0.09em;
+  border-radius: 1em;
+  background: var(--color-slate);
+  transition: background-color 0.3s;
+  -webkit-tap-highlight-color: transparent;
+}
+.launch-switch::after { content: ""; position: absolute; inset: -0.75rem -0.25rem; } /* finger-sized target */
+.launch-switch[aria-checked="true"] { background: var(--color-ink); }
+.launch-switch:focus-visible { outline: 3px solid var(--color-ink); outline-offset: 4px; }
+.launch-knob {
+  position: absolute;
+  top: 0.08em;
+  left: 0.08em;
+  display: grid;
+  place-items: center;
+  width: 0.56em;
+  height: 0.56em;
+  border-radius: 50%;
+  background: #fff;
+  transition: transform 0.46s cubic-bezier(0.3, 1.35, 0.5, 1);
+}
+.launch-switch:hover .launch-knob { transform: translateX(0.05em); }
+.launch-switch[aria-checked="true"] .launch-knob { transform: translateX(0.64em); }
+.launch-switch[aria-checked="true"]:hover .launch-knob { transform: translateX(0.59em); }
+/* A "play" arrow when off, the V of the logo when on. */
+.launch-mark {
+  width: 0.26em;
+  height: 0.26em;
+  background: var(--color-slate);
+  clip-path: polygon(0 0, 100% 0, 50% 100%);
+  transform: translateX(0.03em) rotate(-90deg);
+  transition: transform 0.46s var(--ease-brand), background-color 0.3s;
+}
+.launch-switch[aria-checked="true"] .launch-mark { background: var(--vee, var(--color-emerald)); transform: translateY(0.03em); }
+
 .data-flow { animation: data-flow 2.4s linear infinite; }
 .map-ring { animation: map-ring 3s ease-out infinite; }
 .page-in { animation: page-in 0.35s ease-out; }
