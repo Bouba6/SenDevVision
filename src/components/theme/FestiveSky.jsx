@@ -58,6 +58,13 @@ const falling = {
       context.fill();
     },
   },
+  aid: {
+    density: 14,
+    make: () => ({ size: between(0.7, 1.7), speed: between(4, 11), drift: between(6, 14) }),
+    paint(context, piece, time) {
+      falling["nouvel-an"].paint(context, piece, time);
+    },
+  },
   magal: {
     density: 16,
     make: () => ({ size: between(5, 12), speed: between(5, 13), drift: between(6, 16), color: pick(["#d2a03a", "#0f8a6a"]) }),

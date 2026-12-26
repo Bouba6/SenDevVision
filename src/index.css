@@ -6,6 +6,7 @@
    Everything derives from the logo: navy + emerald, half-round ends,
    a constant 2:1 diagonal cut, and an even gap between shapes.
    ------------------------------------------------------------------ */
+@custom-variant low (@media (max-height: 480px) and (orientation: landscape));
 @custom-variant dark (&:where([data-mode="dark"], [data-mode="dark"] *));
 
 @theme {
@@ -115,6 +116,26 @@
   --art-ink: #3b3254;
   --art-mint: #f5e4b8;
   --art-emerald-deep: #7d5a00;
+}
+[data-theme="aid"] {
+  --color-paper: #040c09;
+  --color-navy: #0a1a14;
+  --color-navy-raised: #14291f;
+  --color-mist: #08140f;
+  --color-haze: #14291f;
+  --color-line: #1c3329;
+  --color-line-inverse: #284438;
+  --color-slate: #adbab0;
+  --color-slate-inverse: #adbab0;
+  --color-emerald: #d9b978;
+  --color-emerald-deep: #e3c78d;
+  --color-mint: #2c2716;
+  --color-action-hover: #ead09a;
+  --color-accent-soft: #f3e6c8;
+  --vee: #d9b978;
+  --art-ink: #1d3d30;
+  --art-mint: #efe0be;
+  --art-emerald-deep: #75560f;
 }
 [data-theme="korite"] {
   --color-paper: #090d22;

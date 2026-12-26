@@ -2,7 +2,7 @@ import { createContext, useContext } from "react";
 
 /*
  * Every theme of the site. Colors live in index.css under [data-theme="id"].
- * `opening` starts the home page on the logo wearing a hat (FestiveOpening.jsx).
+ * `opening` starts the home page on a scene: the logo wearing a hat (FestiveOpening.jsx), or the ram (AidOpening.jsx).
  * `mode` picks the light or dark base, `bar` colors the phone browser's top bar.
  */
 export const themes = [
@@ -12,6 +12,7 @@ export const themes = [
   { id: "nouvel-an", mode: "dark", festive: true, opening: true, bar: "#0C0A12" },
   { id: "independance", mode: "light", festive: true, bar: "#0B1530" },
   { id: "korite", mode: "dark", festive: true, bar: "#090D22" },
+  { id: "aid", mode: "dark", festive: true, opening: true, bar: "#040C09" },
   { id: "magal", mode: "light", festive: true, bar: "#0B3B3F" },
   { id: "octobre-rose", mode: "light", festive: true, bar: "#4A1030" },
   { id: "lions", mode: "light", festive: true, bar: "#00592D" },
@@ -57,14 +58,16 @@ export function seasonOf(date) {
   const ramadan = moon.month === 9;
   const korite = moon.month === 10 && moon.day <= 3;
   const tabaski = moon.month === 12 && moon.day >= 9 && moon.day <= 12;
-  return ramadan || korite || tabaski ? "korite" : undefined;
+  if (korite || tabaski) return "aid";
+  return ramadan ? "korite" : undefined;
 }
 
 export function greetingFor(id, date) {
   if (id === "noel") return "Joyeux Noël et bonnes fêtes";
   if (id === "nouvel-an") return `Bonne année ${date.getFullYear() + (date.getMonth() > 5 ? 1 : 0)}`;
   if (id === "independance") return "Bonne fête de l'Indépendance";
-  if (id === "korite") return islamicDate(date).month === 9 ? "Bon Ramadan" : "Dewenati";
+  if (id === "korite") return "Bon Ramadan";
+  if (id === "aid") return "Eid Mubarak";
   if (id === "magal") {
     const moon = islamicDate(date);
     return isMagal(moon) ? "Bon Magal" : isGamou(moon) ? "Bon Gamou" : "Bon Magal, bon Gamou";

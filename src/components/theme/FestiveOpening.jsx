@@ -1,10 +1,10 @@
 import { useEffect, useRef } from "react";
-import { animate, useMotionValueEvent, useScroll, useSpring } from "framer-motion";
 import symbol from "@/assets/brand/sdv-symbol-reversed.svg?raw";
 import santaHat from "@/assets/brand/santa-hat.svg";
 import partyHat from "@/assets/brand/party-hat.svg";
 import { SantaHatLogo } from "@/components/effects/SantaHatLogo";
 import { useTheme } from "@/lib/theme";
+import { ease, HEADER, stage, useRunway } from "./useRunway";
 import noelLandscape from "@/assets/festive/noel-landscape.svg";
 import newYearCity from "@/assets/festive/new-year-city.svg";
 import { Backdrop, Fireworks } from "./Backdrop";
@@ -38,13 +38,6 @@ const looks = {
 
 const LOGO_SIZE = 0.32;
 const LOGO_BASE = 0.8;
-const HEADER = 72;
-
-/* 0 before `from`, 1 after `to`, eased in between. */
-const ease = (value, from, to) => {
-  const t = Math.min(1, Math.max(0, (value - from) / (to - from)));
-  return t * t * (3 - 2 * t);
-};
 
 /* Where the logo's emerald triangle stands on screen. Same placement as SantaHatLogo; the drawing is 104 units wide. */
 function triangleIn(width, height) {
@@ -110,8 +103,6 @@ function Scene({ onEnter, still }) {
   );
 }
 
-const stage = "h-[calc(100svh-72px)] min-h-[32rem]";
-
 /* Without motion: the opening, then the page below it. */
 function StillOpening({ children }) {
   const section = useRef(null);
@@ -134,9 +125,6 @@ function MovingOpening({ far, children }) {
   const opening = useRef(null);
   const page = useRef(null);
   const runway = useRef(null);
-  const glide = useRef(null);
-  const { scrollY } = useScroll();
-  const smooth = useSpring(scrollY, { stiffness: 170, damping: 30, mass: 0.35 });
 
   const render = (scroll) => {
     const [section, inside] = [opening.current, page.current];
@@ -185,37 +173,13 @@ function MovingOpening({ far, children }) {
     words.style.visibility = gone === 1 ? "hidden" : "";
   };
 
-  useMotionValueEvent(smooth, "change", render);
-  useEffect(() => {
-    const update = () => render(smooth.get());
-    const stop = () => glide.current?.stop();
-    update();
-    window.addEventListener("resize", update);
-    window.addEventListener("wheel", stop, { passive: true });
-    window.addEventListener("touchstart", stop, { passive: true });
-    return () => {
-      stop();
-      document.documentElement.removeAttribute("data-opening");
-      window.removeEventListener("resize", update);
-      window.removeEventListener("wheel", stop);
-      window.removeEventListener("touchstart", stop);
-    };
-  }, [smooth]);
-
-  const enter = () => {
-    glide.current?.stop();
-    glide.current = animate(window.scrollY, runway.current.offsetHeight, {
-      duration: 2.4,
-      ease: [0.45, 0, 0.25, 1],
-      onUpdate: (value) => window.scrollTo(0, value),
-    });
-  };
+  const enter = useRunway(runway, render);
 
   return (
     <div className="relative max-lg:border-t-0!">
       {/* No height of its own, so that the page starts at the same place. */}
       <div className="sticky top-[72px] h-0">
-        <section ref={opening} className={`relative isolate overflow-hidden ${stage}`} style={{ background: far }}><Scene onEnter={enter} /></section>
+        <section ref={opening} className={`relative isolate overflow-hidden ${stage}`} style={{ background: far }}><Scene onEnter={() => enter()} /></section>
       </div>
       <div
         ref={page}
