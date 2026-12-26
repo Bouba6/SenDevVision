@@ -1,0 +1,125 @@
+import { useEffect, useState } from "react";
+import { Link, useLocation } from "react-router-dom";
+import { Menu, X } from "lucide-react";
+import logo from "@/assets/brand/sdv-horizontal-color.svg";
+import { Button } from "@/components/ui/Button";
+import { contact, navItems } from "@/data/site";
+import { cn } from "@/lib/utils";
+
+const isCurrent = (pathname, to) =>
+  pathname === to ||
+  (to === "/accueil" && pathname === "/") ||
+  (to === "/services" && pathname.startsWith("/service/"));
+
+export function Header() {
+  const { pathname } = useLocation();
+  const [open, setOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 8);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
+  useEffect(() => {
+    if (!open) return;
+    const desktop = window.matchMedia("(min-width: 768px)");
+    const close = () => setOpen(false);
+    const onKey = (event) => event.key === "Escape" && close();
+    document.body.style.overflow = "hidden";
+    desktop.addEventListener("change", close);
+    window.addEventListener("keydown", onKey);
+    return () => {
+      document.body.style.overflow = "";
+      desktop.removeEventListener("change", close);
+      window.removeEventListener("keydown", onKey);
+    };
+  }, [open]);
+
+  return (
+    <header
+      className={cn(
+        "sticky top-0 z-40 border-b bg-paper transition-colors duration-200",
+        scrolled || open ? "border-line" : "border-transparent"
+      )}
+    >
+      <div className="shell flex h-[72px] items-center justify-between gap-6">
+        <Link to="/accueil" onClick={() => setOpen(false)} aria-label="SenDevVision, accueil" className="shrink-0">
+          <img src={logo} alt="" width="217" height="32" className="h-7 w-auto lg:h-8" />
+        </Link>
+
+        <nav aria-label="Navigation principale" className="hidden h-full items-center gap-7 md:flex lg:gap-9">
+          {navItems.map(({ label, to }) => {
+            const current = isCurrent(pathname, to);
+            return (
+              <Link
+                key={to}
+                to={to}
+                aria-current={current ? "page" : undefined}
+                className={cn(
+                  "group relative flex h-full items-center font-medium transition-colors duration-200",
+                  current ? "text-ink" : "text-slate hover:text-ink"
+                )}
+              >
+                <span
+                  aria-hidden="true"
+                  className={cn(
+                    "vee absolute left-1/2 top-0 size-3.5 -translate-x-1/2 transition-transform duration-300 ease-brand",
+                    current ? "translate-y-0" : "-translate-y-full"
+                  )}
+                />
+                {label}
+              </Link>
+            );
+          })}
+          <Button to="/contact" className="ml-1 min-h-11 max-lg:hidden">Démarrer un projet</Button>
+        </nav>
+
+        <button
+          type="button"
+          onClick={() => setOpen((value) => !value)}
+          aria-expanded={open}
+          aria-controls="menu-mobile"
+          aria-label={open ? "Fermer le menu" : "Ouvrir le menu"}
+          className="-mr-2 grid size-11 place-items-center md:hidden"
+        >
+          {open ? <X className="size-6" /> : <Menu className="size-6" />}
+        </button>
+      </div>
+
+      {open && (
+        <div id="menu-mobile" className="pop-in fixed inset-x-0 bottom-0 top-[73px] overflow-y-auto bg-paper md:hidden">
+          <nav aria-label="Navigation mobile" className="shell flex min-h-full flex-col justify-between gap-10 py-6">
+            <ul>
+              {navItems.map(({ label, to }) => {
+                const current = isCurrent(pathname, to);
+                return (
+                  <li key={to} className="border-b border-line">
+                    <Link
+                      to={to}
+                      onClick={() => setOpen(false)}
+                      aria-current={current ? "page" : undefined}
+                      className="flex items-center justify-between py-4 text-[1.75rem] font-semibold tracking-tight"
+                    >
+                      {label}
+                      {current && <span className="vee size-4" aria-hidden="true" />}
+                    </Link>
+                  </li>
+                );
+              })}
+            </ul>
+            <div className="space-y-5 pb-4">
+              <Button to="/contact" onClick={() => setOpen(false)} className="w-full">Démarrer un projet</Button>
+              <p className="flex flex-col text-slate">
+                <a href={contact.phoneHref} className="py-2">{contact.phone}</a>
+                <a href={contact.emailHref} className="py-2">{contact.email}</a>
+              </p>
+            </div>
+          </nav>
+        </div>
+      )}
+    </header>
+  );
+}

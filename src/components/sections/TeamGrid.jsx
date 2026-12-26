@@ -1,0 +1,121 @@
+import { useState } from "react";
+import { Link } from "react-router-dom";
+import { ArrowLeft, ArrowRight, Github, Linkedin, Mail } from "lucide-react";
+import { Modal } from "@/components/ui/Modal";
+import { Portrait } from "@/components/ui/Portrait";
+import { team } from "@/data/team";
+import { cn } from "@/lib/utils";
+
+const grounds = ["bg-mint", "bg-haze", "bg-haze", "bg-mint", "bg-haze", "bg-emerald", "bg-mint"];
+
+function MemberProfile({ member, ground, onPrevious, onNext }) {
+  const links = [
+    { label: "LinkedIn", href: member.linkedin, icon: Linkedin },
+    { label: "GitHub", href: member.github, icon: Github },
+    { label: "E-mail", href: `mailto:${member.email}`, icon: Mail },
+  ];
+  const arrow = "grid size-11 place-items-center rounded-full border border-line-strong transition-colors hover:border-ink hover:bg-mist";
+  return (
+    <div className="grid md:grid-cols-[2fr_3fr]">
+      <Portrait member={member} headTop={0.18} headSize={0.42} className={cn("h-60 md:h-auto md:min-h-[30rem]", ground)} />
+      <div className="flex flex-col p-6 sm:p-10">
+        <div key={member.id} className="page-in" aria-live="polite">
+          <h2 id="member-name" className="pr-10 text-[1.75rem] leading-tight tracking-tight">{member.name}</h2>
+          <p className="mt-2 text-slate">{member.role}</p>
+          <blockquote className="mt-7 text-lead">{`«\u00a0${member.quote}\u00a0»`}</blockquote>
+          <h3 className="sr-only">Points forts</h3>
+          <ul className="mt-7 flex flex-wrap gap-x-6 gap-y-2">
+            {member.strengths.map((strength) => (
+              <li key={strength} className="flex items-baseline gap-2.5">
+                <span className="vee" aria-hidden="true" />
+                {strength}
+              </li>
+            ))}
+          </ul>
+        </div>
+        <div className="mt-auto flex flex-wrap items-center justify-between gap-4 pt-9">
+          <ul className="flex flex-wrap gap-x-5">
+            {links.map(({ label, href, icon: Icon }) => (
+              <li key={label}>
+                <a
+                  href={href}
+                  {...(href.startsWith("http") && { target: "_blank", rel: "noreferrer" })}
+                  className="inline-flex items-center gap-2 py-2.5 font-medium transition-colors hover:text-emerald-deep"
+                >
+                  <Icon className="size-[1.125rem]" /> {label}
+                </a>
+              </li>
+            ))}
+          </ul>
+          <div className="flex gap-2">
+            <button type="button" onClick={onPrevious} aria-label="Profil précédent" className={arrow}><ArrowLeft className="size-5" /></button>
+            <button type="button" onClick={onNext} aria-label="Profil suivant" className={arrow}><ArrowRight className="size-5" /></button>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+export function TeamGrid() {
+  const [index, setIndex] = useState(null);
+  const move = (step) => setIndex((current) => (current + step + team.length) % team.length);
+
+  return (
+    <>
+      <ul className="grid grid-cols-2 gap-x-4 gap-y-9 sm:gap-x-5 lg:grid-cols-4 lg:gap-y-12">
+        {team.map((member, position) => (
+          <li key={member.id}>
+            <button
+              type="button"
+              onClick={() => setIndex(position)}
+              aria-haspopup="dialog"
+              className="group block w-full text-left"
+            >
+              <Portrait
+                member={member}
+                className={cn(
+                  "aspect-[4/5] rounded-tl-[clamp(3rem,8vw,7rem)] transition-[border-radius] duration-500 ease-brand group-hover:rounded-tl-none",
+                  grounds[position]
+                )}
+              />
+              <span className="mt-4 block font-semibold leading-snug">{member.name}</span>
+              <span className="mt-1 block text-[0.9375rem] leading-snug text-slate">{member.role}</span>
+            </button>
+          </li>
+        ))}
+        <li>
+          <Link
+            to="/contact"
+            className="on-ink group flex aspect-[4/5] flex-col justify-between rounded-br-[clamp(3rem,8vw,7rem)] bg-ink p-5 text-white transition-colors duration-200 hover:bg-ink-raised sm:p-7"
+          >
+            <span className="vee size-6 sm:size-9" aria-hidden="true" />
+            <span className="text-lg font-semibold leading-snug sm:text-heading">
+              {"Et vous, quel est votre projet\u00a0?"}
+              <ArrowRight className="mt-3 size-6 transition-transform duration-300 ease-brand group-hover:translate-x-1.5" />
+            </span>
+          </Link>
+        </li>
+      </ul>
+
+      <Modal
+        open={index !== null}
+        onClose={() => setIndex(null)}
+        labelledBy="member-name"
+        onKeyDown={(event) => {
+          if (event.key === "ArrowRight") move(1);
+          if (event.key === "ArrowLeft") move(-1);
+        }}
+      >
+        {index !== null && (
+          <MemberProfile
+            member={team[index]}
+            ground={grounds[index]}
+            onPrevious={() => move(-1)}
+            onNext={() => move(1)}
+          />
+        )}
+      </Modal>
+    </>
+  );
+}
