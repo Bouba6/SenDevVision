@@ -9,6 +9,8 @@ import shape from "@/assets/aid/ram.bin?url";
 import smallColor from "@/assets/aid/ram-small-color.webp";
 import smallNormal from "@/assets/aid/ram-small-normal.webp";
 import smallShape from "@/assets/aid/ram-small.bin?url";
+import backdrop from "@/assets/aid/set.webp?inline";
+import backdropTall from "@/assets/aid/set-tall.webp?inline";
 import { ease, HEADER, useRunway } from "@/components/theme/useRunway";
 import { useMedia } from "@/lib/hooks";
 import { useTheme } from "@/lib/theme";
@@ -17,8 +19,7 @@ import { cn } from "@/lib/utils";
 /* On a phone held sideways, the words stand on the left and the ram on the right (`low:`, see index.css and stage.js). */
 const stage = "h-[calc(100svh-72px)] min-h-[32rem] low:min-h-0";
 
-const LATE = 2500; // slow connection: the picture and the words are shown while the film loads
-const WAIT = 60000; // beyond that the picture stays
+const WAIT = 60000; // beyond that a picture of the ram replaces the film
 
 /* Data saving, or a device without 3D graphics: the picture is enough. */
 const canPlay = () => {
@@ -30,9 +31,12 @@ const canPlay = () => {
   }
 };
 
+const isSmall = () => matchMedia("(max-width: 767px), (pointer: coarse)").matches;
+const ramFiles = (small) => (small ? { shape: smallShape, color: smallColor, normal: smallNormal } : { shape, color, normal });
+
 function Greeting({ shown, still, waiting, onCelebrate, onEnter }) {
   const touch = useMedia("(hover: none)");
-  const part = (delay) => ({ className: cn("transition-[opacity,translate,filter] duration-[1400ms] ease-out", !shown && "translate-y-4 opacity-0 blur-[6px]"), style: { transitionDelay: shown ? `${delay}ms` : "0ms" } });
+  const part = (delay) => ({ className: cn("transition-[opacity,translate,filter] duration-1000 ease-out", !shown && "translate-y-4 opacity-0 blur-[6px]"), style: { transitionDelay: shown ? `${delay}ms` : "0ms" } });
   return (
     <div data-words className="pointer-events-none absolute inset-x-0 bottom-0 flex flex-col items-center px-6 pb-[clamp(1rem,3.2svh,2rem)] low:inset-y-0 low:right-1/2 low:justify-center low:pb-0 text-center text-[#f3ead8]">
       <div {...part(0)}>
@@ -43,7 +47,7 @@ function Greeting({ shown, still, waiting, onCelebrate, onEnter }) {
           May this blessed occasion bring peace, happiness and prosperity.
         </p>
       </div>
-      <div {...part(1100)}>
+      <div {...part(700)}>
         <div className={cn("mt-[clamp(0.8rem,2.6svh,1.75rem)] flex flex-col items-center gap-3", shown && "pointer-events-auto")}>
           {!still && (
             <button type="button" lang="en" onClick={onCelebrate} className={cn("min-h-11 px-3 text-sm text-[#d9b978] transition-[color,opacity,visibility] duration-200 hover:text-[#f1d9a4]", waiting && "invisible opacity-0")}>
@@ -93,6 +97,14 @@ function StillOpening({ children }) {
   );
 }
 
+/* The empty scene, the first image of the film: carried by the code itself (about 10 KB each) to be visible at once. */
+const Backdrop = () => (
+  <picture>
+    <source media="(max-aspect-ratio: 17/20)" srcSet={backdropTall} />
+    <img src={backdrop} fetchPriority="high" alt="" className="absolute inset-0 size-full object-cover low:left-[22%] low:mask-l-from-70%" />
+  </picture>
+);
+
 /* The film. Scrolling moves towards the ram while the gold dust leaves and the page appears. */
 function MovingOpening({ onFail, children }) {
   const opening = useRef(null);
@@ -103,8 +115,16 @@ function MovingOpening({ onFail, children }) {
   const film = useRef(null);
   const away = useRef(false);
   const [ready, setReady] = useState(false);
-  const [late, setLate] = useState(false);
-  const [greeted, setGreeted] = useState(false);
+  const [shown, setShown] = useState(false);
+  const [arrived, setArrived] = useState(false);
+
+  /* Everything starts downloading with the first render, without delaying the page itself. */
+  const [small] = useState(isSmall);
+  const files = ramFiles(small);
+  preload(files.shape, { as: "fetch", crossOrigin: "anonymous", fetchPriority: "low" });
+  preload(files.color, { as: "image", crossOrigin: "anonymous", fetchPriority: "low" });
+  preload(files.normal, { as: "image", crossOrigin: "anonymous", fetchPriority: "low" });
+
   const fail = useRef(onFail);
   fail.current = onFail;
 
@@ -133,18 +153,7 @@ function MovingOpening({ onFail, children }) {
   useEffect(() => {
     const element = canvas.current;
     const stop = new AbortController();
-    const small = matchMedia("(max-width: 767px), (pointer: coarse)").matches;
-    const files = small ? { shape: smallShape, color: smallColor, normal: smallNormal } : { shape, color, normal };
-    /* The three files start with the code instead of after it. */
-    preload(files.shape, { as: "fetch", crossOrigin: "anonymous" });
-    preload(files.color, { as: "image", crossOrigin: "anonymous" });
-    preload(files.normal, { as: "image", crossOrigin: "anonymous" });
-    let slow = false;
-    const picture = setTimeout(() => {
-      slow = true;
-      setLate(true);
-      setGreeted(true);
-    }, LATE);
+    const words = requestAnimationFrame(() => setShown(true));
     const giveUp = () => {
       if (stop.signal.aborted) return;
       stop.abort();
@@ -153,26 +162,24 @@ function MovingOpening({ onFail, children }) {
     const patience = setTimeout(giveUp, WAIT);
     element.addEventListener("webglcontextlost", giveUp);
     import("./stage")
-      .then(({ createStage }) => createStage(element, { files, small, signal: stop.signal, onGreeting: () => setGreeted(true) }))
+      .then(({ createStage }) => createStage(element, { files: ramFiles(small), small, signal: stop.signal, onArrival: () => setArrived(true) }))
       .then((made) => {
         clearTimeout(patience);
-        clearTimeout(picture);
         if (stop.signal.aborted) return made.dispose();
         film.current = made;
-        if (slow) made.skip(); // the picture is the last image of the film: the ram simply comes to life
         made.play(!away.current);
         setReady(true);
       })
       .catch(giveUp);
     return () => {
       clearTimeout(patience);
-      clearTimeout(picture);
+      cancelAnimationFrame(words);
       element.removeEventListener("webglcontextlost", giveUp);
       stop.abort();
       film.current?.dispose();
       film.current = null;
     };
-  }, []);
+  }, [small]);
 
   /* Where the ram stands, as a share of the scene. */
   const onRam = (event) => {
@@ -186,7 +193,7 @@ function MovingOpening({ onFail, children }) {
     film.current?.point(((event.clientX - box.left) / box.width) * 2 - 1, 1 - ((event.clientY - box.top) / box.height) * 2);
     const near = onRam(event);
     film.current?.hello(near);
-    opening.current.style.cursor = near && greeted ? "pointer" : "";
+    opening.current.style.cursor = near && arrived ? "pointer" : "";
   };
   const leave = () => {
     film.current?.point(0, 0);
@@ -207,14 +214,12 @@ function MovingOpening({ onFail, children }) {
         >
           <div ref={scene} className="absolute inset-0">
             <canvas ref={canvas} role="img" aria-label="Un bélier blanc s'avance devant un croissant de lune doré" className="absolute inset-0 size-full" />
-            <div aria-hidden="true" className={cn("pointer-events-none absolute inset-0 bg-[#040c09] transition-opacity duration-1000", ready && "opacity-0")}>
-              <div className={cn("transition-opacity duration-1000", !late && "opacity-0")}>
-                <Poster />
-              </div>
+            <div aria-hidden="true" className={cn("pointer-events-none absolute inset-0 bg-[#040c09] transition-opacity duration-700", ready && "opacity-0")}>
+              <Backdrop />
             </div>
           </div>
           <Skip onClick={() => enter(0.9)} />
-          <Greeting shown={greeted} waiting={!ready} onCelebrate={() => film.current?.celebrate()} onEnter={() => enter()} />
+          <Greeting shown={shown} waiting={!arrived} onCelebrate={() => film.current?.celebrate()} onEnter={() => enter()} />
         </section>
       </div>
       <div

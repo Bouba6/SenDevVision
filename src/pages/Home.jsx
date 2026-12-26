@@ -7,6 +7,7 @@ import { ServiceShowcase } from "@/components/sections/ServiceShowcase";
 import { ValueMark } from "@/components/illustrations/ValueMark";
 import { ServiceOrbit } from "@/components/sections/ServiceOrbit";
 import { ServiceMosaic } from "@/components/sections/ServiceMosaic";
+import AidOpening from "@/components/aid/AidOpening"; // the everyday opening: not lazy, it is the first thing seen
 import { CarRapide } from "@/components/theme/CarRapide";
 import { addedValues, heroPhrases } from "@/data/content";
 import { useCycle, usePageTitle } from "@/lib/hooks";
@@ -15,8 +16,6 @@ import { cn } from "@/lib/utils";
 
 /* Christmas and New Year open on the logo wearing a hat. The space is kept while it loads. */
 const FestiveOpening = lazy(() => import("@/components/theme/FestiveOpening"));
-/* The everyday opening, also for Korité and Tabaski: a 3D ram. */
-const AidOpening = lazy(() => import("@/components/aid/AidOpening"));
 
 function Hero() {
   const { theme, greeting } = useTheme();

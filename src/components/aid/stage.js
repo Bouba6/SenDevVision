@@ -9,11 +9,11 @@ import { distanceLeft, loadRam } from "./ram";
 const FIBERS = 9; // layers of loose wool, on computers
 const NIGHT = 0x030b08;
 const HEADING = 0.78; // the ram walks towards the right and towards the visitor
-const STEPS = 3.55; // cycles of steps from the dark to the center
-const PACE = 0.74; // cycles per second
+const STEPS = 2.4; // cycles of steps from the dark to the center
+const PACE = 0.86; // cycles per second
 
-/* The film, in seconds. */
-const cue = { walk: 0.5, look: 4.9, moon: 4.1, greeting: 5.9, end: 8 };
+/* The film, in seconds. Its first image, without the ram, is also the picture shown while it loads (set.webp). */
+const cue = { look: 2.5, end: 4.5 };
 
 const clamp = (value, low = 0, high = 1) => Math.min(high, Math.max(low, value));
 const smooth = (from, to, value) => {
@@ -128,9 +128,9 @@ function studio(renderer) {
 
 /*
  * The Eid scene. Resolves once the ram is ready; the film starts at the first frame drawn.
- * `onGreeting` is called when the words may appear.
+ * `onArrival` is called when the ram has arrived and can be played with.
  */
-export async function createStage(canvas, { files, small, onGreeting, signal }) {
+export async function createStage(canvas, { files, small, onArrival, signal }) {
   const renderer = new WebGLRenderer({ canvas, antialias: true, powerPreference: "high-performance" });
   renderer.toneMapping = ACESFilmicToneMapping;
   renderer.shadowMap.enabled = true;
@@ -225,7 +225,7 @@ export async function createStage(canvas, { files, small, onGreeting, signal }) 
   const ears = [spring(260, 13), spring(260, 13)];
   const stamp = spring(120, 17);
   const flash = spring(20, 8);
-  let [time, exit, frame, previous, running, greeted] = [0, 0, 0, 0, false, false];
+  let [time, exit, frame, previous, running, arrived] = [0, 0, 0, 0, false, false];
   let [hovered, nextFlick, ratio, portrait] = [false, 7, 1, false];
   /* Lighter settings for a device that cannot follow: fewer fibers, then fewer pixels. */
   const lighter = [() => ram.fluff && (ram.fluff.geometry.instanceCount = 4), () => (ratio = 0.8), () => {
@@ -249,8 +249,11 @@ export async function createStage(canvas, { files, small, onGreeting, signal }) 
 
   function draw(delta) {
     time += delta;
-    const left = Math.max(0, STEPS - (time - cue.walk) * PACE);
-    const lit = smooth(0, 3.4, time);
+    const left = Math.max(0, STEPS - time * PACE);
+    const lit = smooth(0, 1.3, time);
+    ram.mesh.visible = time > 0;
+    if (ram.fluff && time === 0) ram.fluff.visible = false;
+    else if (ram.fluff) ram.fluff.visible = pace.fixed || pace.level < lighter.length;
     const settled = smooth(cue.look, cue.look + 1.5, time);
     const push = smooth(0, cue.end, time);
 
@@ -278,16 +281,15 @@ export async function createStage(canvas, { files, small, onGreeting, signal }) 
     face.intensity = 0.3 * lit;
     air.intensity = 0.34 * lit;
     scene.environmentIntensity = 0.28 * lit;
-    backdrop.material.uniforms.uLight.value = lit + shine * 0.3;
-    floor.material.uniforms.uLight.value = lit;
+    backdrop.material.uniforms.uLight.value = 1 + shine * 0.3;
+    floor.material.uniforms.uLight.value = 1;
 
-    const rise = smooth(cue.moon, cue.moon + 2.8, time);
-    moon.material.uniforms.uShown.value = rise * (1 - smooth(0.35, 0.8, exit));
-    moon.material.uniforms.uBlur.value = 0.012 + 0.16 * (1 - rise);
+    moon.material.uniforms.uShown.value = (1 - smooth(0.35, 0.8, exit));
+    moon.material.uniforms.uBlur.value = 0.012;
     moon.material.uniforms.uPulse.value = shine;
 
     dust.uniforms.uTime.value = time;
-    dust.uniforms.uShown.value = smooth(0, 3, time);
+    dust.uniforms.uShown.value = smooth(0, 2, time);
     dust.uniforms.uLeave.value = smooth(0.1, 0.8, exit);
     burst.advance(delta);
     sparkle.advance(delta);
@@ -298,9 +300,9 @@ export async function createStage(canvas, { files, small, onGreeting, signal }) 
     camera.lookAt(x * 0.03, (portrait ? 0.5 : 0.4) + exit * 0.42, 0);
     renderer.render(scene, camera);
 
-    if (!greeted && time > cue.greeting) {
-      greeted = true;
-      onGreeting?.();
+    if (!arrived && time > cue.look) {
+      arrived = true;
+      onArrival?.();
     }
   }
 
@@ -389,8 +391,6 @@ export async function createStage(canvas, { files, small, onGreeting, signal }) 
         frame = requestAnimationFrame(loop);
       } else renderer.setSize(1, 1, false);
     },
-    /* Goes straight to the last image of the film. */
-    skip: () => (time = cue.end),
     leave: (progress) => (exit = progress),
     /* Pointer position, from -1 to 1. */
     point(x, y) {
