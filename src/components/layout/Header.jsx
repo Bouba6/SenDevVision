@@ -4,7 +4,6 @@ import { Menu, X } from "lucide-react";
 import logo from "@/assets/brand/sdv-horizontal-color.svg";
 import logoReversed from "@/assets/brand/sdv-horizontal-reversed.svg";
 import { Garland } from "@/components/theme/Garland";
-import { ThemeMenu } from "@/components/theme/ThemeMenu";
 import { Button } from "@/components/ui/Button";
 import { contact, navItems } from "@/data/site";
 import { useTheme } from "@/lib/theme";
@@ -78,8 +77,6 @@ export function Header() {
           })}
           <Button to="/contact" className="ml-1 min-h-11 max-lg:hidden">Démarrer un projet</Button>
         </nav>
-
-        <ThemeMenu onOpen={() => setOpen(false)} className="max-md:-mr-6" />
 
         <button
           type="button"

@@ -3,18 +3,18 @@ import { createContext, useContext } from "react";
 /*
  * Every theme of the site. Colors live in index.css under [data-theme="id"].
  * `opening` starts the home page on the logo wearing a hat (FestiveOpening.jsx).
- * `mode` picks the light or dark base, `swatch` is the preview in the menu.
+ * `mode` picks the light or dark base, `bar` colors the phone browser's top bar.
  */
 export const themes = [
-  { id: "clair", label: "Clair", mode: "light", bar: "#0B1530", swatch: ["#ffffff", "#0b1530", "#10b981"] },
-  { id: "noir", label: "Noir", mode: "dark", bar: "#080D1A", swatch: ["#080d1a", "#eef2f9", "#10b981"] },
-  { id: "noel", label: "Noël", mode: "dark", festive: true, opening: true, bar: "#071512", swatch: ["#0c211b", "#e5484d", "#10b981"] },
-  { id: "nouvel-an", label: "Nouvel An", mode: "dark", festive: true, opening: true, bar: "#0C0A12", swatch: ["#17131f", "#fff3d0", "#e8b949"] },
-  { id: "independance", label: "4 avril", mode: "light", festive: true, bar: "#0B1530", swatch: ["#00853f", "#fdef42", "#e31b23"] },
-  { id: "korite", label: "Korité et Tabaski", mode: "dark", festive: true, bar: "#090D22", swatch: ["#111738", "#f0c75e", "#10b981"] },
-  { id: "magal", label: "Magal et Gamou", mode: "light", festive: true, bar: "#0B3B3F", swatch: ["#0b3b3f", "#fbf8f1", "#d2a03a"] },
-  { id: "octobre-rose", label: "Octobre Rose", mode: "light", festive: true, bar: "#4A1030", swatch: ["#4a1030", "#fbd9e6", "#f0709f"] },
-  { id: "lions", label: "Allez les Lions", mode: "light", festive: true, bar: "#00592D", swatch: ["#00592d", "#f9d71c", "#e31b23"] },
+  { id: "clair", mode: "light", bar: "#0B1530" },
+  { id: "noir", mode: "dark", bar: "#080D1A" },
+  { id: "noel", mode: "dark", festive: true, opening: true, bar: "#071512" },
+  { id: "nouvel-an", mode: "dark", festive: true, opening: true, bar: "#0C0A12" },
+  { id: "independance", mode: "light", festive: true, bar: "#0B1530" },
+  { id: "korite", mode: "dark", festive: true, bar: "#090D22" },
+  { id: "magal", mode: "light", festive: true, bar: "#0B3B3F" },
+  { id: "octobre-rose", mode: "light", festive: true, bar: "#4A1030" },
+  { id: "lions", mode: "light", festive: true, bar: "#00592D" },
 ];
 export const themeById = (id) => themes.find((theme) => theme.id === id);
 

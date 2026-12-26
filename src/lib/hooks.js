@@ -1,16 +1,18 @@
 import { useEffect, useState } from "react";
 
-export function useReducedMotion() {
-  const query = "(prefers-reduced-motion: reduce)";
-  const [reduced, setReduced] = useState(() => window.matchMedia(query).matches);
+export function useMedia(query) {
+  const [matches, setMatches] = useState(() => window.matchMedia(query).matches);
   useEffect(() => {
     const media = window.matchMedia(query);
-    const update = () => setReduced(media.matches);
+    const update = () => setMatches(media.matches);
+    update();
     media.addEventListener("change", update);
     return () => media.removeEventListener("change", update);
-  }, []);
-  return reduced;
+  }, [query]);
+  return matches;
 }
+
+export const useReducedMotion = () => useMedia("(prefers-reduced-motion: reduce)");
 
 /* Cycles through `length` items. Stops for reduced motion or when `paused`. */
 export function useCycle(length, delay, paused = false) {

@@ -312,8 +312,6 @@
 .bounce-road { animation: bounce-road 0.5s ease-in-out infinite; }
 .scroll-dot { animation: scroll-dot 2.2s ease-in-out infinite; }
 .wheel { animation: wheel 1.2s linear infinite; transform-box: fill-box; transform-origin: center; }
-[data-still] :is(.scroll-dot, .glow, .sway, .bounce-road, .wheel, .drive) { animation: none; }
-[data-still] .drive { transform: translateX(calc(100vw - 14rem)); }
 @media (prefers-reduced-motion: reduce) { .drive { animation: none; transform: translateX(calc(100vw - 14rem)); } }
 
 .data-flow { animation: data-flow 2.4s linear infinite; }
