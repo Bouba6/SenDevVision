@@ -44,18 +44,12 @@ function islamicDate(date) {
 const isMagal = ({ month, day }) => month === 2 && day >= 17 && day <= 20;
 const isGamou = ({ month, day }) => month === 3 && day >= 11 && day <= 14;
 
-/*
- * The theme shown every ordinary day, and in place of Christmas and New Year.
- * Put `undefined` to go back to those two, and to light or dark like the visitor's device.
- */
-const EVERYDAY = "aid";
-
 /* The celebration running on `date`, or undefined. */
 export function seasonOf(date) {
   const month = date.getMonth() + 1;
   const day = date.getDate();
-  if (!EVERYDAY && month === 12) return day <= 26 ? "noel" : "nouvel-an";
-  if (!EVERYDAY && month === 1 && day <= 6) return "nouvel-an";
+  if (month === 12) return day <= 26 ? "noel" : "nouvel-an";
+  if (month === 1 && day <= 6) return "nouvel-an";
   if (month === 4 && day <= 6) return "independance";
   if (month === 10) return "octobre-rose";
   if (isCup(date)) return "lions";
@@ -65,7 +59,7 @@ export function seasonOf(date) {
   const korite = moon.month === 10 && moon.day <= 3;
   const tabaski = moon.month === 12 && moon.day >= 9 && moon.day <= 12;
   if (korite || tabaski) return "aid";
-  return ramadan ? "korite" : EVERYDAY;
+  return ramadan ? "korite" : undefined;
 }
 
 export function greetingFor(id, date) {

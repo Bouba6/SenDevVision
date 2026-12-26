@@ -21,11 +21,24 @@ const stage = "h-[calc(100svh-72px)] min-h-[32rem] low:min-h-0";
 
 const WAIT = 60000; // beyond that a picture of the ram replaces the film
 
-/* Data saving, or a device without 3D graphics: the picture is enough. */
+/* The page first: resolves once it is loaded and has nothing left to do. */
+const pageReady = async () => {
+  if (document.readyState !== "complete") await new Promise((resolve) => window.addEventListener("load", resolve, { once: true }));
+  await new Promise((resolve) => (window.requestIdleCallback ? requestIdleCallback(resolve, { timeout: 1500 }) : setTimeout(resolve, 200)));
+};
+
+/* Data saving, slow connection, small device, or no 3D graphics: the picture is enough, the site stays quick. */
 const canPlay = () => {
-  if (navigator.connection?.saveData) return false;
+  const { connection, deviceMemory = 8, hardwareConcurrency = 8 } = navigator;
+  if (connection?.saveData || /2g|3g/.test(connection?.effectiveType) || deviceMemory <= 4 || hardwareConcurrency <= 2) return false;
   try {
-    return Boolean(document.createElement("canvas").getContext("webgl2"));
+    const gl = document.createElement("canvas").getContext("webgl2", { failIfMajorPerformanceCaveat: true });
+    if (!gl) return false;
+    /* Without a graphics chip, the processor draws everything and the page freezes. */
+    const info = gl.getExtension("WEBGL_debug_renderer_info");
+    const drawnBy = String(info ? gl.getParameter(info.UNMASKED_RENDERER_WEBGL) : "");
+    gl.getExtension("WEBGL_lose_context")?.loseContext();
+    return !/swiftshader|llvmpipe|basic render|software/i.test(drawnBy);
   } catch {
     return false;
   }
@@ -36,18 +49,18 @@ const ramFiles = (small) => (small ? { shape: smallShape, color: smallColor, nor
 
 function Greeting({ shown, still, waiting, onCelebrate, onEnter }) {
   const touch = useMedia("(hover: none)");
-  const part = (delay) => ({ className: cn("transition-[opacity,translate,filter] duration-1000 ease-out", !shown && "translate-y-4 opacity-0 blur-[6px]"), style: { transitionDelay: shown ? `${delay}ms` : "0ms" } });
+  const part = (delay) => ({ className: cn("transition-[opacity,translate] duration-700 ease-out", !shown && "translate-y-3 opacity-0"), style: { transitionDelay: shown ? `${delay}ms` : "0ms" } });
   return (
     <div data-words className="pointer-events-none absolute inset-x-0 bottom-0 flex flex-col items-center px-6 pb-[clamp(1rem,3.2svh,2rem)] low:inset-y-0 low:right-1/2 low:justify-center low:pb-0 text-center text-[#f3ead8]">
       <div {...part(0)}>
         <h2 lang="ar-Latn" className="font-[Cormorant_Variable] text-[clamp(2.6rem,min(6.4vw,11svh),6rem)] font-normal leading-none tracking-[0.12em] uppercase [margin-right:-0.12em]">Eid Mubarak</h2>
       </div>
-      <div {...part(350)}>
+      <div {...part(150)}>
         <p lang="en" className="mt-[clamp(0.6rem,1.8svh,1.1rem)] max-w-[34rem] text-[clamp(0.95rem,1.25vw,1.125rem)] text-balance text-[#c9cfc4]">
           May this blessed occasion bring peace, happiness and prosperity.
         </p>
       </div>
-      <div {...part(700)}>
+      <div {...part(300)}>
         <div className={cn("mt-[clamp(0.8rem,2.6svh,1.75rem)] flex flex-col items-center gap-3", shown && "pointer-events-auto")}>
           {!still && (
             <button type="button" lang="en" onClick={onCelebrate} className={cn("min-h-11 px-3 text-sm text-[#d9b978] transition-[color,opacity,visibility] duration-200 hover:text-[#f1d9a4]", waiting && "invisible opacity-0")}>
@@ -122,8 +135,8 @@ function MovingOpening({ onFail, children }) {
   const [small] = useState(isSmall);
   const files = ramFiles(small);
   preload(files.shape, { as: "fetch", crossOrigin: "anonymous", fetchPriority: "low" });
-  preload(files.color, { as: "image", crossOrigin: "anonymous", fetchPriority: "low" });
-  preload(files.normal, { as: "image", crossOrigin: "anonymous", fetchPriority: "low" });
+  preload(files.color, { as: "fetch", crossOrigin: "anonymous", fetchPriority: "low" });
+  preload(files.normal, { as: "fetch", crossOrigin: "anonymous", fetchPriority: "low" });
 
   const fail = useRef(onFail);
   fail.current = onFail;
@@ -153,7 +166,10 @@ function MovingOpening({ onFail, children }) {
   useEffect(() => {
     const element = canvas.current;
     const stop = new AbortController();
-    const words = requestAnimationFrame(() => setShown(true));
+    /* The words wait for their font, so that it does not change before the visitor's eyes; 2 seconds at most. */
+    const show = () => !stop.signal.aborted && setShown(true);
+    const words = setTimeout(show, 2000);
+    document.fonts.load('1em "Cormorant Variable"', "Eid Mubarak").then(show, show);
     const giveUp = () => {
       if (stop.signal.aborted) return;
       stop.abort();
@@ -161,7 +177,8 @@ function MovingOpening({ onFail, children }) {
     };
     const patience = setTimeout(giveUp, WAIT);
     element.addEventListener("webglcontextlost", giveUp);
-    import("./stage")
+    pageReady()
+      .then(() => import("./stage"))
       .then(({ createStage }) => createStage(element, { files: ramFiles(small), small, signal: stop.signal, onArrival: () => setArrived(true) }))
       .then((made) => {
         clearTimeout(patience);
@@ -173,7 +190,7 @@ function MovingOpening({ onFail, children }) {
       .catch(giveUp);
     return () => {
       clearTimeout(patience);
-      cancelAnimationFrame(words);
+      clearTimeout(words);
       element.removeEventListener("webglcontextlost", giveUp);
       stop.abort();
       film.current?.dispose();
@@ -234,7 +251,7 @@ function MovingOpening({ onFail, children }) {
   );
 }
 
-/* "The Eid Arrival": opening of the home page. `children` is the first screen of the site. */
+/* "The Eid Arrival": opening of the home page for Korité and Tabaski. `children` is the first screen of the site. */
 export default function AidOpening({ children }) {
   const { animated } = useTheme();
   const [playable, setPlayable] = useState(canPlay);

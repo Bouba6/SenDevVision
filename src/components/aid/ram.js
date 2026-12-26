@@ -1,6 +1,6 @@
 import {
   Bone, BufferAttribute, BufferGeometry, DetachedBindMode, InstancedBufferGeometry, InterleavedBuffer, InterleavedBufferAttribute,
-  Matrix4, MeshPhysicalMaterial, MeshStandardMaterial, Object3D, Skeleton, SkinnedMesh, SRGBColorSpace, TextureLoader, Vector2, Vector3,
+  Matrix4, MeshPhysicalMaterial, MeshStandardMaterial, Object3D, Skeleton, SkinnedMesh, SRGBColorSpace, Texture, Vector2, Vector3,
 } from "three";
 
 /*
@@ -103,15 +103,23 @@ function createFibers(geometry, map, layers) {
   return { geometry: stacked, material };
 }
 
+/* Decoded away from the main thread, so that the page never waits for a picture. */
+async function loadTexture(url, signal) {
+  const response = await fetch(url, { signal });
+  if (!response.ok) throw new Error(`Ram not loaded: ${response.status}`);
+  const texture = new Texture(await createImageBitmap(await response.blob(), { premultiplyAlpha: "none", colorSpaceConversion: "none" }));
+  texture.needsUpdate = true;
+  return texture;
+}
+
 export async function loadRam({ shape, color, normal, anisotropy = 4, fibers = 0, signal }) {
-  const textures = new TextureLoader();
   const [geometry, map, normalMap] = await Promise.all([
     fetch(shape, { signal }).then((response) => {
       if (!response.ok) throw new Error(`Ram not loaded: ${response.status}`);
       return response.arrayBuffer();
     }).then(readGeometry),
-    textures.loadAsync(color),
-    textures.loadAsync(normal),
+    loadTexture(color, signal),
+    loadTexture(normal, signal),
   ]);
   for (const texture of [map, normalMap]) {
     texture.flipY = false;
@@ -238,13 +246,15 @@ export async function loadRam({ shape, color, normal, anisotropy = 4, fibers = 0
   }
 
   return {
-    root, mesh, fluff, pose, ground: GROUND,
+    root, mesh, fluff, pose, textures: [map, normalMap], ground: GROUND,
     dispose() {
       geometry.dispose();
       material.dispose();
       fluff?.material.dispose();
-      map.dispose();
-      normalMap.dispose();
+      for (const texture of [map, normalMap]) {
+        texture.dispose();
+        texture.image.close();
+      }
       mesh.skeleton.dispose();
     },
   };

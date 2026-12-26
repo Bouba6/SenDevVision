@@ -21,6 +21,9 @@ const smooth = (from, to, value) => {
   return t * t * (3 - 2 * t);
 };
 
+/* Lets the page answer the visitor between two pieces of work. */
+const breathe = () => new Promise((resolve) => setTimeout(resolve, 0));
+
 /* Follows a target like a weight on a spring: used for everything the visitor triggers. */
 const spring = (stiffness, damping) => ({
   value: 0, speed: 0, target: 0,
@@ -151,6 +154,7 @@ export async function createStage(canvas, { files, small, onArrival, signal }) {
 
   const scene = new Scene();
   scene.fog = new Fog(NIGHT, 7.5, 12);
+  await breathe();
   const light = studio(renderer);
   scene.environment = light.texture;
   release.push(() => light.dispose());
@@ -232,7 +236,16 @@ export async function createStage(canvas, { files, small, onArrival, signal }) {
     ratio = 0.62;
     if (ram.fluff) ram.fluff.visible = false;
   }];
-  const pace = { level: 0, frames: 0, total: 0, before: 0, fixed: false };
+  /* `heavy`: even the lightest settings are too much, so the scene stops when nothing happens. */
+  const pace = { level: 0, frames: 0, total: 0, before: 0, fixed: false, heavy: false };
+  let calmFrom = cue.end + 1; // moment of the film from which the scene draws less often
+  const wake = () => {
+    calmFrom = Math.max(calmFrom, time + 3.5);
+    if (running && !frame) {
+      previous = 0;
+      frame = requestAnimationFrame(loop);
+    }
+  };
   const timers = new Set();
   const later = (wait, act) => {
     const id = setTimeout(() => {
@@ -332,6 +345,7 @@ export async function createStage(canvas, { files, small, onArrival, signal }) {
   /*
    * Every 45 frames: too slow, so try something lighter. If that changes nothing, the browser
    * itself holds the rate back (a phone saving its battery), so the full quality returns.
+   * Slower than that, the device is really struggling.
    */
   function follow(passed) {
     pace.total += passed;
@@ -340,6 +354,8 @@ export async function createStage(canvas, { files, small, onArrival, signal }) {
     pace.frames = pace.total = 0;
     if (pace.before && mean > pace.before * 0.88) {
       pace.fixed = true;
+      pace.heavy = mean > 45;
+      if (pace.heavy) return;
       ratio = 1;
       if (ram.fluff) {
         ram.fluff.visible = true;
@@ -350,27 +366,61 @@ export async function createStage(canvas, { files, small, onArrival, signal }) {
       pace.before = mean;
       lighter[pace.level++]();
       resize();
-    } else pace.before = 0;
+    } else {
+      pace.before = 0;
+      pace.heavy = pace.level === lighter.length && mean > 30;
+    }
   }
 
   function loop(now) {
+    frame = 0;
     if (!running) return;
+    const calm = time > calmFrom;
+    if (calm && pace.heavy && previous) return; // the last image stays
     frame = requestAnimationFrame(loop);
     const passed = previous ? now - previous : 16;
+    if (calm && previous && passed < 30) return; // at rest, half the images are enough
     previous = now;
-    if (!pace.fixed && passed < 200) follow(passed);
+    if (!calm && !pace.fixed) follow(Math.min(passed, 200));
     draw(Math.min(0.1, passed / 1000));
   }
 
+  /*
+   * Everything is prepared in small steps before the film: textures, programs, then one hidden image
+   * per part of the scene. Done at once in the first image, it would freeze the page for a moment.
+   */
   resize();
-  await renderer.compileAsync(scene, camera);
-  if (signal?.aborted) {
+  const parts = [ram.mesh, shade, floor, ram.fluff, dust.points, burst.points, sparkle.points].filter(Boolean);
+  const steps = [
+    ...ram.textures.map((texture) => () => renderer.initTexture(texture)),
+    () => renderer.compileAsync(scene, camera),
+    () => {
+      /* The mirror needs its own version of the programs. */
+      renderer.setRenderTarget(floor.getRenderTarget());
+      const compiled = renderer.compileAsync(scene, camera);
+      renderer.setRenderTarget(null);
+      return compiled;
+    },
+    ...parts.map((part) => () => {
+      const states = parts.map((item) => item.visible);
+      parts.forEach((item) => (item.visible = item === part));
+      renderer.render(scene, camera);
+      parts.forEach((item, index) => (item.visible = states[index]));
+    }),
+  ];
+  try {
+    for (const step of steps) {
+      await step();
+      await breathe();
+      signal?.throwIfAborted();
+    }
+  } catch (error) {
     dispose();
-    signal.throwIfAborted();
+    throw error;
   }
   const watch = new ResizeObserver(() => {
     resize();
-    if (!running && canvas.clientWidth) draw(0);
+    if (!frame && canvas.clientWidth) draw(0);
   });
   watch.observe(canvas);
   release.push(() => watch.disconnect(), () => {
@@ -386,6 +436,7 @@ export async function createStage(canvas, { files, small, onArrival, signal }) {
       running = on;
       previous = 0;
       cancelAnimationFrame(frame);
+      frame = 0;
       if (on) {
         resize();
         frame = requestAnimationFrame(loop);
@@ -394,6 +445,7 @@ export async function createStage(canvas, { files, small, onArrival, signal }) {
     leave: (progress) => (exit = progress),
     /* Pointer position, from -1 to 1. */
     point(x, y) {
+      wake();
       lean[0].target = x;
       lean[1].target = y;
       gaze[0].target = x;
@@ -402,6 +454,7 @@ export async function createStage(canvas, { files, small, onArrival, signal }) {
     hello(on) {
       if (on === hovered) return;
       hovered = on;
+      wake();
       tilt.target = on ? 0.13 : 0;
       if (!on || time < cue.look) return;
       flick(0);
@@ -410,6 +463,7 @@ export async function createStage(canvas, { files, small, onArrival, signal }) {
     },
     celebrate() {
       if (time < cue.look) return;
+      wake();
       burst.fire();
       flash.speed += 7;
       toss.speed -= 3.6;
