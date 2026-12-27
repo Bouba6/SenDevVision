@@ -20,7 +20,7 @@ export default function BackgroundSound() {
         hasStartedRef.current = true;
         console.log("🎵 Audio démarré automatiquement");
         return true;
-      } catch (err) {
+      } catch {
         console.log("⏸️ Autoplay bloqué, attente d'interaction utilisateur");
 
         return false;
