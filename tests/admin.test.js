@@ -7,6 +7,7 @@ import { test } from "node:test";
 process.env.PHOTOS_DIR = mkdtempSync(path.join(tmpdir(), "photos-"));
 const photos = await import("../api/photos.js");
 const photo = await import("../api/photo.js");
+const texts = await import("../api/texts.js");
 const session = await import("../api/session.js");
 
 const url = "http://localhost/api/photos";
@@ -57,5 +58,22 @@ test("une photo envoyée remplace la précédente, puis se retire", async () => 
   assert.equal((await photo.GET(new Request(`http://localhost${first.src}`))).status, 404);
   assert.equal((await photo.GET(new Request("http://localhost/api/photo?name=../package.json"))).status, 404);
   await photos.DELETE(new Request(`${url}?member=ameth`, { method: "DELETE", headers: { cookie } }));
-  assert.deepEqual(await (await photos.GET(new Request(url))).json(), { photos: {} });
+  assert.deepEqual(await (await photos.GET(new Request(url))).json(), { photos: {}, texts: {} });
+});
+
+test("le titre et le descriptif se changent, puis reviennent à l'origine", async () => {
+  const cookie = await enter();
+  const send = (body, headers = { cookie }, member = "ameth") =>
+    texts.POST(new Request(`http://localhost/api/texts?member=${member}`, { method: "POST", headers, body: JSON.stringify(body) }));
+  assert.equal((await send({ role: "a", quote: "b" }, {})).status, 401);
+  assert.equal((await send({ role: " ", quote: "b" })).status, 400);
+  assert.equal((await send({ role: "a", quote: "b".repeat(601) })).status, 400);
+  assert.equal((await send({ role: "a", quote: "b" }, { cookie }, "../x")).status, 400);
+  await send({ role: "Premier", quote: "Avant" });
+  await new Promise((resolve) => setTimeout(resolve, 5));
+  await send({ role: " Chef de projet ", quote: "Une\nphrase", image: "x" });
+  assert.deepEqual((await (await photos.GET(new Request(url))).json()).texts, { ameth: { role: "Chef de projet", quote: "Une phrase" } });
+  const remove = (headers) => texts.DELETE(new Request("http://localhost/api/texts?member=ameth", { method: "DELETE", headers }));
+  assert.equal((await remove({})).status, 401);
+  assert.deepEqual((await (await remove({ cookie })).json()).texts, {});
 });

@@ -1,21 +1,7 @@
-import { dangerouslyDeleteByTag } from "@vercel/functions";
-import { buildName, detectExt, latest, maxBytes, types } from "../server/photos.js";
+import { buildName, detectExt, maxBytes, types } from "../server/photos.js";
 import { isAdmin, reply } from "../server/session.js";
 import { store } from "../server/store.js";
-
-const tag = "team-photos";
-const closed = () => reply({ error: "Session terminée : reconnectez-vous." }, 401);
-const unavailable = (error) => {
-  console.error("Stockage des photos :", error);
-  return reply({ error: "Le stockage des photos ne répond pas. Réessayez dans un instant." }, 503);
-};
-
-/* Visitors get a copy kept for a day by Vercel, and dropped as soon as a photo changes. */
-async function refresh() {
-  if (process.env.VERCEL) await dangerouslyDeleteByTag(tag).catch((error) => console.error("Cache :", error));
-}
-
-const current = async () => ({ photos: latest(await store.names("team/")) });
+import { closed, current, isMember, replace, tag, unavailable } from "../server/team.js";
 
 export async function GET(request) {
   const forAdmin = new URL(request.url, "http://localhost").searchParams.has("admin");
@@ -30,8 +16,8 @@ export async function GET(request) {
     });
   } catch (error) {
     if (forAdmin) return unavailable(error);
-    console.error("Stockage des photos :", error);
-    return reply({ photos: {} }, 200, { "Vercel-CDN-Cache-Control": "max-age=300", "Vercel-Cache-Tag": tag });
+    console.error("Stockage de l'équipe :", error);
+    return reply({ photos: {}, texts: {} }, 200, { "Vercel-CDN-Cache-Control": "max-age=300", "Vercel-Cache-Tag": tag });
   }
 }
 
@@ -45,28 +31,13 @@ export async function POST(request) {
   const query = Object.fromEntries(new URL(request.url, "http://localhost").searchParams);
   const name = buildName({ ...query, cut: query.cut === "1", ext });
   if (!name) return reply({ error: "Cadrage ou membre invalide." }, 400);
-  try {
-    const previous = await store.names(`team/${query.member}/`);
-    await store.save(name, bytes, types[ext]);
-    if (previous.length) await store.remove(previous);
-    await refresh();
-    return reply(await current());
-  } catch (error) {
-    return unavailable(error);
-  }
+  return replace(`team/${query.member}/`, () => store.save(name, bytes, types[ext]));
 }
 
 /* Back to the photo that ships with the site. */
 export async function DELETE(request) {
   if (!isAdmin(request)) return closed();
   const member = new URL(request.url, "http://localhost").searchParams.get("member") ?? "";
-  if (!/^[a-z]{2,30}$/.test(member)) return reply({ error: "Membre invalide." }, 400);
-  try {
-    const names = await store.names(`team/${member}/`);
-    if (names.length) await store.remove(names);
-    await refresh();
-    return reply(await current());
-  } catch (error) {
-    return unavailable(error);
-  }
+  if (!isMember(member)) return reply({ error: "Membre invalide." }, 400);
+  return replace(`team/${member}/`);
 }

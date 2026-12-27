@@ -1,8 +1,12 @@
 import { useEffect, useState } from "react";
 import { team } from "@/data/team";
 
-/* Photos changed from the admin page replace those shipped with the site. */
-export const withPhotos = (photos) => team.map((member) => (photos[member.id] ? { ...member, ...photos[member.id], image: photos[member.id].src } : member));
+/* Photos and texts changed from the admin page replace those shipped with the site. */
+export const withChanges = ({ photos = {}, texts = {} }) =>
+  team.map((member) => {
+    const photo = photos[member.id];
+    return { ...member, ...texts[member.id], ...(photo && { ...photo, image: photo.src }) };
+  });
 
 const loads = (src) =>
   new Promise((resolve) => {
@@ -17,9 +21,9 @@ const loads = (src) =>
 let request;
 async function fetchTeam() {
   const response = await fetch("/api/photos");
-  const { photos } = await response.json();
+  const { photos, texts } = await response.json();
   const ready = await Promise.all(Object.entries(photos).map(async ([id, photo]) => [id, (await loads(photo.src)) && photo]));
-  return withPhotos(Object.fromEntries(ready));
+  return withChanges({ photos: Object.fromEntries(ready), texts });
 }
 
 export const forgetTeam = () => { request = undefined; };
