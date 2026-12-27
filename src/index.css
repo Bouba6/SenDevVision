@@ -1,5 +1,6 @@
 @import "tailwindcss";
 @import "@fontsource-variable/host-grotesk";
+@import "@fontsource/playfair-display/latin-500-italic.css";
 
 /* ------------------------------------------------------------------
    SEN DEV VISION — design system
@@ -10,6 +11,7 @@
 
 @theme {
   --font-sans: "Host Grotesk Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-festive: "Playfair Display", Georgia, serif;
 
   /* Brand */
   --color-ink: #0b1530; /* text */

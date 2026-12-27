@@ -1,41 +1,36 @@
 import { useEffect, useRef } from "react";
 import { animate, useMotionValueEvent, useScroll, useSpring } from "framer-motion";
 import symbol from "@/assets/brand/sdv-symbol-reversed.svg?raw";
-import santaHat from "@/assets/brand/santa-hat.svg";
-import partyHat from "@/assets/brand/party-hat.svg";
+import santaHat from "@/assets/brand/santa-hat.webp";
 import ramHorns from "@/assets/brand/ram-horns.svg";
 import { SantaHatLogo } from "@/components/effects/SantaHatLogo";
 import { useTheme } from "@/lib/theme";
-import noelLandscape from "@/assets/festive/noel-landscape.svg";
-import newYearCity from "@/assets/festive/new-year-city.svg";
+import cabin from "@/assets/festive/cabin.webp";
 import eidNight from "@/assets/festive/eid-night.svg";
-import { Backdrop, Fireworks } from "./Backdrop";
+import { Backdrop } from "./Backdrop";
 
 /* The original logo, untouched. A canvas only needs to be told its size. */
 const logo = `data:image/svg+xml,${encodeURIComponent(symbol.replace("<svg ", '<svg width="1040" height="1040" '))}`;
 
-/* The drooping end of the Santa hat, as fractions of the drawing: it swings on its own. */
-const tail = [[0.655, 0.375], [0.79, 0.2], [0.995, 0.2], [0.995, 0.74], [0.742, 0.74], [0.742, 0.54], [0.705, 0.42]];
+/* The drooping end of the Santa hat (it falls away from the emerald triangle), as fractions of the picture: it swings on its own. */
+const tail = [[0.235, 0.615], [0.04, 0.54], [-0.03, 0.54], [-0.03, 1.03], [0.31, 1.03], [0.31, 0.77], [0.235, 0.72]];
+
+/* Christmas and New Year: in the snow, in front of a cabin. On a phone, the picture is held on its door. */
+const winter = {
+  backdrop: cabin,
+  door: 0.868,
+  serif: true,
+  alt: "Logo SenDevVision coiffé d'un bonnet de Noël",
+  action: "Lancer le bonnet",
+  far: "#1c0e07",
+  hat: { hat: santaHat, hatWidth: 0.8, hatX: 0.225, hatY: 0.05, hatRotate: 4, hatAnchor: [0.55, 0.5], hatTail: tail },
+  ground: { groundLight: "rgb(196 206 234)", groundShade: "rgb(112 130 172)" },
+};
 
 /* What changes from one celebration to the other. Positions are fractions of the logo. `stays`: thrown only by the visitor. */
 const looks = {
-  noel: {
-    backdrop: noelLandscape,
-    alt: "Logo SenDevVision coiffé d'un bonnet de Noël",
-    action: "Lancer le bonnet",
-    far: "#0f3a2f",
-    hat: { hat: santaHat, hatWidth: 0.98, hatX: 0.47, hatY: 0.075, hatRotate: -5, hatAnchor: [0.445, 0.93], hatTail: tail },
-    ground: { groundLight: "rgb(214 234 227)", groundShade: "rgb(104 156 140)" },
-  },
-  "nouvel-an": {
-    backdrop: newYearCity,
-    fireworks: true,
-    alt: "Logo SenDevVision coiffé d'un chapeau de fête doré",
-    action: "Lancer le chapeau",
-    far: "#2c2244",
-    hat: { hat: partyHat, hatWidth: 0.56, hatX: 0.42, hatY: 0.055, hatRotate: -9, hatAnchor: [0.5, 0.95], snow: 0 },
-    ground: { groundLight: "rgb(226 214 240)", groundShade: "rgb(140 120 170)" },
-  },
+  noel: winter,
+  "nouvel-an": winter,
   aid: {
     backdrop: eidNight,
     alt: "Logo SenDevVision portant des cornes de bélier",
@@ -69,7 +64,7 @@ function triangleIn(width, height) {
 
 function Scene({ onEnter, still }) {
   const { greeting, theme } = useTheme();
-  const { backdrop, fireworks, alt, action, stays, hat, ground } = looks[theme.id];
+  const { backdrop, door, serif, alt, action, stays, hat, ground } = looks[theme.id];
   const api = useRef(null);
   const timers = useRef([]);
   useEffect(() => () => timers.current.forEach(clearTimeout), []);
@@ -83,8 +78,8 @@ function Scene({ onEnter, still }) {
   return (
     <>
       <div data-zoom className="absolute inset-0 origin-top-left">
-        <Backdrop src={backdrop} />
-        {fireworks && !still && <Fireworks />}
+        <Backdrop src={backdrop} door={door} />
+        {door && <div aria-hidden="true" className="absolute inset-0 bg-linear-to-b from-[#120804]/85 via-transparent via-45% to-[#120804]/35" />}
         <SantaHatLogo
           className="!absolute inset-0"
           src={logo}
@@ -105,8 +100,8 @@ function Scene({ onEnter, still }) {
         className="pointer-events-none absolute inset-0 flex flex-col items-center justify-between px-5 pb-[clamp(1.25rem,4svh,2.5rem)] pt-[clamp(1.25rem,5svh,3.5rem)] text-center"
       >
         <div>
-          <p className="text-display font-semibold">{greeting}</p>
-          <p className="mt-3 text-lead text-slate">De la part de l'équipe SenDevVision</p>
+          <p className={serif ? "font-festive font-medium italic text-[clamp(2.5rem,min(7vw,10svh),5.5rem)] leading-none" : "text-display font-semibold"}>{greeting}</p>
+          <p className={`mt-3 text-lead ${serif ? "text-white/80" : "text-slate"}`}>De la part de l'équipe SenDevVision</p>
         </div>
         {/* Invites to scroll. A click plays the entrance too. */}
         <button
