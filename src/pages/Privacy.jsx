@@ -15,7 +15,7 @@ const parts = [
   },
   {
     title: "Changer d'avis",
-    body: "Le lien « Mesure d'audience », en bas de chaque page, rouvre la question. Si vous refusez, la mesure s'arrête et ses cookies sont supprimés. Nous reposons la question après six mois.",
+    body: "Le lien « Gérer les cookies », en bas de chaque page, rouvre vos préférences. Si vous refusez, la mesure s'arrête et ses cookies sont supprimés. Nous reposons la question après six mois.",
   },
   {
     title: "Ce que le site garde sur votre appareil",
