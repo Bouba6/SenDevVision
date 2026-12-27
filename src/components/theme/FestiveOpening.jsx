@@ -2,6 +2,7 @@ import { useEffect, useRef } from "react";
 import { animate, useMotionValueEvent, useScroll, useSpring } from "framer-motion";
 import symbol from "@/assets/brand/sdv-symbol-reversed.svg?raw";
 import santaHat from "@/assets/brand/santa-hat.webp";
+import partyHat from "@/assets/brand/party-hat.webp";
 import ramHorns from "@/assets/brand/ram-horns.svg";
 import { SantaHatLogo } from "@/components/effects/SantaHatLogo";
 import { useTheme } from "@/lib/theme";
@@ -30,7 +31,12 @@ const winter = {
 /* What changes from one celebration to the other. Positions are fractions of the logo. `stays`: thrown only by the visitor. */
 const looks = {
   noel: winter,
-  "nouvel-an": winter,
+  "nouvel-an": {
+    ...winter,
+    alt: "Logo SenDevVision coiffé d'un chapeau de fête doré",
+    action: "Lancer le chapeau",
+    hat: { hat: partyHat, hatWidth: 0.54, hatX: 0.3, hatY: 0.055, hatRotate: -8, hatAnchor: [0.5, 0.95] },
+  },
   aid: {
     backdrop: eidNight,
     alt: "Logo SenDevVision portant des cornes de bélier",
