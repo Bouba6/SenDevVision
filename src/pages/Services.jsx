@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { Phone } from "lucide-react";
+import { LensTitle } from "@/components/effects/LensTitle";
 import { ScrollStack } from "@/components/effects/ScrollStack";
 import { Button } from "@/components/ui/Button";
 import { TechList } from "@/components/ui/TechList";
@@ -119,10 +120,10 @@ export default function ServicesPage() {
   usePageTitle("Services");
   return (
     <>
-      <section>
+      <section className="overflow-x-clip">
         <div className="shell grid items-center gap-x-16 gap-y-12 pb-20 pt-10 lg:grid-cols-2 lg:pb-28 lg:pt-16">
           <div>
-            <h1 className="text-display">Créer. Innover. Transformer.</h1>
+            <LensTitle words={["Créer", "Innover", "Transformer"]} hidden={["Design", "Code", "Cloud"]} className="text-display" />
             <p className="mt-6 max-w-lg text-lead text-slate">
               Votre vision, notre expertise. Nous concevons des expériences digitales qui définissent l'avenir
               et génèrent des résultats.
