@@ -3,7 +3,7 @@ import { Link } from "react-router-dom";
 import { ArrowLeft, ArrowRight, Github, Linkedin, Mail } from "lucide-react";
 import { Modal } from "@/components/ui/Modal";
 import { Portrait } from "@/components/ui/Portrait";
-import { team } from "@/data/team";
+import { useTeam } from "@/lib/teamPhotos";
 import { cn } from "@/lib/utils";
 
 const grounds = ["bg-mint", "bg-haze", "bg-haze", "bg-mint", "bg-haze", "bg-emerald", "bg-mint"];
@@ -58,6 +58,7 @@ function MemberProfile({ member, ground, onPrevious, onNext }) {
 }
 
 export function TeamGrid() {
+  const team = useTeam();
   const [index, setIndex] = useState(null);
   const move = (step) => setIndex((current) => (current + step + team.length) % team.length);
 

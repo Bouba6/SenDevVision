@@ -30,4 +30,8 @@ export default [
       ],
     },
   },
+  {
+    files: ['api/**/*.js', 'server/**/*.js', 'tests/**/*.js'],
+    languageOptions: { ecmaVersion: 2022, globals: globals.node },
+  },
 ]

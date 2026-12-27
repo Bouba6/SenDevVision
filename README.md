@@ -41,7 +41,9 @@ src/
     ui/          boutons, champs, onglets
   data/          textes, services, équipe
   lib/           calendrier, canvas, formulaire
-tests/           calendrier des fêtes
+api/             fonctions Vercel : session et photos de l'équipe
+server/          code partagé par ces fonctions
+tests/           calendrier des fêtes, admin des photos
 ```
 
 ## Lancer le projet
@@ -58,10 +60,14 @@ npm run dev
 | --- | --- |
 | `npm run dev` | site en local |
 | `npm run lint` | vérifie le code |
-| `npm test` | teste le calendrier des fêtes |
+| `npm test` | teste le calendrier des fêtes et l'admin |
 | `npm run build` | prépare la version en ligne |
 
 Sans la clé `VITE_WEB3_FORMS_API_KEY`, tout fonctionne sauf l'envoi du formulaire.
+
+## Changer les photos de l'équipe
+
+La page `/#/admin`, protégée par mot de passe, permet de remplacer et de recadrer les portraits sans toucher au code. En ligne, il faut un stockage Vercel Blob **privé** relié au projet et la variable `ADMIN_PASSWORD` (16 caractères au moins) ; sans elle, l'admin reste fermé. En local, `ADMIN_PASSWORD` se met dans `.env.local` et les photos vont dans `.photos/`.
 
 ## Travailler à plusieurs
 
