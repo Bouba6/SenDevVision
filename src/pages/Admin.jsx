@@ -1,12 +1,16 @@
 import { useEffect, useState } from "react";
-import { ImageUp, LogOut } from "lucide-react";
+import { ImageUp, LogOut, PenLine } from "lucide-react";
 import { Button } from "@/components/ui/Button";
 import { Field } from "@/components/ui/Field";
 import { Modal } from "@/components/ui/Modal";
 import { Portrait } from "@/components/ui/Portrait";
 import { usePageTitle } from "@/lib/hooks";
 import { preparePhoto } from "@/lib/preparePhoto";
-import { forgetTeam, withPhotos } from "@/lib/teamPhotos";
+import { forgetTeam, withChanges } from "@/lib/teamChanges";
+
+// The same limits as `server/texts.js`, which has the last word.
+const roleMax = 80;
+const quoteMax = 600;
 
 async function call(path, options) {
   let response;
@@ -91,18 +95,49 @@ function Editor({ member, draft, onFrame, onSave, onCancel, busy, error }) {
   );
 }
 
+function TextEditor({ member, onSave, onCancel, busy, error }) {
+  const [role, setRole] = useState(member.role);
+  const [quote, setQuote] = useState(member.quote);
+  const submit = (event) => {
+    event.preventDefault();
+    onSave({ role, quote });
+  };
+  return (
+    <form onSubmit={submit} className="space-y-6 p-6 sm:p-9">
+      <h2 id="text-title" className="pr-10 text-[1.5rem] leading-tight tracking-tight">{member.name}</h2>
+      <Field id="member-role" label="Titre" required maxLength={roleMax} value={role} onChange={(event) => setRole(event.target.value)} />
+      <Field
+        as="textarea"
+        id="member-quote"
+        label="Descriptif"
+        required
+        maxLength={quoteMax}
+        rows={7}
+        value={quote}
+        onChange={(event) => setQuote(event.target.value)}
+        hint={`Les guillemets s'ajoutent tout seuls. ${quote.length} caractères sur ${quoteMax}.`}
+      />
+      {error && <p role="alert" className="text-[0.9375rem] text-danger">{error}</p>}
+      <div className="flex flex-wrap gap-3">
+        <Button type="submit" disabled={busy || !role.trim() || !quote.trim()}>{busy ? "Envoi…" : "Mettre en ligne"}</Button>
+        <Button variant="outline" onClick={onCancel} disabled={busy}>Annuler</Button>
+      </div>
+    </form>
+  );
+}
+
 export default function AdminPage() {
   usePageTitle("Admin");
-  const [photos, setPhotos] = useState(null);
+  const [changes, setChanges] = useState(null);
   const [state, setState] = useState("loading");
   const [draft, setDraft] = useState(null);
+  const [writing, setWriting] = useState(null);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
   const [notice, setNotice] = useState("");
 
   const open = async () => {
-    const body = await call("/api/photos?admin");
-    setPhotos(body.photos);
+    setChanges(await call("/api/photos?admin"));
     setState("open");
   };
 
@@ -115,6 +150,7 @@ export default function AdminPage() {
 
   const closeDraft = () => {
     setDraft(null);
+    setWriting(null);
     setError("");
   };
 
@@ -133,7 +169,7 @@ export default function AdminPage() {
     setBusy(true);
     setError("");
     try {
-      setPhotos((await send()).photos);
+      setChanges(await send());
       forgetTeam();
       closeDraft();
       setNotice(message);
@@ -161,6 +197,16 @@ export default function AdminPage() {
     window.confirm(`Supprimer la photo envoyée pour ${member.name} et remettre celle d'origine ?`) &&
     change(() => call(`/api/photos?member=${member.id}`, { method: "DELETE" }), `${member.name} a retrouvé sa photo d'origine.`);
 
+  const saveText = (text) =>
+    change(
+      () => call(`/api/texts?member=${writing.id}`, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(text) }),
+      `Le texte de ${writing.name} est en ligne.`
+    );
+
+  const restoreText = (member) =>
+    window.confirm(`Effacer le texte modifié de ${member.name} et remettre celui d'origine ?`) &&
+    change(() => call(`/api/texts?member=${member.id}`, { method: "DELETE" }), `${member.name} a retrouvé son texte d'origine.`);
+
   const leave = async () => {
     await call("/api/session", { method: "DELETE" }).catch(() => {});
     setNotice("");
@@ -171,22 +217,23 @@ export default function AdminPage() {
     <section className="shell min-h-[70vh] pb-20 pt-10 lg:pb-28 lg:pt-20">
       <div className="flex flex-wrap items-end justify-between gap-5">
         <div>
-          <h1 className="text-display">Photos de l'équipe</h1>
-          {state === "open" && <p className="mt-4 max-w-xl text-lead text-slate">Choisissez une photo, ajustez le cadrage, mettez en ligne. Une photo sans fond rend mieux.</p>}
+          <h1 className="text-display">L'équipe</h1>
+          {state === "open" && <p className="mt-4 max-w-xl text-lead text-slate">Changez la photo, le titre ou le descriptif de chacun. Une photo sans fond rend mieux.</p>}
         </div>
         {state === "open" && <Button variant="outline" onClick={leave}><LogOut className="size-4" /> Se déconnecter</Button>}
       </div>
 
       <p role="status" className={notice ? "mt-6 font-medium text-emerald-deep" : "sr-only"}>{notice}</p>
-      {error && !draft && <p role="alert" className="mt-6 text-danger">{error}</p>}
+      {error && !draft && !writing && <p role="alert" className="mt-6 text-danger">{error}</p>}
       {state === "closed" && <Login onOpen={() => { setError(""); return open(); }} />}
 
       {state === "open" && (
         <ul className="mt-10 grid grid-cols-2 gap-x-4 gap-y-10 sm:gap-x-5 lg:grid-cols-4">
-          {withPhotos(photos).map((member) => (
+          {withChanges(changes).map((member) => (
             <li key={member.id}>
               <Portrait member={member} className="aspect-[4/5] rounded-tl-[clamp(3rem,8vw,7rem)] bg-mint" />
               <p className="mt-4 font-semibold leading-snug">{member.name}</p>
+              <p className="mt-1 text-[0.9375rem] leading-snug text-slate">{member.role}</p>
               <label className="mt-2 inline-flex min-h-11 cursor-pointer items-center gap-2 font-medium underline decoration-emerald decoration-2 underline-offset-[6px] focus-within:outline-2 focus-within:outline-offset-4">
                 <ImageUp className="size-[1.125rem]" /> Changer la photo
                 <input
@@ -198,9 +245,17 @@ export default function AdminPage() {
                   onChange={(event) => { choose(member, event.target.files[0]); event.target.value = ""; }}
                 />
               </label>
-              {photos[member.id] && (
+              <button type="button" disabled={busy} onClick={() => { setNotice(""); setError(""); setWriting(member); }} aria-haspopup="dialog" className="flex min-h-11 items-center gap-2 text-left font-medium underline decoration-emerald decoration-2 underline-offset-[6px]">
+                <PenLine className="size-[1.125rem] shrink-0" /> Modifier le texte
+              </button>
+              {changes.photos[member.id] && (
                 <button type="button" disabled={busy} onClick={() => restore(member)} className="block min-h-11 text-left text-[0.9375rem] text-slate underline underline-offset-4 hover:text-ink">
                   Remettre la photo d'origine
+                </button>
+              )}
+              {changes.texts[member.id] && (
+                <button type="button" disabled={busy} onClick={() => restoreText(member)} className="block min-h-11 text-left text-[0.9375rem] text-slate underline underline-offset-4 hover:text-ink">
+                  Remettre le texte d'origine
                 </button>
               )}
             </li>
@@ -212,6 +267,9 @@ export default function AdminPage() {
         {draft && (
           <Editor member={draft.member} draft={draft} busy={busy} error={error} onFrame={(frame) => setDraft({ ...draft, frame })} onSave={save} onCancel={closeDraft} />
         )}
+      </Modal>
+      <Modal open={Boolean(writing)} onClose={() => !busy && closeDraft()} labelledBy="text-title" width="max-w-2xl">
+        {writing && <TextEditor key={writing.id} member={writing} busy={busy} error={error} onSave={saveText} onCancel={closeDraft} />}
       </Modal>
     </section>
   );

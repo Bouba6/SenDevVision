@@ -3,7 +3,7 @@ import { Link } from "react-router-dom";
 import { ArrowLeft, ArrowRight, Github, Linkedin, Mail } from "lucide-react";
 import { Modal } from "@/components/ui/Modal";
 import { Portrait } from "@/components/ui/Portrait";
-import { useTeam } from "@/lib/teamPhotos";
+import { useTeam } from "@/lib/teamChanges";
 import { cn } from "@/lib/utils";
 
 const grounds = ["bg-mint", "bg-haze", "bg-haze", "bg-mint", "bg-haze", "bg-emerald", "bg-mint"];
