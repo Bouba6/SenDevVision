@@ -6,6 +6,7 @@ import { Button } from "@/components/ui/Button";
 import { Field } from "@/components/ui/Field";
 import { Select } from "@/components/ui/Select";
 import { emptyForm, maxLengths, sendContactForm, suggestEmail, validateField, validateForm } from "@/lib/contactForm";
+import { trackEvent } from "@/lib/analytics";
 
 const serviceOptions = [
   "Développement Web",
@@ -61,6 +62,7 @@ export function ContactForm() {
         setStatus("idle");
         return;
       }
+      trackEvent("generate_lead", { service: values.service });
       toast.success("Votre demande a été envoyée !");
       setValues(emptyForm);
       setErrors({});

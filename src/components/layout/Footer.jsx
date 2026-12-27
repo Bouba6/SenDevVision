@@ -4,6 +4,7 @@ import logo from "@/assets/brand/sdv-horizontal-reversed.svg";
 import { contact, navItems } from "@/data/site";
 import { services } from "@/data/services";
 import { useReducedMotion } from "@/lib/hooks";
+import { AudienceLink } from "./AudienceConsent";
 
 const linkClasses = "inline-block py-1.5 text-slate-inverse transition-colors duration-200 hover:text-white";
 
@@ -45,6 +46,7 @@ export function Footer() {
       <div className="shell pb-10 lg:pb-14">
         <div className="flex flex-wrap items-center justify-between gap-x-8 gap-y-2 border-t border-line-inverse py-5 text-[0.9375rem] text-slate-inverse">
           <p>© {new Date().getFullYear()} SenDevVision. Tous droits réservés.</p>
+          <AudienceLink className="inline-flex min-h-11 items-center transition-colors duration-200 hover:text-white" />
           <button
             type="button"
             onClick={() => window.scrollTo({ top: 0, behavior: reduced ? "auto" : "smooth" })}

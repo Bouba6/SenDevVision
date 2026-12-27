@@ -3,6 +3,7 @@ import { Outlet, useLocation } from "react-router-dom";
 import { useTheme } from "@/lib/theme";
 import { cn } from "@/lib/utils";
 import { ShapeDefs } from "@/components/ui/Shapes";
+import { AudienceConsent } from "./AudienceConsent";
 import { Footer } from "./Footer";
 import { Header } from "./Header";
 
@@ -39,6 +40,7 @@ export function Layout() {
         <Outlet />
       </main>
       <Footer />
+      <AudienceConsent />
     </div>
   );
 }
