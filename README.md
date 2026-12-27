@@ -1,12 +1,70 @@
-# React + Vite
+# SenDevVision
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+[![CI](https://github.com/Bouba6/SenDevVision/actions/workflows/ci.yml/badge.svg)](https://github.com/Bouba6/SenDevVision/actions/workflows/ci.yml)
 
-Currently, two official plugins are available:
+Le site de SenDevVision, une équipe de développeurs à Dakar : sites web, applications mobiles, solutions sur mesure, IA et cloud.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+**En ligne : [sendevvision.vercel.app](https://sendevvision.vercel.app)**
 
-## Expanding the ESLint configuration
+![Page d'accueil](docs/accueil.jpg)
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+## Ce qu'il y a d'intéressant
+
+**Des thèmes qui changent tout seuls.** Le site suit le calendrier : Noël, Nouvel An, Indépendance, Ramadan, Korité, Tabaski, Magal, Gamou, Octobre Rose et la CAN. Les fêtes musulmanes sont calculées avec le calendrier lunaire du navigateur, sans bibliothèque. Le reste de l'année, le site suit le mode clair ou sombre du visiteur.
+→ [`src/lib/theme.js`](src/lib/theme.js), testé dans [`tests/theme.test.js`](tests/theme.test.js)
+
+**Une ouverture qu'on traverse.** Pendant certaines fêtes, on entre dans le site en passant à travers le triangle du logo, au rythme du défilement.
+→ [`FestiveOpening.jsx`](src/components/theme/FestiveOpening.jsx)
+
+![Ouverture du Nouvel An](docs/nouvel-an.jpg)
+
+**Un globe dessiné à la main.** Un canvas 2D avec projection, avions et trajets, sans moteur 3D. Les cartes qui tournent autour sont en CSS 3D, empilées à la main parce que Safari se trompait dans l'ordre de profondeur.
+→ [`Globe.jsx`](src/components/effects/Globe.jsx), [`OrbitCards.jsx`](src/components/effects/OrbitCards.jsx)
+
+**Des animations qui restent légères.** Elles s'arrêtent hors de l'écran et respectent le réglage « réduire les animations ».
+→ [`useCanvas.js`](src/lib/useCanvas.js)
+
+**Une politique de sécurité stricte.** Tout est bloqué par défaut (`default-src 'none'`), puis autorisé au cas par cas.
+→ [`vercel.json`](vercel.json)
+
+## Technique
+
+React 19, Vite 6, Tailwind CSS 4, Framer Motion, React Router 7. Formulaire de contact avec Web3Forms. Hébergé sur Vercel.
+
+```
+src/
+  pages/         une page par route
+  components/
+    effects/     globe, orbite, titres animés
+    theme/       fêtes et ouvertures
+    sections/    blocs des pages
+    ui/          boutons, champs, onglets
+  data/          textes, services, équipe
+  lib/           calendrier, canvas, formulaire
+tests/           calendrier des fêtes
+```
+
+## Lancer le projet
+
+Il faut Node.js 22 ou plus.
+
+```bash
+npm install
+cp .env.example .env.local
+npm run dev
+```
+
+| Commande | Rôle |
+| --- | --- |
+| `npm run dev` | site en local |
+| `npm run lint` | vérifie le code |
+| `npm test` | teste le calendrier des fêtes |
+| `npm run build` | prépare la version en ligne |
+
+Sans la clé `VITE_WEB3_FORMS_API_KEY`, tout fonctionne sauf l'envoi du formulaire.
+
+## Travailler à plusieurs
+
+Une branche par sujet, une pull request, la CI, puis `main`. Les règles sont dans [CONTRIBUTING.md](CONTRIBUTING.md).
+
+L'équipe : [les contributeurs](https://github.com/Bouba6/SenDevVision/graphs/contributors). Une partie des animations est adaptée de [21st.dev](https://21st.dev) et de Trove ; l'origine est notée en tête des fichiers concernés.
