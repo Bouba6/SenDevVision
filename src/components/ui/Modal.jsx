@@ -2,16 +2,17 @@ import { useEffect, useRef } from "react";
 import { createPortal } from "react-dom";
 import { AnimatePresence, motion } from "framer-motion";
 import { X } from "lucide-react";
+import { cn } from "@/lib/utils";
 
 const ease = [0.22, 0.8, 0.24, 1];
 const focusable = 'a[href], button:not([disabled]), input, select, textarea, [tabindex]:not([tabindex="-1"])';
 
 /* Centred dialog on desktop, bottom sheet on mobile. Traps and restores focus. */
-export function Modal({ open, onClose, labelledBy, onKeyDown, children }) {
+export function Modal({ open, onClose, labelledBy, onKeyDown, width = "max-w-4xl", children }) {
   return createPortal(
     <AnimatePresence>
       {open && (
-        <Dialog onClose={onClose} labelledBy={labelledBy} onKeyDown={onKeyDown}>
+        <Dialog onClose={onClose} labelledBy={labelledBy} onKeyDown={onKeyDown} width={width}>
           {children}
         </Dialog>
       )}
@@ -20,7 +21,7 @@ export function Modal({ open, onClose, labelledBy, onKeyDown, children }) {
   );
 }
 
-function Dialog({ onClose, labelledBy, onKeyDown, children }) {
+function Dialog({ onClose, labelledBy, onKeyDown, width, children }) {
   const panel = useRef(null);
 
   useEffect(() => {
@@ -71,7 +72,7 @@ function Dialog({ onClose, labelledBy, onKeyDown, children }) {
         aria-modal="true"
         aria-labelledby={labelledBy}
         tabIndex={-1}
-        className="relative max-h-[92dvh] w-full max-w-4xl overflow-y-auto overscroll-contain bg-paper shadow-float outline-none"
+        className={cn("relative max-h-[92dvh] w-full overflow-y-auto overscroll-contain bg-paper shadow-float outline-none", width)}
         initial={{ opacity: 0, y: 28 }}
         animate={{ opacity: 1, y: 0 }}
         exit={{ opacity: 0, y: 16, transition: { duration: 0.16 } }}
