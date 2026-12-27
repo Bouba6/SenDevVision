@@ -1,3 +1,4 @@
+import { lazy, Suspense } from "react";
 import { Route, Routes } from "react-router-dom";
 import { Layout } from "@/components/layout/Layout";
 import AboutPage from "@/pages/About";
@@ -7,6 +8,9 @@ import NotFound from "@/pages/NotFound";
 import PrivacyPage from "@/pages/Privacy";
 import ServiceDetailPage from "@/pages/ServiceDetail";
 import ServicesPage from "@/pages/Services";
+
+/* Loaded only when someone opens it. */
+const AdminPage = lazy(() => import("@/pages/Admin"));
 
 function App() {
   return (
@@ -19,6 +23,7 @@ function App() {
         <Route path="contact" element={<ContactPage />} />
         <Route path="apropos" element={<AboutPage />} />
         <Route path="confidentialite" element={<PrivacyPage />} />
+        <Route path="admin" element={<Suspense fallback={null}><AdminPage /></Suspense>} />
         <Route path="*" element={<NotFound />} />
       </Route>
     </Routes>

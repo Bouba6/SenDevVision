@@ -14,6 +14,8 @@
     "@fontsource-variable/host-grotesk": "^6.0.0",
     "@fontsource/playfair-display": "^6.0.1",
     "@tailwindcss/vite": "^4.1.10",
+    "@vercel/blob": "^3.0.1",
+    "@vercel/functions": "^4.0.8",
     "clsx": "^2.1.1",
     "framer-motion": "^12.18.1",
     "lucide-react": "^0.519.0",

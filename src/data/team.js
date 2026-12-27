@@ -82,7 +82,7 @@ export const team = [
     name: "Ousseynou Ndiaye",
     role: "Développeur full-stack",
     image: ousseynou,
-    frame: { ratio: 426 / 586, cx: 0.508, top: 0.205, chin: 0.426 },
+    frame: { ratio: 890 / 1008, cx: 0.481, top: 0.199, chin: 0.716 },
     quote:
       "La technologie n'est qu'un levier. Le pouvoir de façonner le monde a toujours résidé, et résidera toujours, dans la bonté et l'ingéniosité de ceux qui s'en saisissent. Je suis ambitieux et déterminé à apporter des solutions innovantes et efficaces pour répondre aux besoins de nos clients.",
     strengths: ["Esprit d'équipe", "Capacité d'adaptation"],
