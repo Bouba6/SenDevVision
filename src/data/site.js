@@ -5,6 +5,9 @@ export const navItems = [
   { label: "Contact", to: "/contact" },
 ];
 
+/* Google Analytics 4 measurement ID ("G-..."). Public. Empty: no measurement, no question to visitors. */
+export const gaId = "G-RB3F8WQ4ZF";
+
 export const contact = {
   phone: "+221 77 815 65 69",
   phoneHref: "tel:+221778156569",
