@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { useLocation } from "react-router-dom";
+import { Link, useLocation } from "react-router-dom";
 import { Button } from "@/components/ui/Button";
 import { applyChoice, measurable, savedChoice, saveChoice, trackEvent, trackPage } from "@/lib/analytics";
 
@@ -57,7 +57,7 @@ export function AudienceConsent() {
     >
       <p className="font-medium">On peut compter votre visite ?</p>
       <p className="mt-1.5 text-[0.9375rem] leading-normal text-slate-inverse">
-        Avec votre accord, Google Analytics nous montre quelles pages sont vues et depuis quel pays. Pas de publicité. Vous pouvez changer d'avis en bas du site.
+        Avec votre accord, Google Analytics nous montre quelles pages sont vues et depuis quel pays. Pas de publicité. Vous pouvez changer d'avis en bas du site. <Link to="/confidentialite" className="text-white underline underline-offset-4">En savoir plus</Link>
       </p>
       <div className="mt-4 grid grid-cols-2 gap-3">
         {[["no", "Refuser"], ["yes", "Accepter"]].map(([value, label]) => (

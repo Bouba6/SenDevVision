@@ -27,22 +27,24 @@ function gtag() {
   window.dataLayer.push(arguments);
 }
 
+function load(page) {
+  window.dataLayer = [];
+  gtag("set", {
+    ...page,
+    allow_google_signals: false,
+    allow_ad_personalization_signals: false,
+    cookie_expires: 13 * 30 * 86400,
+  });
+  gtag("js", new Date());
+  gtag("config", gaId); // counts the first page itself, even when told not to
+  const script = document.createElement("script");
+  script.async = true;
+  script.src = `https://www.googletagmanager.com/gtag/js?id=${gaId}`;
+  document.head.append(script);
+}
+
 function start() {
   window[`ga-disable-${gaId}`] = false;
-  if (!window.dataLayer) {
-    window.dataLayer = [];
-    gtag("js", new Date());
-    gtag("config", gaId, {
-      send_page_view: false,
-      allow_google_signals: false,
-      allow_ad_personalization_signals: false,
-      cookie_expires: 13 * 30 * 86400,
-    });
-    const script = document.createElement("script");
-    script.async = true;
-    script.src = `https://www.googletagmanager.com/gtag/js?id=${gaId}`;
-    document.head.append(script);
-  }
   running = true;
 }
 
@@ -75,7 +77,11 @@ export function saveChoice(answer) {
 export function trackPage(pathname) {
   const page = window.location.origin + (pathname === "/" ? "/accueil" : pathname);
   if (!running || page === lastPage) return;
-  gtag("event", "page_view", { page_location: page, page_title: pathname, page_referrer: lastPage ?? document.referrer });
+  const details = { page_location: page, page_title: pathname, page_referrer: lastPage ?? document.referrer };
+  if (window.dataLayer) {
+    gtag("set", details); // also gives Google's own events, such as scrolls, the right address
+    gtag("event", "page_view", details);
+  } else load(details);
   lastPage = page;
 }
 

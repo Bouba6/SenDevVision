@@ -46,6 +46,7 @@ export function Footer() {
       <div className="shell pb-10 lg:pb-14">
         <div className="flex flex-wrap items-center justify-between gap-x-8 gap-y-2 border-t border-line-inverse py-5 text-[0.9375rem] text-slate-inverse">
           <p>© {new Date().getFullYear()} SenDevVision. Tous droits réservés.</p>
+          <Link to="/confidentialite" className="inline-flex min-h-11 items-center transition-colors duration-200 hover:text-white">Confidentialité</Link>
           <AudienceLink className="inline-flex min-h-11 items-center transition-colors duration-200 hover:text-white" />
           <button
             type="button"
