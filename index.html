@@ -11,7 +11,8 @@
   <link rel="apple-touch-icon" href="/apple-touch-icon-180.png" />
   <script src="/boot.js"></script>
   <style>
-    /* Shown only until React mounts and replaces the content of #root. */
+    /* Shown only until React mounts and replaces the content of #root. It covers the text of the page,
+       written there at build time for robots and for visitors without JavaScript. */
     .boot { position: fixed; inset: 0; display: grid; place-items: center; background: #fff; }
     [data-mode="dark"] .boot { background: #080d1a; }
     .boot img { width: 56px; height: 56px; animation: boot 1.4s ease-in-out infinite; }
@@ -24,6 +25,7 @@
     <div class="boot" role="status" aria-label="Chargement">
       <img src="./src/assets/brand/sdv-symbol-color.svg" alt="" width="56" height="56" />
     </div>
+    <!--page-->
   </div>
   <script type="module" src="/src/main.jsx"></script>
 </body>

@@ -10,6 +10,7 @@ const focusable = 'a[href], button:not([disabled]), input, select, textarea, [ta
 
 /* Centred dialog on desktop, bottom sheet on mobile. Traps and restores focus. */
 export function Modal({ open, onClose, labelledBy, onKeyDown, width = "max-w-4xl", children }) {
+  if (import.meta.env.SSR) return null;
   return createPortal(
     <AnimatePresence>
       {open && (

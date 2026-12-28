@@ -7,7 +7,7 @@ import { gaId } from "@/data/site";
 const storageKey = "sdv-audience";
 const sixMonths = 182 * 864e5;
 
-export const measurable = Boolean(gaId) && !["localhost", "127.0.0.1", "[::1]"].includes(window.location.hostname);
+export const measurable = Boolean(gaId) && !import.meta.env.SSR && !["localhost", "127.0.0.1", "[::1]"].includes(window.location.hostname);
 
 /** "yes", "no", or null when the question must be asked (again, after six months). */
 export function savedChoice() {

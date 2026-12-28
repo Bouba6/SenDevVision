@@ -22,6 +22,9 @@ export function Tabs({ items, label, defaultId = items[0].id, children }) {
     refs.current[items[next].id]?.focus();
   };
 
+  /* The text written at build time, for robots, holds every tab. */
+  if (import.meta.env.SSR) return items.map((item) => <section key={item.id}><h3>{item.label}</h3>{children(item)}</section>);
+
   return (
     <div>
       <div

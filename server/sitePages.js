@@ -1,3 +1,4 @@
+import { pageReader } from "./pageText.js";
 import { contact } from "../src/data/site.js";
 import { pages, siteUrl } from "../src/data/pages.js";
 
@@ -32,23 +33,15 @@ function headOf({ path, title, description }) {
   ];
 }
 
-/* For visitors and robots that do not run JavaScript. */
-const plain = ({ title, description }) => `<noscript>
-    <style>.boot { display: none; }</style>
-    <h1>${escape(title)}</h1>
-    <p>${escape(description)}</p>
-    <ul>${pages.map((page) => `<li><a href="${page.path}">${escape(page.title)}</a></li>`).join("")}</ul>
-    <p>${escape(contact.phone)}, ${escape(contact.email)}</p>
-  </noscript>`;
-
-/** Puts the texts of a page in the built index.html. */
-export function pageHtml(html, page) {
+/** Puts the texts of a page in the built index.html: `text` is what the page says. */
+export function pageHtml(html, page, text = "") {
   const head = page.hidden ? [`<meta name="robots" content="noindex" />`] : headOf(page);
+  if (!page.hidden) head.push("<noscript><style>.boot { display: none; }</style></noscript>");
   return html
     .replace(/<title>.*?<\/title>/, () => `<title>${escape(page.title)}</title>`)
     .replace(/<meta name="description"[^>]*>/, () => (page.hidden ? "" : `<meta name="description" content="${escape(page.description)}" />`))
     .replace("</head>", () => `  ${head.join("\n  ")}\n</head>`)
-    .replace("</body>", () => (page.hidden ? "</body>" : `  ${plain(page)}\n</body>`));
+    .replace("<!--page-->", () => text);
 }
 
 export const sitemap = () => `<?xml version="1.0" encoding="UTF-8"?>
@@ -59,18 +52,33 @@ ${pages.map(({ path }) => `  <url><loc>${addressOf(path)}</loc></url>`).join("\n
 
 /* One HTML file per address, so that each has its own title and an unknown address answers 404. */
 export function sitePages() {
+  let root;
   return {
     name: "site-pages",
     apply: "build",
     enforce: "post",
-    generateBundle(_, bundle) {
+    configResolved(config) {
+      root = config.root;
+    },
+    async generateBundle(_, bundle) {
       const index = bundle["index.html"];
       const html = index.source;
       const emit = (fileName, source) => this.emitFile({ type: "asset", fileName, source });
-      const home = pages.find(({ path }) => path === "/");
-      index.source = pageHtml(html, home);
-      emit("accueil.html", pageHtml(html, home));
-      for (const page of pages) if (page !== home) emit(`${page.path.slice(1)}.html`, pageHtml(html, page));
+      const reader = await pageReader(root);
+      try {
+        for (const page of pages) {
+          const text = reader.read(page.path);
+          if (!text.includes("<h1>")) throw new Error(`Page sans titre : ${page.path}`);
+          const source = pageHtml(html, page, text);
+          if (page.path !== "/") emit(`${page.path.slice(1)}.html`, source);
+          else {
+            index.source = source;
+            emit("accueil.html", source);
+          }
+        }
+      } finally {
+        await reader.close();
+      }
       emit("admin.html", pageHtml(html, { title: "Admin | SenDev Vision", hidden: true }));
       emit("404.html", pageHtml(html, { title: "Page introuvable | SenDev Vision", hidden: true }));
       emit("sitemap.xml", sitemap());

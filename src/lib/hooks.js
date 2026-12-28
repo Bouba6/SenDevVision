@@ -1,7 +1,10 @@
 import { useEffect, useState } from "react";
 
+const reducedMotion = "(prefers-reduced-motion: reduce)";
+
+/* While the build writes the text of the pages (SSR), there is no window and nothing moves. */
 export function useMedia(query) {
-  const [matches, setMatches] = useState(() => window.matchMedia(query).matches);
+  const [matches, setMatches] = useState(() => (import.meta.env.SSR ? query === reducedMotion : window.matchMedia(query).matches));
   useEffect(() => {
     const media = window.matchMedia(query);
     const update = () => setMatches(media.matches);
@@ -12,7 +15,7 @@ export function useMedia(query) {
   return matches;
 }
 
-export const useReducedMotion = () => useMedia("(prefers-reduced-motion: reduce)");
+export const useReducedMotion = () => useMedia(reducedMotion);
 
 /* Cycles through `length` items. Stops for reduced motion or when `paused`. */
 export function useCycle(length, delay, paused = false) {
