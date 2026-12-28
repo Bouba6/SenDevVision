@@ -1,4 +1,3 @@
-import { cn } from "@/lib/utils";
 import { Bar, Browser, Check, EMERALD, HAZE, INK, LINE, MINT, MIST, Person, Shirt, T, WHITE } from "./primitives";
 
 function Strategy() {
@@ -81,45 +80,4 @@ const scenes = [Strategy, Build, Partnership];
 export function StudioScene({ index }) {
   const Scene = scenes[index];
   return <svg viewBox="0 0 680 460" preserveAspectRatio="xMidYMid slice" aria-hidden="true" className="art size-full"><Scene /></svg>;
-}
-
-/* Seven people, side by side: the team born at school. */
-function Story() {
-  const people = [[0, 92], [70, 118], [160, 92], [218, 150], [336, 92], [396, 118], [482, 78]];
-  return (
-    <>
-      <path d="M0 40H440A120 120 0 0 1 440 280H0Z" fill={HAZE} />
-      <path d="M20 20H120L70 120Z" fill={MINT} />
-      {people.map(([x, size], index) => (
-        <Person key={x} x={x} y={262 - 1.12 * size} size={size} fill={index % 2 ? EMERALD : INK} head={index % 2 ? INK : EMERALD} />
-      ))}
-      <path d="M0 262H560V280H0Z" fill={INK} />
-    </>
-  );
-}
-
-/* From the idea to a product in use. */
-function Mission() {
-  return (
-    <>
-      <path d="M120 20H560V260H0Z" fill={MINT} />
-      <path d="M64 206C150 206 150 120 236 120H300" fill="none" stroke={INK} strokeWidth="5" strokeDasharray="4 13" strokeLinecap="round" />
-      <circle cx="64" cy="206" r="42" fill={INK} />
-      <T x={64} y={213} size={22} fill={WHITE} middle>Idée</T>
-      <Browser x={300} y={36} w={210} h={174}>
-        <T x={18} y={60} size={23}>Votre produit</T>
-        <path d="M18 74H192V158H18Z" fill={MINT} />
-        <Shirt x={70} y={80} size={72} />
-      </Browser>
-      <Check x={486} y={186} size={48} />
-    </>
-  );
-}
-
-const about = { histoire: Story, mission: Mission };
-
-export function AboutScene({ id, className }) {
-  const Scene = about[id];
-  if (!Scene) return null;
-  return <svg viewBox="0 0 560 280" aria-hidden="true" className={cn("art block h-auto w-full", className)}><Scene /></svg>;
 }

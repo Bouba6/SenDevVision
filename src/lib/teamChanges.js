@@ -8,6 +8,9 @@ export const withChanges = ({ photos = {}, texts = {} }) =>
     return { ...member, ...texts[member.id], ...(photo && { ...photo, image: photo.src }) };
   });
 
+/* A photo that kept its background cannot join a group picture: the shipped cut-out takes its place. */
+export const cutOut = (member) => (member.cut === false ? team.find(({ id }) => id === member.id) : member);
+
 const loads = (src) =>
   new Promise((resolve) => {
     const image = new Image();

@@ -1,9 +1,9 @@
-import { useState } from "react";
+import { motion } from "framer-motion";
 import { Link } from "react-router-dom";
 import { ArrowLeft, ArrowRight, Github, Linkedin, Mail } from "lucide-react";
 import { Modal } from "@/components/ui/Modal";
 import { Portrait } from "@/components/ui/Portrait";
-import { useTeam } from "@/lib/teamChanges";
+import { useReducedMotion } from "@/lib/hooks";
 import { cn } from "@/lib/utils";
 
 const grounds = ["bg-mint", "bg-haze", "bg-haze", "bg-mint", "bg-haze", "bg-emerald", "bg-mint"];
@@ -57,33 +57,47 @@ function MemberProfile({ member, ground, onPrevious, onNext }) {
   );
 }
 
-export function TeamGrid() {
-  const team = useTeam();
-  const [index, setIndex] = useState(null);
+/* Uncovered along the 2:1 cut of the logo. */
+const covered = "polygon(0% 0%, 0% 0%, -65% 100%, 0% 100%)";
+const uncovered = "polygon(0% 0%, 165% 0%, 100% 100%, 0% 100%)";
+
+/* `index` is the open profile, or null. The page owns it: the group photo opens profiles too. */
+export function TeamGrid({ team, index, setIndex }) {
+  const reduced = useReducedMotion();
   const move = (step) => setIndex((current) => (current + step + team.length) % team.length);
+  /* The list item is what gets watched: a fully clipped element never counts as visible. */
+  const watch = !reduced && { initial: "covered", whileInView: "uncovered", viewport: { once: true, amount: 0.25 } };
+  const reveal = (position) => !reduced && {
+    variants: {
+      covered: { clipPath: covered },
+      uncovered: { clipPath: uncovered, transition: { duration: 0.9, delay: (position % 4) * 0.09, ease: [0.22, 0.8, 0.24, 1] } },
+    },
+  };
 
   return (
     <>
       <ul className="grid grid-cols-2 gap-x-4 gap-y-9 sm:gap-x-5 lg:grid-cols-4 lg:gap-y-12">
         {team.map((member, position) => (
-          <li key={member.id}>
+          <motion.li key={member.id} {...watch}>
             <button
               type="button"
               onClick={() => setIndex(position)}
               aria-haspopup="dialog"
               className="group block w-full text-left"
             >
-              <Portrait
-                member={member}
-                className={cn(
-                  "aspect-[4/5] rounded-tl-[clamp(3rem,8vw,7rem)] transition-[border-radius] duration-500 ease-brand group-hover:rounded-tl-none",
-                  grounds[position]
-                )}
-              />
+              <motion.span className="block" {...reveal(position)}>
+                <Portrait
+                  member={member}
+                  className={cn(
+                    "aspect-[4/5] rounded-tl-[clamp(3rem,8vw,7rem)] transition-[border-radius] duration-500 ease-brand group-hover:rounded-tl-none",
+                    grounds[position]
+                  )}
+                />
+              </motion.span>
               <span className="mt-4 block font-semibold leading-snug">{member.name}</span>
               <span className="mt-1 block text-[0.9375rem] leading-snug text-slate">{member.role}</span>
             </button>
-          </li>
+          </motion.li>
         ))}
         <li>
           <Link

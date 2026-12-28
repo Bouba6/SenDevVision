@@ -31,7 +31,7 @@ export const team = [
     name: "Seydina Aboubacar Sadikh Bathily",
     role: "Développeur full-stack",
     image: sadikh,
-    frame: { ratio: 1, cx: 0.489, top: 0.252, chin: 0.55 },
+    frame: { ratio: 563 / 647, cx: 0.503, top: 0.003, chin: 0.472 },
     quote:
       "J'ai su développer une forte capacité à travailler en équipe et à faire avancer les projets dans une dynamique collaborative. SenDevVision est le fruit de cette passion partagée, et je suis convaincu que nous irons loin avec ce groupe.",
     strengths: ["Esprit d'équipe", "Rigueur", "Adaptabilité"],
@@ -95,7 +95,7 @@ export const team = [
     name: "Sidy Mohamed Saizonou",
     role: "Full-stack et designer graphique",
     image: sidy,
-    frame: { ratio: 1732 / 2019, cx: 0.47, top: 0.04, chin: 0.31 },
+    frame: { ratio: 655 / 965, cx: 0.432, top: 0.002, chin: 0.355 },
     quote:
       "Je ne travaille pas pour briller, mais pour construire. Je veux que ce que je crée soit utile. Chaque détail compte.",
     strengths: ["Esprit d'équipe", "Curiosité", "Rigueur"],

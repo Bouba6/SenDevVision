@@ -28,7 +28,7 @@ export function Tabs({ items, label, defaultId = items[0].id, children }) {
         role="tablist"
         aria-label={label}
         onKeyDown={onKeyDown}
-        className="grid grid-cols-2 gap-x-6 border-line sm:flex sm:gap-x-9 sm:border-b"
+        className="flex flex-col border-line md:flex-row md:gap-x-14 md:border-b"
       >
         {items.map((item) => {
           const selected = item.id === active;
@@ -44,7 +44,7 @@ export function Tabs({ items, label, defaultId = items[0].id, children }) {
               tabIndex={selected ? 0 : -1}
               onClick={() => setActive(item.id)}
               className={cn(
-                "relative -mb-px border-b border-line py-3.5 text-left font-medium transition-colors duration-200 sm:border-transparent",
+                "relative -mb-px border-b border-line py-4 text-left text-[clamp(1.375rem,1rem+1.5vw,2rem)] font-semibold leading-tight tracking-[-0.02em] transition-colors duration-200 md:border-transparent md:py-6",
                 selected ? "text-ink" : "text-slate hover:text-ink"
               )}
             >
@@ -52,8 +52,8 @@ export function Tabs({ items, label, defaultId = items[0].id, children }) {
               {selected && (
                 <motion.span
                   layoutId={`${uid}-marker`}
-                  className="absolute inset-x-0 -bottom-px h-[3px] bg-emerald"
-                  transition={{ duration: 0.3, ease: [0.22, 0.8, 0.24, 1] }}
+                  className="vee absolute bottom-[calc(50%-0.45rem)] right-1 !size-[0.9rem] md:-bottom-[0.9rem] md:left-0 md:right-auto"
+                  transition={{ duration: 0.4, ease: [0.22, 0.8, 0.24, 1] }}
                 />
               )}
             </button>
@@ -66,7 +66,7 @@ export function Tabs({ items, label, defaultId = items[0].id, children }) {
         aria-labelledby={`${uid}-tab-${active}`}
         tabIndex={0}
         key={active}
-        className="page-in pt-10"
+        className="page-in pt-10 md:pt-14"
       >
         {children(items.find((item) => item.id === active))}
       </div>
