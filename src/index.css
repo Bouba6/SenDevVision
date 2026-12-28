@@ -9,8 +9,6 @@
    ------------------------------------------------------------------ */
 @custom-variant dark (&:where([data-mode="dark"], [data-mode="dark"] *));
 
-:root { --topline: 2.25rem; } /* height of the line above the header */
-
 @theme {
   --font-sans: "Host Grotesk Variable", ui-sans-serif, system-ui, sans-serif;
   --font-festive: "Playfair Display", Georgia, serif;

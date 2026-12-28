@@ -26,7 +26,7 @@ function Hero() {
     <section className="relative overflow-hidden">
       <div
         className={cn(
-          "shell grid items-center gap-x-10 gap-y-12 lg:min-h-[min(calc(100dvh-72px-var(--topline)),54rem)] lg:grid-cols-[9fr_11fr]",
+          "shell grid items-center gap-x-10 gap-y-12 lg:min-h-[min(calc(100dvh-72px),54rem)] lg:grid-cols-[9fr_11fr]",
           theme.festive ? "pb-28 pt-16 lg:pb-24 lg:pt-14" : "pb-16 pt-10 lg:pb-14 lg:pt-6"
         )}
       >
