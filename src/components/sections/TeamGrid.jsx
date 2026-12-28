@@ -17,7 +17,7 @@ function MemberProfile({ member, ground, onPrevious, onNext }) {
   const arrow = "grid size-11 place-items-center rounded-full border border-line-strong transition-colors hover:border-ink hover:bg-mist";
   return (
     <div className="grid md:grid-cols-[2fr_3fr]">
-      <Portrait member={member} headTop={0.18} headSize={0.42} className={cn("h-60 md:h-auto md:min-h-[30rem]", ground)} />
+      <Portrait member={member} headTop={0.18} headSize={0.42} className={cn(member.cut === false ? "max-md:aspect-square" : "max-md:h-60", "md:min-h-[30rem]", ground)} />
       <div className="flex flex-col p-6 sm:p-10">
         <div key={member.id} className="page-in" aria-live="polite">
           <h2 id="member-name" className="pr-10 text-[1.75rem] leading-tight tracking-tight">{member.name}</h2>

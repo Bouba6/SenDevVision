@@ -7,14 +7,14 @@ import { cn } from "@/lib/utils";
 /* Group photo made from the seven cut-outs, from left to right:
    x = place on the row (0-1), up = height of the chin above the floor, in heads, size = scale of the head,
    depth = 1 at the back, 5 at the front,
-   near = furthest distance from the middle, in heads. Assane's photo stops at the collar: the shoulders
-   of Birane and Ameth hide its bottom edge, so these three stay close on every screen. */
+   near = furthest distance from the middle, in heads. Assane's photo is narrow: Birane and Ameth
+   hide its sides, so these three stay close on every screen. */
 const poses = {
   ibnoul: { x: 0.08, up: 1.45, size: 1, depth: 2 },
   ousseynou: { x: 0.215, up: 0.5, size: 1, depth: 5 },
   sadikh: { x: 0.355, up: 1.05, size: 1, depth: 1 },
   birane: { x: 0.5, up: 0.62, size: 1, depth: 3 },
-  assane: { x: 0.645, near: 0.832, up: 0.62, size: 1.1, depth: 2 },
+  assane: { x: 0.645, near: 0.832, up: 1, size: 1.05, depth: 2 },
   ameth: { x: 0.79, near: 1.664, up: 0.6, size: 1, depth: 5 },
   sidy: { x: 0.885, up: 1.55, size: 0.95, depth: 1 },
 };
