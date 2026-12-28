@@ -35,7 +35,7 @@ export const team = [
     image: sadikh,
     frame: { ratio: 563 / 647, cx: 0.503, top: 0.003, chin: 0.472 },
     quote:
-      "J'ai su développer une forte capacité à travailler en équipe et à faire avancer les projets dans une dynamique collaborative. SenDevVision est le fruit de cette passion partagée, et je suis convaincu que nous irons loin avec ce groupe.",
+      "J'ai su développer une forte capacité à travailler en équipe et à faire avancer les projets dans une dynamique collaborative. SenDev Vision est le fruit de cette passion partagée, et je suis convaincu que nous irons loin avec ce groupe.",
     strengths: ["Esprit d'équipe", "Rigueur", "Adaptabilité"],
     linkedin: "https://www.linkedin.com/in/aboubacar-sadikh-bathily/",
     github: "https://github.com/Bouba6/",

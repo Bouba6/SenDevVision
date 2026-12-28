@@ -22,7 +22,7 @@ const winter = {
   backdrop: cabin,
   door: 0.868,
   serif: true,
-  alt: ["Logo SenDevVision coiffé d'un bonnet de Noël", "SenDevVision logo wearing a Santa hat"],
+  alt: ["Logo SenDev Vision coiffé d'un bonnet de Noël", "SenDev Vision logo wearing a Santa hat"],
   action: ["Lancer le bonnet", "Toss the hat"],
   far: "#1c0e07",
   hat: { hat: santaHat, hatWidth: 0.8, hatX: 0.225, hatY: 0.05, hatRotate: 4, hatAnchor: [0.55, 0.5], hatTail: tail },
@@ -35,13 +35,13 @@ const looks = {
   noel: winter,
   "nouvel-an": {
     ...winter,
-    alt: ["Logo SenDevVision coiffé d'un chapeau de fête doré", "SenDevVision logo wearing a golden party hat"],
+    alt: ["Logo SenDev Vision coiffé d'un chapeau de fête doré", "SenDev Vision logo wearing a golden party hat"],
     action: ["Lancer le chapeau", "Toss the hat"],
     hat: { hat: partyHat, hatWidth: 0.54, hatX: 0.3, hatY: 0.055, hatRotate: -8, hatAnchor: [0.5, 0.95] },
   },
   aid: {
     backdrop: eidNight,
-    alt: ["Logo SenDevVision portant des cornes de bélier", "SenDevVision logo wearing ram horns"],
+    alt: ["Logo SenDev Vision portant des cornes de bélier", "SenDev Vision logo wearing ram horns"],
     action: ["Lancer les cornes", "Toss the horns"],
     stays: true,
     far: "#17493a",
@@ -110,7 +110,7 @@ function Scene({ onEnter, still }) {
       >
         <div>
           <p className={serif ? "font-festive font-medium italic text-[clamp(2.5rem,min(7vw,10svh),5.5rem)] leading-none" : "text-display font-semibold"}>{greeting}</p>
-          <p className={`mt-3 text-lead ${serif ? "text-white/80" : "text-slate"}`}>{t("De la part de l'équipe SenDevVision", "From the SenDevVision team")}</p>
+          <p className={`mt-3 text-lead ${serif ? "text-white/80" : "text-slate"}`}>{t("De la part de l'équipe SenDev Vision", "From the SenDev Vision team")}</p>
         </div>
         {/* Invites to scroll. A click plays the entrance too. */}
         <button

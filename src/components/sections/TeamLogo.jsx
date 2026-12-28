@@ -26,7 +26,7 @@ const cells = [
 export function TeamLogo({ team, className }) {
   const { t } = useLanguage();
   return (
-    <div role="img" aria-label={t("Les sept membres de SenDevVision, réunis dans la forme du logo", "The seven members of SenDevVision, brought together in the shape of the logo")} className={cn("on-light @container", className)}>
+    <div role="img" aria-label={t("Les sept membres de SenDev Vision, réunis dans la forme du logo", "The seven members of SenDev Vision, brought together in the shape of the logo")} className={cn("on-light @container", className)}>
       <div className="relative" style={{ height: `${2 * H + 3}cqw` }}>
         {cells.map(({ id, lower, left, width, clip, face = [0, width], head = 0.5, ground, round }, index) => (
           <div key={id} className="scene-rise absolute" style={{ left: `${left}cqw`, top: lower ? `${H + 3}cqw` : 0, width: `${width}cqw`, height: `${H}cqw`, clipPath: clip, animationDelay: `${index * 0.08}s` }}>

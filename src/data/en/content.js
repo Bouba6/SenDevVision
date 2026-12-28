@@ -112,7 +112,7 @@ export const aboutTabs = [
   {
     id: "histoire",
     label: "Our story",
-    text: "SenDevVision is a shared adventure that began at school, where we learned, grew and worked together. Today, that mutual trust is the technical strength behind each of our projects.",
+    text: "SenDev Vision is a shared adventure that began at school, where we learned, grew and worked together. Today, that mutual trust is the technical strength behind each of our projects.",
   },
   {
     id: "mission",

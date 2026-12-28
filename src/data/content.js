@@ -116,7 +116,7 @@ export const aboutTabs = [
   {
     id: "histoire",
     label: "Notre histoire",
-    text: "SenDevVision est une aventure collective née à l'école, où nous avons appris, grandi et collaboré. Cette confiance commune est aujourd'hui la force technique qui soutient chacun de nos projets.",
+    text: "SenDev Vision est une aventure collective née à l'école, où nous avons appris, grandi et collaboré. Cette confiance commune est aujourd'hui la force technique qui soutient chacun de nos projets.",
   },
   {
     id: "mission",

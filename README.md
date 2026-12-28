@@ -1,8 +1,8 @@
-# SenDevVision
+# SenDev Vision
 
 [![CI](https://github.com/Bouba6/SenDevVision/actions/workflows/ci.yml/badge.svg)](https://github.com/Bouba6/SenDevVision/actions/workflows/ci.yml)
 
-Le site de SenDevVision, une équipe de développeurs à Dakar : sites web, applications mobiles, solutions sur mesure, IA et cloud.
+Le site de SenDev Vision, une équipe de développeurs à Dakar : sites web, applications mobiles, solutions sur mesure, IA et cloud.
 
 **En ligne : [sendevvision.vercel.app](https://sendevvision.vercel.app)**
 
