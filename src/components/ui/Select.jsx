@@ -4,8 +4,8 @@ import { cn } from "@/lib/utils";
 import { controlClasses } from "./controlClasses";
 import { FieldShell } from "./Field";
 
-/* Custom listbox. The hidden input makes the value part of the native FormData. */
-export function Select({ id, name, label, value, onChange, onBlur, options, placeholder, error }) {
+/* Custom listbox. `labels`: the text to show for an option, when it differs from its value. The hidden input makes the value part of the native FormData. */
+export function Select({ id, name, label, value, onChange, onBlur, options, labels = {}, placeholder, error }) {
   const [open, setOpen] = useState(false);
   const [focused, setFocused] = useState(-1);
   const root = useRef(null);
@@ -75,7 +75,7 @@ export function Select({ id, name, label, value, onChange, onBlur, options, plac
           onBlur={() => onBlur?.({ target: { name, value } })}
           className={cn(controlClasses(error), "flex items-center justify-between gap-3 text-left")}
         >
-          <span className={cn("truncate", !value && "text-slate")}>{value || placeholder}</span>
+          <span className={cn("truncate", !value && "text-slate")}>{labels[value] ?? (value || placeholder)}</span>
           <ChevronDown className={cn("size-5 shrink-0 text-slate transition-transform duration-200", open && "rotate-180")} />
         </button>
         {open && (
@@ -101,7 +101,7 @@ export function Select({ id, name, label, value, onChange, onBlur, options, plac
                   option === value && "font-medium"
                 )}
               >
-                {option}
+                {labels[option] ?? option}
                 {option === value && <Check className="size-4 text-emerald-deep" />}
               </li>
             ))}

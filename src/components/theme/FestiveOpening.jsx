@@ -9,6 +9,7 @@ import { useTheme } from "@/lib/theme";
 import cabin from "@/assets/festive/cabin.webp";
 import eidNight from "@/assets/festive/eid-night.svg";
 import { Backdrop } from "./Backdrop";
+import { useLanguage } from "@/lib/language";
 
 /* The original logo, untouched. A canvas only needs to be told its size. */
 const logo = `data:image/svg+xml,${encodeURIComponent(symbol.replace("<svg ", '<svg width="1040" height="1040" '))}`;
@@ -21,26 +22,27 @@ const winter = {
   backdrop: cabin,
   door: 0.868,
   serif: true,
-  alt: "Logo SenDevVision coiffé d'un bonnet de Noël",
-  action: "Lancer le bonnet",
+  alt: ["Logo SenDevVision coiffé d'un bonnet de Noël", "SenDevVision logo wearing a Santa hat"],
+  action: ["Lancer le bonnet", "Toss the hat"],
   far: "#1c0e07",
   hat: { hat: santaHat, hatWidth: 0.8, hatX: 0.225, hatY: 0.05, hatRotate: 4, hatAnchor: [0.55, 0.5], hatTail: tail },
   ground: { groundLight: "rgb(196 206 234)", groundShade: "rgb(112 130 172)" },
 };
 
-/* What changes from one celebration to the other. Positions are fractions of the logo. `stays`: thrown only by the visitor. */
+/* What changes from one celebration to the other. Positions are fractions of the logo. `stays`: thrown only by the visitor.
+   Texts: French, then English. */
 const looks = {
   noel: winter,
   "nouvel-an": {
     ...winter,
-    alt: "Logo SenDevVision coiffé d'un chapeau de fête doré",
-    action: "Lancer le chapeau",
+    alt: ["Logo SenDevVision coiffé d'un chapeau de fête doré", "SenDevVision logo wearing a golden party hat"],
+    action: ["Lancer le chapeau", "Toss the hat"],
     hat: { hat: partyHat, hatWidth: 0.54, hatX: 0.3, hatY: 0.055, hatRotate: -8, hatAnchor: [0.5, 0.95] },
   },
   aid: {
     backdrop: eidNight,
-    alt: "Logo SenDevVision portant des cornes de bélier",
-    action: "Lancer les cornes",
+    alt: ["Logo SenDevVision portant des cornes de bélier", "SenDevVision logo wearing ram horns"],
+    action: ["Lancer les cornes", "Toss the horns"],
     stays: true,
     far: "#17493a",
     hat: { hat: ramHorns, hatWidth: 1.673, hatX: 0.5, hatY: 0.022, hatRotate: 0, hatAnchor: [0.5, 0.4853], snow: 0 },
@@ -70,6 +72,7 @@ function triangleIn(width, height) {
 
 function Scene({ onEnter, still }) {
   const { greeting, theme } = useTheme();
+  const { t } = useLanguage();
   const { backdrop, door, serif, alt, action, stays, hat, ground } = looks[theme.id];
   const api = useRef(null);
   const timers = useRef([]);
@@ -89,8 +92,8 @@ function Scene({ onEnter, still }) {
         <SantaHatLogo
           className="!absolute inset-0"
           src={logo}
-          alt={alt}
-          actionLabel={action}
+          alt={t(...alt)}
+          actionLabel={t(...action)}
           logoSize={LOGO_SIZE}
           logoBase={LOGO_BASE}
           {...hat}
@@ -107,13 +110,13 @@ function Scene({ onEnter, still }) {
       >
         <div>
           <p className={serif ? "font-festive font-medium italic text-[clamp(2.5rem,min(7vw,10svh),5.5rem)] leading-none" : "text-display font-semibold"}>{greeting}</p>
-          <p className={`mt-3 text-lead ${serif ? "text-white/80" : "text-slate"}`}>De la part de l'équipe SenDevVision</p>
+          <p className={`mt-3 text-lead ${serif ? "text-white/80" : "text-slate"}`}>{t("De la part de l'équipe SenDevVision", "From the SenDevVision team")}</p>
         </div>
         {/* Invites to scroll. A click plays the entrance too. */}
         <button
           type="button"
           onClick={onEnter}
-          aria-label="Entrer dans le site"
+          aria-label={t("Entrer dans le site", "Enter the site")}
           className="pointer-events-auto grid size-14 place-items-center rounded-full border-2 border-white/70 transition-colors duration-200 hover:border-white"
         >
           <span aria-hidden="true" className="scroll-dot size-2 rounded-full bg-white" />

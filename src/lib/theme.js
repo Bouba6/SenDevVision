@@ -62,15 +62,26 @@ export function seasonOf(date) {
   return ramadan ? "korite" : undefined;
 }
 
-export function greetingFor(id, date) {
+const greetings = {
+  noel: "Merry Christmas and happy holidays",
+  independance: "Happy Independence Day",
+  korite: "Ramadan Mubarak",
+  "octobre-rose": "Pink October, think about screening",
+  lions: "Go Lions!",
+};
+
+export function greetingFor(id, date, language = "fr") {
+  const english = language === "en";
+  if (english && greetings[id]) return greetings[id];
   if (id === "noel") return "Joyeux Noël et bonnes fêtes";
-  if (id === "nouvel-an") return `Bonne année ${date.getFullYear() + (date.getMonth() > 5 ? 1 : 0)}`;
+  if (id === "nouvel-an") return `${english ? "Happy New Year" : "Bonne année"} ${date.getFullYear() + (date.getMonth() > 5 ? 1 : 0)}`;
   if (id === "independance") return "Bonne fête de l'Indépendance";
   if (id === "korite") return "Bon Ramadan";
   /* Korité is Aïd el-Fitr, on the first days of month 10. Tabaski keeps the general greeting. */
-  if (id === "aid") return islamicDate(date).month === 10 ? "Aïd el-Fitr Mubarak" : "Eid Mubarak";
+  if (id === "aid") return islamicDate(date).month === 10 ? (english ? "Eid al-Fitr Mubarak" : "Aïd el-Fitr Mubarak") : "Eid Mubarak";
   if (id === "magal") {
     const moon = islamicDate(date);
+    if (english) return isMagal(moon) ? "Happy Magal" : isGamou(moon) ? "Happy Gamou" : "Happy Magal, happy Gamou";
     return isMagal(moon) ? "Bon Magal" : isGamou(moon) ? "Bon Gamou" : "Bon Magal, bon Gamou";
   }
   if (id === "octobre-rose") return "Octobre Rose, pensez au dépistage";

@@ -1,3 +1,6 @@
+import { drawings } from "@/data/en/drawings";
+import { useLanguage } from "@/lib/language";
+
 /* Drawing kit shared by every illustration: brand colors and UI fragments. */
 export const INK = "var(--color-ink)";
 export const EMERALD = "var(--color-emerald)";
@@ -11,21 +14,24 @@ export const Bar = ({ x, y, w, h = 8, fill = LINE }) => (
   <rect x={x} y={y} width={w} height={h} rx={h / 2} fill={fill} />
 );
 
-/* Real words inside the drawings. Keep them short, and 17 units or more to stay readable on phones. */
-export const T = ({ x, y, size = 18, fill = INK, bold = true, end, middle, mono, children }) => (
-  <text
-    x={x}
-    y={y}
-    fontSize={size}
-    fontWeight={bold ? 600 : 500}
-    fill={fill}
-    textAnchor={middle ? "middle" : end ? "end" : "start"}
-    fontFamily={mono ? "ui-monospace, Menlo, monospace" : undefined}
-    xmlSpace="preserve"
-  >
-    {children}
-  </text>
-);
+/* Real words inside the drawings, in French here and in English in data/en/drawings.js. Keep them short, and 17 units or more to stay readable on phones. */
+export const T = ({ x, y, size = 18, fill = INK, bold = true, end, middle, mono, children }) => {
+  const { language } = useLanguage();
+  return (
+    <text
+      x={x}
+      y={y}
+      fontSize={size}
+      fontWeight={bold ? 600 : 500}
+      fill={fill}
+      textAnchor={middle ? "middle" : end ? "end" : "start"}
+      fontFamily={mono ? "ui-monospace, Menlo, monospace" : undefined}
+      xmlSpace="preserve"
+    >
+      {(language === "en" && drawings[children.replace("\u00a0", " ")]) || children}
+    </text>
+  );
+};
 
 /* Button in the brand form: square left, half-round right. */
 export function Pill({ x, y, w, h = 36, size = 17, fill = INK, color = WHITE, children }) {

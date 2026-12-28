@@ -96,7 +96,7 @@ export function LensTitle({ words, hidden, className }) {
       timers = stops.map((_, index) => setTimeout(() => go(index), FIRST_LOOK + index * STOP));
       timers.push(setTimeout(() => go(null), FIRST_LOOK + stops.length * STOP));
     }
-    const resize = new ResizeObserver(() => !frame && target === null && rest());
+    const resize = new ResizeObserver(() => dot.current && !frame && target === null && rest());
     resize.observe(title);
     let mounted = true;
     document.fonts?.ready.then(() => mounted && !frame && target === null && rest());

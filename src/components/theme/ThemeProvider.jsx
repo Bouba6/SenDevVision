@@ -1,6 +1,7 @@
 import { useLayoutEffect, useMemo, useState } from "react";
 import { ThemeContext, greetingFor, seasonOf, themeById } from "@/lib/theme";
 import { useMedia, useReducedMotion } from "@/lib/hooks";
+import { useLanguage } from "@/lib/language";
 
 /* While developing, ?theme=lions in the address shows a theme before its date. Never in production. */
 const preview = import.meta.env.DEV ? themeById(new URLSearchParams(window.location.search).get("theme")) : undefined;
@@ -10,6 +11,7 @@ export function ThemeProvider({ children }) {
   const [today] = useState(() => new Date());
   const dark = useMedia("(prefers-color-scheme: dark)");
   const reduced = useReducedMotion();
+  const { language } = useLanguage();
   const theme = preview ?? themeById(seasonOf(today) ?? (dark ? "noir" : "clair"));
 
   useLayoutEffect(() => {
@@ -25,6 +27,6 @@ export function ThemeProvider({ children }) {
     } catch { /* not saved */ }
   }, [theme]);
 
-  const value = useMemo(() => ({ theme, animated: !reduced, greeting: greetingFor(theme.id, today) }), [theme, reduced, today]);
+  const value = useMemo(() => ({ theme, animated: !reduced, greeting: greetingFor(theme.id, today, language) }), [theme, reduced, today, language]);
   return <ThemeContext.Provider value={value}>{children}</ThemeContext.Provider>;
 }

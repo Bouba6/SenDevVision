@@ -1,9 +1,9 @@
 import { Link } from "react-router-dom";
 import { ArrowUp } from "lucide-react";
 import { LogoSlot, LogoZoom } from "@/components/effects/LogoZoom";
-import { contact, navItems } from "@/data/site";
-import { services } from "@/data/services";
+import { useContent } from "@/lib/content";
 import { useReducedMotion } from "@/lib/hooks";
+import { useLanguage } from "@/lib/language";
 import { AudienceLink } from "./AudienceConsent";
 
 const row = "inline-flex min-h-11 items-center whitespace-nowrap transition-colors duration-200 hover:text-white";
@@ -12,14 +12,15 @@ const contactClasses = "inline-flex min-h-10 items-center underline-offset-[6px]
 
 const Title = ({ children }) => <h2 className="mb-1 font-medium text-white md:mb-2">{children}</h2>;
 
-const details = [
-  { label: contact.email, href: contact.emailHref, note: contact.emailNote },
-  { label: contact.phone, href: contact.phoneHref, note: contact.hours },
-  { label: contact.city, note: contact.cityNote, wide: true },
-];
-
 export function Footer() {
   const reduced = useReducedMotion();
+  const { t } = useLanguage();
+  const { contact, navItems, services } = useContent();
+  const details = [
+    { label: contact.email, href: contact.emailHref, note: contact.emailNote },
+    { label: contact.phone, href: contact.phoneHref, note: contact.hours },
+    { label: contact.city, note: contact.cityNote, wide: true },
+  ];
   return (
     <footer className="on-ink bg-navy text-white">
       <LogoZoom>
@@ -60,10 +61,10 @@ export function Footer() {
           <div className="mt-auto pt-6 md:pt-10">
             <div className="flex flex-wrap items-center gap-x-8 border-t border-line-inverse py-3 text-[0.9375rem] text-slate-inverse md:py-4">
               <p className="mr-auto">© {new Date().getFullYear()} SenDevVision</p>
-              <Link to="/confidentialite" className={row}>Confidentialité</Link>
+              <Link to="/confidentialite" className={row}>{t("Confidentialité", "Privacy")}</Link>
               <AudienceLink className={row} />
               <button type="button" onClick={() => window.scrollTo({ top: 0, behavior: reduced ? "auto" : "smooth" })} className={`${row} gap-2`}>
-                Retour en haut <ArrowUp className="size-4" aria-hidden="true" />
+                {t("Retour en haut", "Back to top")} <ArrowUp className="size-4" aria-hidden="true" />
               </button>
             </div>
           </div>

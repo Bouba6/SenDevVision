@@ -10,12 +10,15 @@ import { TeamHero } from "@/components/sections/TeamHero";
 import { TeamLogo } from "@/components/sections/TeamLogo";
 import { Button } from "@/components/ui/Button";
 import { Tabs } from "@/components/ui/Tabs";
-import { aboutTabs, vision } from "@/data/content";
+import { useContent } from "@/lib/content";
+import { useLanguage } from "@/lib/language";
 import { usePageTitle, useReducedMotion } from "@/lib/hooks";
 import { useTeam } from "@/lib/teamChanges";
 
 export default function AboutPage() {
-  usePageTitle("À propos");
+  const { t } = useLanguage();
+  const { aboutTabs, vision } = useContent();
+  usePageTitle(t("À propos", "About"));
   const team = useTeam();
   const reduced = useReducedMotion();
   const [profile, setProfile] = useState(null);
@@ -33,7 +36,7 @@ export default function AboutPage() {
 
       <section ref={meet} className="section-y scroll-mt-10">
         <div className="shell">
-          <h2 className="text-title mb-10 lg:mb-14">{"Rencontrez l'équipe"}</h2>
+          <h2 className="text-title mb-10 lg:mb-14">{t("Rencontrez l'équipe", "Meet the team")}</h2>
           <TeamGrid team={team} index={profile} setIndex={setProfile} />
         </div>
       </section>
@@ -41,7 +44,7 @@ export default function AboutPage() {
       <section className="section-y on-ink bg-navy text-white">
         <div className="shell grid items-center gap-x-8 gap-y-14 lg:grid-cols-12">
           <div className="lg:col-span-7">
-            <h2 className="text-lead text-emerald">Notre vision</h2>
+            <h2 className="text-lead text-emerald">{t("Notre vision", "Our vision")}</h2>
             <TextReveal className="mt-6">{vision.statement}</TextReveal>
             <p className="mt-10 max-w-xl text-lead text-slate-inverse">{vision.text}</p>
           </div>
@@ -49,10 +52,10 @@ export default function AboutPage() {
         </div>
       </section>
 
-      <section ref={guide} data-held={!guideSeen} className="section-y bg-mist">
+      <section ref={guide} data-held={!guideSeen} className="section-y overflow-x-clip bg-mist">
         <div className="shell">
-          <h2 className="text-title mb-6 lg:mb-8">Ce qui nous guide</h2>
-          <Tabs items={aboutTabs} label="Histoire, mission et valeurs">
+          <h2 className="text-title mb-6 lg:mb-8">{t("Ce qui nous guide", "What guides us")}</h2>
+          <Tabs items={aboutTabs} label={t("Histoire, mission et valeurs", "Story, mission and values")}>
             {({ id, text, values }) => (
               <div className="lg:min-h-80">
                 {text && (
@@ -81,15 +84,15 @@ export default function AboutPage() {
       </section>
 
       <LogoCall
-        title="Ensemble, nous bâtissons l'avenir"
+        title={t("Ensemble, nous bâtissons l'avenir", "Together, we build the future")}
         actions={
           <>
-            <Button to="/contact">Nous contacter</Button>
-            <Button to="/services" variant="outline-dark">Découvrir nos services</Button>
+            <Button to="/contact">{t("Nous contacter", "Contact us")}</Button>
+            <Button to="/services" variant="outline-dark">{t("Découvrir nos services", "Explore our services")}</Button>
           </>
         }
       >
-        {"Chaque membre de l'équipe apporte son expertise unique à votre projet."}
+        {t("Chaque membre de l'équipe apporte son expertise unique à votre projet.", "Each member of the team brings unique expertise to your project.")}
       </LogoCall>
     </>
   );

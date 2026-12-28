@@ -1,11 +1,14 @@
 import { Link } from "react-router-dom";
 import { ArrowRight } from "lucide-react";
 import { ServiceScene } from "@/components/illustrations/ServiceScene";
-import { services } from "@/data/services";
+import { useContent } from "@/lib/content";
+import { useLanguage } from "@/lib/language";
 import { cn } from "@/lib/utils";
 
 /* Large illustrated services, alternating sides. `detailed` adds the feature list (Services page). */
 export function ServiceShowcase({ detailed = false }) {
+  const { t } = useLanguage();
+  const { services } = useContent();
   return (
     <ul className="space-y-[clamp(3.5rem,7vw,6.5rem)]">
       {services.map(({ id, title, description, short, features }, index) => (
@@ -29,7 +32,7 @@ export function ServiceShowcase({ detailed = false }) {
                 </ul>
               )}
               <span className="mt-7 inline-flex items-center gap-4 font-medium">
-                Découvrir ce service
+                {t("Découvrir ce service", "Explore this service")}
                 <span className="grid size-11 place-items-center rounded-l-[4px] rounded-r-full bg-mint transition-colors duration-200 group-hover:bg-emerald group-hover:text-on-accent">
                   <ArrowRight className="size-5" aria-hidden="true" />
                 </span>

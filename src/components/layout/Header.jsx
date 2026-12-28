@@ -5,9 +5,11 @@ import logo from "@/assets/brand/sdv-horizontal-color.svg";
 import logoReversed from "@/assets/brand/sdv-horizontal-reversed.svg";
 import { Garland } from "@/components/theme/Garland";
 import { Button } from "@/components/ui/Button";
-import { contact, navItems } from "@/data/site";
 import { useTheme } from "@/lib/theme";
+import { useContent } from "@/lib/content";
+import { useLanguage } from "@/lib/language";
 import { cn } from "@/lib/utils";
+import { LanguageButton, LanguageSwitch } from "./LanguageSwitch";
 
 const isCurrent = (pathname, to) =>
   pathname === to ||
@@ -17,6 +19,8 @@ const isCurrent = (pathname, to) =>
 export function Header() {
   const { pathname } = useLocation();
   const { theme } = useTheme();
+  const { t } = useLanguage();
+  const { contact, navItems } = useContent();
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
 
@@ -47,11 +51,11 @@ export function Header() {
       <Garland id={theme.id} hidden={scrolled || open || (theme.opening && isCurrent(pathname, "/accueil"))} />
       <div className={cn("border-b bg-paper transition-colors duration-200", scrolled || open ? "border-line" : "border-transparent")}>
       <div className="shell flex h-[72px] items-center gap-6 md:gap-4 lg:gap-6">
-        <Link to="/accueil" onClick={() => setOpen(false)} aria-label="SenDevVision, accueil" className="mr-auto shrink-0">
+        <Link to="/accueil" onClick={() => setOpen(false)} aria-label={t("SenDevVision, accueil", "SenDevVision, home")} className="mr-auto shrink-0">
           <img src={theme.mode === "dark" ? logoReversed : logo} alt="" width="217" height="32" className="h-7 w-auto lg:h-8" />
         </Link>
 
-        <nav aria-label="Navigation principale" className="hidden h-full items-center gap-7 md:flex lg:gap-9">
+        <nav aria-label={t("Navigation principale", "Main navigation")} className="hidden h-full items-center gap-7 md:flex lg:gap-9">
           {navItems.map(({ label, to }) => {
             const current = isCurrent(pathname, to);
             return (
@@ -75,15 +79,17 @@ export function Header() {
               </Link>
             );
           })}
-          <Button to="/contact" className="ml-1 min-h-11 max-lg:hidden">Démarrer un projet</Button>
+          <LanguageSwitch />
+          <Button to="/contact" className="min-h-11 max-lg:hidden">{t("Démarrer un projet", "Start a project")}</Button>
         </nav>
 
+        <LanguageButton className="-mr-6 max-[21rem]:hidden md:hidden" />
         <button
           type="button"
           onClick={() => setOpen((value) => !value)}
           aria-expanded={open}
           aria-controls="menu-mobile"
-          aria-label={open ? "Fermer le menu" : "Ouvrir le menu"}
+          aria-label={open ? t("Fermer le menu", "Close the menu") : t("Ouvrir le menu", "Open the menu")}
           className="-mr-2 grid size-11 place-items-center md:hidden"
         >
           {open ? <X className="size-6" /> : <Menu className="size-6" />}
@@ -93,7 +99,7 @@ export function Header() {
 
       {open && (
         <div id="menu-mobile" className="pop-in fixed inset-x-0 bottom-0 top-[73px] overflow-y-auto bg-paper md:hidden">
-          <nav aria-label="Navigation mobile" className="shell flex min-h-full flex-col justify-between gap-10 py-6">
+          <nav aria-label={t("Navigation mobile", "Mobile navigation")} className="shell flex min-h-full flex-col justify-between gap-10 py-6">
             <ul>
               {navItems.map(({ label, to }) => {
                 const current = isCurrent(pathname, to);
@@ -113,7 +119,8 @@ export function Header() {
               })}
             </ul>
             <div className="space-y-5 pb-4">
-              <Button to="/contact" onClick={() => setOpen(false)} className="w-full">Démarrer un projet</Button>
+              <LanguageSwitch full />
+              <Button to="/contact" onClick={() => setOpen(false)} className="w-full">{t("Démarrer un projet", "Start a project")}</Button>
               <p className="flex flex-col text-slate">
                 <a href={contact.phoneHref} className="py-2">{contact.phone}</a>
                 <a href={contact.emailHref} className="py-2">{contact.email}</a>

@@ -5,14 +5,16 @@ import { Modal } from "@/components/ui/Modal";
 import { Portrait } from "@/components/ui/Portrait";
 import { useReducedMotion } from "@/lib/hooks";
 import { cn } from "@/lib/utils";
+import { useLanguage } from "@/lib/language";
 
 const grounds = ["bg-mint", "bg-haze", "bg-haze", "bg-mint", "bg-haze", "bg-emerald", "bg-mint"];
 
 function MemberProfile({ member, ground, onPrevious, onNext }) {
+  const { t } = useLanguage();
   const links = [
     { label: "LinkedIn", href: member.linkedin, icon: Linkedin },
     { label: "GitHub", href: member.github, icon: Github },
-    { label: "E-mail", href: `mailto:${member.email}`, icon: Mail },
+    { label: t("E-mail", "Email"), href: `mailto:${member.email}`, icon: Mail },
   ];
   const arrow = "grid size-11 place-items-center rounded-full border border-line-strong transition-colors hover:border-ink hover:bg-mist";
   return (
@@ -22,8 +24,8 @@ function MemberProfile({ member, ground, onPrevious, onNext }) {
         <div key={member.id} className="page-in" aria-live="polite">
           <h2 id="member-name" className="pr-10 text-[1.75rem] leading-tight tracking-tight">{member.name}</h2>
           <p className="mt-2 text-slate">{member.role}</p>
-          <blockquote className="mt-7 text-lead">{`«\u00a0${member.quote}\u00a0»`}</blockquote>
-          <h3 className="sr-only">Points forts</h3>
+          <blockquote className="mt-7 text-lead">{t(`«\u00a0${member.quote}\u00a0»`, `“${member.quote}”`)}</blockquote>
+          <h3 className="sr-only">{t("Points forts", "Strengths")}</h3>
           <ul className="mt-7 flex flex-wrap gap-x-6 gap-y-2">
             {member.strengths.map((strength) => (
               <li key={strength} className="flex items-baseline gap-2.5">
@@ -48,8 +50,8 @@ function MemberProfile({ member, ground, onPrevious, onNext }) {
             ))}
           </ul>
           <div className="flex gap-2">
-            <button type="button" onClick={onPrevious} aria-label="Profil précédent" className={arrow}><ArrowLeft className="size-5" /></button>
-            <button type="button" onClick={onNext} aria-label="Profil suivant" className={arrow}><ArrowRight className="size-5" /></button>
+            <button type="button" onClick={onPrevious} aria-label={t("Profil précédent", "Previous profile")} className={arrow}><ArrowLeft className="size-5" /></button>
+            <button type="button" onClick={onNext} aria-label={t("Profil suivant", "Next profile")} className={arrow}><ArrowRight className="size-5" /></button>
           </div>
         </div>
       </div>
@@ -63,6 +65,7 @@ const uncovered = "polygon(0% 0%, 165% 0%, 100% 100%, 0% 100%)";
 
 /* `index` is the open profile, or null. The page owns it: the group photo opens profiles too. */
 export function TeamGrid({ team, index, setIndex }) {
+  const { t } = useLanguage();
   const reduced = useReducedMotion();
   const move = (step) => setIndex((current) => (current + step + team.length) % team.length);
   /* The list item is what gets watched: a fully clipped element never counts as visible. */
@@ -106,7 +109,7 @@ export function TeamGrid({ team, index, setIndex }) {
           >
             <span className="vee size-6 sm:size-9" aria-hidden="true" />
             <span className="text-lg font-semibold leading-snug sm:text-heading">
-              {"Et vous, quel est votre projet\u00a0?"}
+              {t("Et vous, quel est votre projet\u00a0?", "And you, what is your project?")}
               <ArrowRight className="mt-3 size-6 transition-transform duration-300 ease-brand group-hover:translate-x-1.5" />
             </span>
           </Link>

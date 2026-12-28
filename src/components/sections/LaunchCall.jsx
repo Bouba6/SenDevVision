@@ -1,11 +1,13 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { CallToAction } from "@/components/sections/CallToAction";
 import { useReducedMotion } from "@/lib/hooks";
+import { useLanguage } from "@/lib/language";
 
-/* Closing panel of the home page. The switch stands in for the "o" of "Travaillons" and sends the brand color
+/* Closing panel of the home page. The switch stands in for the "o" of "Travaillons" or "work" and sends the brand color
    across the panel. Left alone, it turns itself on once. The wave is one disc being scaled, so it stays cheap.
    Idea adapted from Provably (21st.dev/@clevision). */
 export function LaunchCall({ children }) {
+  const { t } = useLanguage();
   const reduced = useReducedMotion();
   const [on, setOn] = useState(reduced);
   const touched = useRef(false);
@@ -14,6 +16,7 @@ export function LaunchCall({ children }) {
 
   /* Centers the disc on the switch, large enough to reach the farthest corner. */
   const place = useCallback(() => {
+    if (!panel.current || !button.current) return; // the page is being left
     const box = panel.current.getBoundingClientRect();
     const from = button.current.getBoundingClientRect();
     const x = from.left + from.width / 2 - box.left;
@@ -68,23 +71,23 @@ export function LaunchCall({ children }) {
       titleProps={{ className: "text-display", "aria-labelledby": "launch-title" }}
       title={
         <>
-          <span id="launch-title" className="sr-only">Travaillons ensemble</span>
+          <span id="launch-title" className="sr-only">{t("Travaillons ensemble", "Let's work together")}</span>
           <span className="whitespace-nowrap">
-            <span aria-hidden="true">Travaill</span>
+            <span aria-hidden="true">{t("Travaill", "Let's w")}</span>
             <button
               ref={button}
               type="button"
               role="switch"
               aria-checked={on}
-              aria-label="Allumer le panneau"
+              aria-label={t("Allumer le panneau", "Light up the panel")}
               onClick={toggle}
               className="launch-switch"
             >
               <span className="launch-knob"><span className="launch-mark" /></span>
             </button>
-            <span aria-hidden="true">ns</span>
+            <span aria-hidden="true">{t("ns", "rk")}</span>
           </span>{" "}
-          <span aria-hidden="true" className="block">ensemble</span>
+          <span aria-hidden="true" className="block">{t("ensemble", "together")}</span>
         </>
       }
     >

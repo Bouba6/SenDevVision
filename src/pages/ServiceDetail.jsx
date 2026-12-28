@@ -4,17 +4,19 @@ import { ArrowLeft, ArrowRight } from "lucide-react";
 import { ServiceScene } from "@/components/illustrations/ServiceScene";
 import { TechList } from "@/components/ui/TechList";
 import { Button } from "@/components/ui/Button";
-import { getService, services } from "@/data/services";
+import { getService } from "@/data/services";
 import { contactLink } from "@/data/site";
 import { usePageTitle, useReducedMotion } from "@/lib/hooks";
 import { cn } from "@/lib/utils";
 import NotFound from "./NotFound";
+import { useContent } from "@/lib/content";
+import { useLanguage } from "@/lib/language";
 
 const sections = [
-  { id: "vision", label: "Vue d'ensemble" },
-  { id: "technologies", label: "Technologies" },
-  { id: "processus", label: "Notre processus" },
-  { id: "livrables", label: "Livrables clés" },
+  { id: "vision", label: ["Vue d'ensemble", "Overview"] },
+  { id: "technologies", label: ["Technologies", "Technologies"] },
+  { id: "processus", label: ["Notre processus", "Our process"] },
+  { id: "livrables", label: ["Livrables clés", "Key deliverables"] },
 ];
 
 /* Highlights the last section whose top has passed under the sticky bars. */
@@ -34,6 +36,7 @@ function useScrollSpy() {
 }
 
 function SectionNav({ service }) {
+  const { t } = useLanguage();
   const active = useScrollSpy();
   const reduced = useReducedMotion();
   const goTo = (id) =>
@@ -58,7 +61,7 @@ function SectionNav({ service }) {
               className={cn("vee transition-transform duration-300 ease-brand max-lg:hidden", active !== id && "scale-0")}
             />
             <span className={cn("border-b-[3px] max-lg:-mb-3.5 max-lg:pb-3 lg:border-0", active === id ? "border-emerald" : "border-transparent")}>
-              {label}
+              {t(...label)}
             </span>
           </button>
         ))}
@@ -78,10 +81,12 @@ function Block({ id, title, children }) {
 
 export default function ServiceDetailPage() {
   const { serviceId } = useParams();
-  const service = getService(serviceId);
-  usePageTitle(service?.title ?? "Page introuvable");
+  const { t } = useLanguage();
+  const { services } = useContent();
+  const service = services.find(({ id }) => id === serviceId);
+  usePageTitle(service?.title ?? t("Page introuvable", "Page not found"));
 
-  if (!service) return <NotFound title="Ce service n'existe pas" />;
+  if (!service) return <NotFound title={t("Ce service n'existe pas", "This service does not exist")} />;
 
   const others = services.filter(({ id }) => id !== service.id);
 
@@ -90,14 +95,15 @@ export default function ServiceDetailPage() {
       <section className="on-ink bg-navy text-white">
         <div className="shell pb-16 pt-8 lg:pb-24 lg:pt-12">
           <Link to="/services" className="inline-flex items-center gap-2.5 py-2 text-slate-inverse transition-colors hover:text-white">
-            <ArrowLeft className="size-4" /> Tous les services
+            <ArrowLeft className="size-4" /> {t("Tous les services", "All services")}
           </Link>
           <div className="mt-8 grid items-center gap-x-8 gap-y-12 lg:mt-10 lg:grid-cols-12">
             <div className="lg:col-span-5">
               <h1 className="text-display">{service.title}</h1>
               <p className="mt-4 text-lead text-emerald">{service.subtitle}</p>
               <p className="mt-5 text-lead text-slate-inverse">{service.description}</p>
-              <Button to={contactLink(service.title)} variant="accent" className="mt-8">Demander un devis</Button>
+              {/* The form knows the services by their French title. */}
+              <Button to={contactLink(getService(service.id).title)} variant="accent" className="mt-8">{t("Demander un devis", "Request a quote")}</Button>
             </div>
             <ServiceScene id={service.id} className="page-in lg:col-span-7" />
           </div>
@@ -107,7 +113,7 @@ export default function ServiceDetailPage() {
       <div className="shell grid grid-cols-1 gap-x-8 gap-y-12 pb-24 lg:grid-cols-12 lg:pt-24">
         <SectionNav service={service} />
         <div className="space-y-16 lg:col-span-8 lg:space-y-20">
-          <Block id="vision" title="Vision du service">
+          <Block id="vision" title={t("Vision du service", "About this service")}>
             <p className="text-lead text-slate">{service.detailedDescription}</p>
             <ul className="mt-8 grid gap-x-8 gap-y-3 sm:grid-cols-2">
               {service.features.map((feature) => (
@@ -121,7 +127,7 @@ export default function ServiceDetailPage() {
           <Block id="technologies" title="Technologies">
             <TechList items={service.technologies} />
           </Block>
-          <Block id="processus" title="Notre processus">
+          <Block id="processus" title={t("Notre processus", "Our process")}>
             <ol>
               {service.processSteps.map((step, index) => (
                 <li key={step} className="flex items-baseline gap-6 border-t border-line py-4 text-lead first:border-0 first:pt-0">
@@ -131,7 +137,7 @@ export default function ServiceDetailPage() {
               ))}
             </ol>
           </Block>
-          <Block id="livrables" title="Ce que vous recevrez">
+          <Block id="livrables" title={t("Ce que vous recevrez", "What you will receive")}>
             <ul className="grid gap-3 sm:grid-cols-2">
               {service.deliverables.map((item) => (
                 <li key={item} className="rounded-l-[4px] rounded-r-full bg-mist py-4 pl-5 pr-8 font-medium">{item}</li>
@@ -141,7 +147,7 @@ export default function ServiceDetailPage() {
         </div>
       </div>
 
-      <nav aria-label="Autres services" className="border-t border-line">
+      <nav aria-label={t("Autres services", "Other services")} className="border-t border-line">
         <div className="shell grid sm:grid-cols-2">
           {others.map(({ id, title, subtitle }, index) => (
             <Link

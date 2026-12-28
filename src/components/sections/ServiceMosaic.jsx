@@ -2,6 +2,7 @@ import {
   Box, Browser, CLOUD, Card, Check, EMERALD, HAZE, INK, MINT, Mobile, Phone, Pill, Shirt, T, WHITE,
 } from "@/components/illustrations/primitives";
 import { cn } from "@/lib/utils";
+import { useLanguage } from "@/lib/language";
 
 /*
  * What we build, in shapes that follow the logo's construction: rows of 200,
@@ -66,11 +67,15 @@ const rows = [
 ];
 
 export function ServiceMosaic({ active }) {
+  const { t } = useLanguage();
   return (
     <svg
       viewBox="0 0 764 632"
       role="img"
-      aria-label="Illustration : une boutique en ligne, une application de paiement, un assistant IA, un déploiement cloud et un système connecté"
+      aria-label={t(
+        "Illustration : une boutique en ligne, une application de paiement, un assistant IA, un déploiement cloud et un système connecté",
+        "Illustration: an online shop, a payment app, an AI assistant, a cloud deployment and a connected system"
+      )}
       className="art block h-auto w-full select-none overflow-visible"
     >
       {rows.map(({ ground, fill, accent, Scene }, index) => (

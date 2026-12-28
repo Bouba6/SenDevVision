@@ -2,15 +2,17 @@ import { useRef } from "react";
 import { useInView } from "framer-motion";
 import { africaDots } from "@/lib/africaDots";
 import { cn } from "@/lib/utils";
+import { useLanguage } from "@/lib/language";
 
 const DAKAR = [26, 233];
 
 /* Africa in dots. The emerald starts in Dakar and thins out across the continent, which appears in a wave from there. */
 export function AfricaMap({ className }) {
+  const { t } = useLanguage();
   const map = useRef(null);
   const seen = useInView(map, { once: true, amount: 0.35 });
   return (
-    <svg ref={map} viewBox="-110 -14 840 760" role="img" aria-label="Carte de l'Afrique, avec Dakar en point de départ" className={cn("block h-auto w-full", className)}>
+    <svg ref={map} viewBox="-110 -14 840 760" role="img" aria-label={t("Carte de l'Afrique, avec Dakar en point de départ", "Map of Africa, starting from Dakar")} className={cn("block h-auto w-full", className)}>
       {africaDots.map(([x, y]) => {
         const distance = Math.hypot(x - DAKAR[0], y - DAKAR[1]);
         const near = Math.max(0, 1 - distance / 420);
