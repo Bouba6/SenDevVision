@@ -52,12 +52,12 @@ export function Header() {
     <header className="sticky top-0 z-40">
       <Garland id={theme.id} hidden={scrolled || open || (theme.opening && isCurrent(pathname, "/accueil"))} />
       <div ref={bar} className={cn("border-b bg-paper transition-colors duration-200", scrolled || open ? "border-line" : "border-transparent")}>
-      <div className="shell flex h-[72px] items-center gap-2 min-[24rem]:gap-3 md:gap-4 lg:gap-6">
-        <Link to="/accueil" onClick={() => setOpen(false)} aria-label={t("SenDevVision, accueil", "SenDevVision, home")} className="mr-auto shrink-0">
+      <div className="shell-wide flex h-[72px] items-center gap-2 min-[24rem]:gap-3 md:gap-4 lg:gap-6 xl:grid xl:grid-cols-[1fr_auto_1fr]">
+        <Link to="/accueil" onClick={() => setOpen(false)} aria-label={t("SenDevVision, accueil", "SenDevVision, home")} className="mr-auto shrink-0 xl:justify-self-start">
           <img src={theme.mode === "dark" ? logoReversed : logo} alt="" width="217" height="32" className="h-7 w-auto max-[24rem]:h-6 max-[21rem]:h-5 lg:h-8" />
         </Link>
 
-        <nav aria-label={t("Navigation principale", "Main navigation")} className="hidden h-full items-center gap-7 overflow-y-clip md:flex lg:gap-9">
+        <nav aria-label={t("Navigation principale", "Main navigation")} className="hidden h-full items-center gap-7 overflow-y-clip md:flex lg:gap-8 xl:gap-12">
           {navItems.map(({ label, to }) => {
             const current = isCurrent(pathname, to);
             return (
@@ -83,8 +83,10 @@ export function Header() {
           })}
         </nav>
 
-        <LanguageSwitch />
-        <Button to="/contact" className="min-h-11 max-lg:hidden">{t("Démarrer un projet", "Start a project")}</Button>
+        <div className="flex items-center gap-4 xl:justify-self-end">
+          <LanguageSwitch />
+          <Button to="/contact" className="min-h-11 max-lg:hidden">{t("Démarrer un projet", "Start a project")}</Button>
+        </div>
         <button
           type="button"
           onClick={() => {
