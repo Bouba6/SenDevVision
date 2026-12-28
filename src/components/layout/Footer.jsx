@@ -1,63 +1,78 @@
 import { Link } from "react-router-dom";
 import { ArrowUp } from "lucide-react";
-import logo from "@/assets/brand/sdv-horizontal-reversed.svg";
+import { LogoSlot, LogoZoom } from "@/components/effects/LogoZoom";
 import { contact, navItems } from "@/data/site";
 import { services } from "@/data/services";
 import { useReducedMotion } from "@/lib/hooks";
 import { AudienceLink } from "./AudienceConsent";
 
-const linkClasses = "inline-block py-1.5 text-slate-inverse transition-colors duration-200 hover:text-white";
+const row = "inline-flex min-h-11 items-center whitespace-nowrap transition-colors duration-200 hover:text-white";
+const linkClasses = `${row} max-md:min-h-9 md:min-h-10`;
+const contactClasses = "inline-flex min-h-10 items-center underline-offset-[6px] hover:underline";
+
+const Title = ({ children }) => <h2 className="mb-1 font-medium text-white md:mb-2">{children}</h2>;
+
+const details = [
+  { label: contact.email, href: contact.emailHref, note: contact.emailNote },
+  { label: contact.phone, href: contact.phoneHref, note: contact.hours },
+  { label: contact.city, note: contact.cityNote, wide: true },
+];
 
 export function Footer() {
   const reduced = useReducedMotion();
   return (
     <footer className="on-ink bg-navy text-white">
-      <div className="shell grid gap-x-8 gap-y-12 py-16 sm:grid-cols-2 lg:grid-cols-12 lg:py-20">
-        <div className="sm:col-span-2 lg:col-span-5">
-          <p className="max-w-md text-[clamp(1.5rem,1.2rem+1.1vw,2.125rem)] font-semibold leading-tight tracking-tight">
-            Sites web, applications mobiles, solutions sur mesure, IA et cloud, conçus à Dakar.
-          </p>
+      <LogoZoom>
+        {/* The top padding clears the sticky header. */}
+        <div className="shell flex flex-1 flex-col pt-24 md:pt-28 lg:pt-32">
+          <div className="grid grid-cols-[1fr_auto] items-start gap-x-3 gap-y-5 text-slate-inverse md:gap-y-12 lg:grid-cols-[auto_1fr_auto_auto] lg:gap-x-[clamp(2.5rem,5vw,5rem)]">
+            <LogoSlot part="symbol" className="w-[4.5rem] justify-self-end max-lg:order-1 md:w-44 lg:w-[min(38svh,24vw,22rem)]" />
+            <div className="lg:flex lg:flex-col lg:self-stretch">
+              <Title>Contact</Title>
+              <address className="not-italic md:space-y-3 lg:flex lg:flex-1 lg:flex-col lg:justify-between lg:space-y-0">
+                {details.map(({ label, href, note, wide }) => (
+                  <div key={label} className={wide ? "max-md:hidden" : undefined}>
+                    <p className="text-[1.0625rem] font-semibold leading-tight tracking-tight text-white max-[22.5rem]:text-[0.9375rem] md:text-[1.375rem]">
+                      {href ? <a href={href} className={contactClasses}>{label}</a> : <span className="inline-flex min-h-10 items-center">{label}</span>}
+                    </p>
+                    <p className="text-[0.9375rem] leading-snug max-md:hidden">{note}</p>
+                  </div>
+                ))}
+              </address>
+            </div>
+            <nav aria-label="Services" className="max-lg:order-2">
+              <Title>Services</Title>
+              <ul>
+                {services.map(({ id, title }) => (
+                  <li key={id}><Link to={`/service/${id}`} className={linkClasses}>{title}</Link></li>
+                ))}
+              </ul>
+            </nav>
+            <nav aria-label="Pages" className="max-lg:order-3">
+              <Title>Pages</Title>
+              <ul>
+                {navItems.map(({ label, to }) => (
+                  <li key={to}><Link to={to} className={linkClasses}>{label}</Link></li>
+                ))}
+              </ul>
+            </nav>
+          </div>
+          <div className="mt-auto pt-6 md:pt-10">
+            <div className="flex flex-wrap items-center gap-x-8 border-t border-line-inverse py-3 text-[0.9375rem] text-slate-inverse md:py-4">
+              <p className="mr-auto">© {new Date().getFullYear()} SenDevVision</p>
+              <Link to="/confidentialite" className={row}>Confidentialité</Link>
+              <AudienceLink className={row} />
+              <button type="button" onClick={() => window.scrollTo({ top: 0, behavior: reduced ? "auto" : "smooth" })} className={`${row} gap-2`}>
+                Retour en haut <ArrowUp className="size-4" aria-hidden="true" />
+              </button>
+            </div>
+          </div>
         </div>
-        <nav aria-label="Pages" className="lg:col-span-2">
-          <h2 className="mb-3 font-medium">Pages</h2>
-          <ul>
-            {navItems.map(({ label, to }) => (
-              <li key={to}><Link to={to} className={linkClasses}>{label}</Link></li>
-            ))}
-          </ul>
-        </nav>
-        <nav aria-label="Services" className="lg:col-span-2">
-          <h2 className="mb-3 font-medium">Services</h2>
-          <ul>
-            {services.map(({ id, title }) => (
-              <li key={id}><Link to={`/service/${id}`} className={linkClasses}>{title}</Link></li>
-            ))}
-          </ul>
-        </nav>
-        <div className="lg:col-span-3">
-          <h2 className="mb-3 font-medium">Contact</h2>
-          <ul>
-            <li><a href={contact.phoneHref} className={linkClasses}>{contact.phone}</a></li>
-            <li><a href={contact.emailHref} className={linkClasses}>{contact.email}</a></li>
-            <li className="py-1.5 text-slate-inverse">{contact.city}</li>
-          </ul>
+        {/* As wide as the screen, past the column of the page. */}
+        <div className="px-[clamp(1.25rem,2vw,2.5rem)] pb-5 pt-2 lg:pt-4">
+          <LogoSlot part="name" className="w-full" />
         </div>
-      </div>
-      <div className="shell pb-10 lg:pb-14">
-        <div className="flex flex-wrap items-center justify-between gap-x-8 gap-y-2 border-t border-line-inverse py-5 text-[0.9375rem] text-slate-inverse">
-          <p>© {new Date().getFullYear()} SenDevVision. Tous droits réservés.</p>
-          <Link to="/confidentialite" className="inline-flex min-h-11 items-center transition-colors duration-200 hover:text-white">Confidentialité</Link>
-          <AudienceLink className="inline-flex min-h-11 items-center transition-colors duration-200 hover:text-white" />
-          <button
-            type="button"
-            onClick={() => window.scrollTo({ top: 0, behavior: reduced ? "auto" : "smooth" })}
-            className="inline-flex min-h-11 items-center gap-2 transition-colors duration-200 hover:text-white"
-          >
-            Retour en haut <ArrowUp className="size-4" aria-hidden="true" />
-          </button>
-        </div>
-        <img src={logo} alt="SenDevVision" width="705" height="104" className="mt-8 h-auto w-full lg:mt-12" />
-      </div>
+      </LogoZoom>
     </footer>
   );
 }
