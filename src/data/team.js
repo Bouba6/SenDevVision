@@ -56,7 +56,7 @@ export const team = [
   {
     id: "assane",
     name: "Assane Ndiaye",
-    role: "Développeur full-stack",
+    role: "ML Engineer",
     image: assane,
     frame: { ratio: 896 / 1113, cx: 0.508, top: 0.12, chin: 0.775 },
     cut: false,
@@ -84,7 +84,7 @@ export const team = [
   {
     id: "ousseynou",
     name: "Ousseynou Ndiaye",
-    role: "Développeur full-stack",
+    role: "Full-stack et motion designer",
     image: ousseynou,
     frame: { ratio: 890 / 1008, cx: 0.481, top: 0.199, chin: 0.716 },
     quote:
