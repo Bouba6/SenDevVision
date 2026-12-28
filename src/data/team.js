@@ -56,11 +56,11 @@ export const team = [
   {
     id: "assane",
     name: "Assane Ndiaye",
-    role: "Développeur full-stack",
+    role: "ML Engineer",
     image: assane,
     frame: { ratio: 896 / 1113, cx: 0.508, top: 0.12, chin: 0.775 },
     cut: false,
-    group: { image: assaneGroup, frame: { ratio: 717 / 1293, cx: 0.508, top: 0.088, chin: 0.546 } },
+    group: { image: assaneGroup, frame: { ratio: 717 / 1473, cx: 0.508, top: 0.077, chin: 0.479 } },
     quote:
       "SenDev Vision, c'est l'histoire de développeurs réunis dès l'école autour d'une idée simple : faire de la technologie un moteur de confiance et de performance, avec une précision sans compromis.",
     strengths: ["Esprit d'équipe", "Gestion des priorités"],
@@ -84,7 +84,7 @@ export const team = [
   {
     id: "ousseynou",
     name: "Ousseynou Ndiaye",
-    role: "Développeur full-stack",
+    role: "Full-stack et motion designer",
     image: ousseynou,
     frame: { ratio: 890 / 1008, cx: 0.481, top: 0.199, chin: 0.716 },
     quote:
