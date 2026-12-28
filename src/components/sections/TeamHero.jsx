@@ -1,0 +1,106 @@
+import { useRef, useState } from "react";
+import { Button } from "@/components/ui/Button";
+import { useReducedMotion } from "@/lib/hooks";
+import { cutOut } from "@/lib/teamChanges";
+import { cn } from "@/lib/utils";
+
+/* Group photo made from the seven cut-outs, from left to right:
+   x = place on the row (0-1), up = height of the chin above the floor, in heads, size = scale of the head,
+   depth = 1 at the back, 5 at the front. */
+const poses = {
+  ibnoul: { x: 0.08, up: 1.45, size: 1, depth: 2 },
+  ousseynou: { x: 0.215, up: 0.5, size: 1, depth: 5 },
+  sadikh: { x: 0.355, up: 1.05, size: 1, depth: 1 },
+  birane: { x: 0.5, up: 0.62, size: 1, depth: 3 },
+  assane: { x: 0.64, up: 0.96, size: 1, depth: 2 },
+  ameth: { x: 0.79, up: 0.6, size: 1, depth: 5 },
+  sidy: { x: 0.885, up: 1.55, size: 0.95, depth: 1 },
+};
+const order = Object.keys(poses);
+
+const placeOf = ({ id, frame }) => {
+  const { x, up, size } = poses[id];
+  const height = size / (frame.chin - frame.top); // in heads
+  return {
+    left: `${x * 100}%`,
+    width: `calc(var(--head) * ${height * frame.ratio})`,
+    height: `calc(var(--head) * ${height})`,
+    bottom: `calc(var(--head) * ${up - (1 - frame.chin) * height})`,
+    marginLeft: `calc(var(--head) * ${-frame.cx * height * frame.ratio})`,
+  };
+};
+
+/* The upper half of the logo, stretched across the page, with the team standing in front of it. */
+export function TeamHero({ team, onSelect, onMeet }) {
+  const [active, setActive] = useState(null);
+  const reduced = useReducedMotion();
+  const mark = useRef(null);
+  const members = order.map((id) => team.find((member) => member.id === id));
+
+  const follow = (event) => {
+    if (reduced || event.pointerType !== "mouse") return;
+    mark.current.style.setProperty("--lean", (event.clientX / window.innerWidth - 0.5).toFixed(3));
+  };
+
+  return (
+    <section className="team-hero" onPointerMove={follow}>
+      <div className="shell">
+        <h1 className="text-[clamp(2.25rem,6vw,5rem)] leading-[1.02] tracking-[-0.032em]">
+          <span className="hero-line"><span>Sept développeurs,</span></span>{" "}
+          <span className="hero-line"><span style={{ animationDelay: "0.1s" }}>{"une aventure née à\u00a0l'école"}</span></span>
+        </h1>
+        <div className="hero-side mt-6 flex flex-col gap-x-14 gap-y-7 lg:flex-row lg:items-center lg:justify-between">
+          <p className="max-w-xl text-lead text-slate">
+            Diplômés en génie logiciel, nous avons appris à travailler ensemble avant de travailler pour vous.
+            Choisissez un visage pour faire connaissance.
+          </p>
+          <div className="flex shrink-0 flex-col gap-3 sm:flex-row">
+            <Button to="/contact">Démarrer un projet</Button>
+            <Button variant="outline" onClick={onMeet}>{"Rencontrer l'équipe"}</Button>
+          </div>
+        </div>
+      </div>
+
+      <div ref={mark} className="team-mark on-light">
+        <div className="team-bar bg-mint" />
+        <span className="team-vee" aria-hidden="true" />
+        <div className="team-crew" aria-hidden="true">
+          <div className="team-row">
+            {members.map((member, index) => {
+              const photo = cutOut(member);
+              const { depth } = poses[member.id];
+              return (
+                <div key={member.id} className="team-mate" style={{ ...placeOf(photo), zIndex: depth, "--depth": depth - 3, animationDelay: `${0.5 + Math.abs(index - 3) * 0.07}s` }}>
+                  <img src={photo.image} alt="" className={cn("size-full max-w-none", active !== member.id && "grayscale")} />
+                </div>
+              );
+            })}
+          </div>
+        </div>
+        <ul className="team-row z-10">
+          {members.map((member) => {
+            const { x, up, size } = poses[member.id];
+            return (
+              <li key={member.id}>
+                <button
+                  type="button"
+                  aria-haspopup="dialog"
+                  aria-label={`Découvrir ${member.name}`}
+                  onClick={() => onSelect(team.indexOf(member))}
+                  onPointerEnter={() => setActive(member.id)}
+                  onPointerLeave={() => setActive(null)}
+                  onFocus={() => setActive(member.id)}
+                  onBlur={() => setActive(null)}
+                  className="team-face"
+                  style={{ left: `${x * 100}%`, bottom: `calc(var(--head) * ${up - 0.1})`, height: `calc(var(--head) * ${size * 1.15})` }}
+                >
+                  <span className={cn("team-tag", active === member.id && "opacity-100")} aria-hidden="true">{member.name}</span>
+                </button>
+              </li>
+            );
+          })}
+        </ul>
+      </div>
+    </section>
+  );
+}
