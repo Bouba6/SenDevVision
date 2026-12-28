@@ -130,7 +130,7 @@ export default function ServiceDetailPage() {
             <ol>
               {service.processSteps.map((step, index) => (
                 <li key={step} className="flex items-baseline gap-6 border-t border-line py-4 text-lead first:border-0 first:pt-0">
-                  <span className="w-5 font-semibold tabular-nums text-emerald-deep">{index + 1}</span>
+                  <span className="w-5 font-semibold tabular-nums text-emerald-deep" aria-hidden="true">{index + 1}</span>
                   {step}
                 </li>
               ))}

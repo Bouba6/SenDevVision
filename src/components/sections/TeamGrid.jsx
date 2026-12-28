@@ -104,6 +104,8 @@ export function TeamGrid({ team, index, setIndex }) {
               <span className="mt-4 block font-semibold leading-snug">{member.name}</span>
               <span className="mt-1 block text-[0.9375rem] leading-snug text-slate">{member.role}</span>
             </button>
+            {/* In the text for robots: on the site, it opens with the profile. */}
+            {import.meta.env.SSR && member.quote && <blockquote>{member.quote}</blockquote>}
           </motion.li>
         ))}
         <li className="col-span-full">

@@ -27,8 +27,8 @@ Le site de SenDev Vision, une équipe de développeurs à Dakar : sites web, app
 **Deux langues, sans bibliothèque.** Le site s'affiche en français ou en anglais, dessins compris, et retient le choix du visiteur. Les phrases des composants s'écrivent côte à côte, `t("français", "English")` ; les textes de `src/data` ont leur version anglaise dans `src/data/en`. Un test signale tout texte de `src/data` sans traduction.
 → [`src/lib/language.js`](src/lib/language.js), testé dans [`tests/language.test.js`](tests/language.test.js)
 
-**Lisible par Google.** À la construction, chaque page reçoit son fichier HTML, avec son titre, sa description et son image de partage. Le plan du site est généré à partir de la même liste.
-→ [`src/data/pages.js`](src/data/pages.js), [`server/sitePages.js`](server/sitePages.js), testés dans [`tests/pages.test.js`](tests/pages.test.js)
+**Lisible par Google.** À la construction, chaque page reçoit son fichier HTML, avec son texte, son titre, sa description et son image de partage : Google et les assistants d'IA lisent tout sans exécuter le site. Le plan du site est généré à partir de la même liste.
+→ [`src/data/pages.js`](src/data/pages.js), [`server/sitePages.js`](server/sitePages.js), [`server/pageText.js`](server/pageText.js), testés dans [`tests/pages.test.js`](tests/pages.test.js)
 
 **Une politique de sécurité stricte.** Tout est bloqué par défaut (`default-src 'none'`), puis autorisé au cas par cas.
 → [`vercel.json`](vercel.json)
