@@ -1,7 +1,7 @@
 /* English texts of ../team.js, by member. A text changed from the admin page is shown as written, in both languages. */
 export const team = {
   ameth: {
-    role: "Full-stack developer",
+    role: "Software architect",
     quote:
       "SenDev Vision is much more than a company. It is a shared adventure that began at school, where we grew and worked together. Today, that mutual trust is the technical strength behind every line of our code.",
     strengths: ["Team spirit", "Communication"],
@@ -41,6 +41,8 @@ export const team = {
     strengths: ["Team spirit", "Curiosity", "Rigour"],
   },
   henry: {
-    role: "Developer",
+    role: "IT Manager",
+    quote:
+      "A good project depends as much on organisation as on technology. My role is to keep us on course: clear priorities, reliable systems and a team moving in the same direction, so that every client knows where their project stands.",
   },
 };

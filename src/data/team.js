@@ -20,7 +20,7 @@ export const team = [
   {
     id: "ameth",
     name: "Ameth BA",
-    role: "Développeur full-stack",
+    role: "Architecte logiciel",
     image: ameth,
     frame: { ratio: 472 / 529, cx: 0.49, top: 0.43, chin: 0.75 },
     quote:
@@ -112,8 +112,10 @@ export const team = [
   {
     id: "henry",
     name: "Henry Pierre Bassene",
-    role: "Développeur",
+    role: "IT Manager",
     image: henry,
     frame: { ratio: 720 / 1030, cx: 0.524, top: 0.011, chin: 0.323 },
+    quote:
+      "Un bon projet repose autant sur l'organisation que sur la technique. Mon rôle est de garder le cap : des priorités claires, des systèmes fiables et une équipe qui avance dans la même direction, pour que chaque client sache où en est son projet.",
   },
 ];
