@@ -11,7 +11,7 @@ import { useLanguage } from "@/lib/language";
    near = furthest distance from Birane, in heads. Assane's photo is narrow: Birane and Ameth
    hide its sides, so these three stay close on every screen. */
 const poses = {
-  henry: { x: 0.075, up: 0.55, size: 1, depth: 4 },
+  henri: { x: 0.075, up: 0.55, size: 1, depth: 4 },
   ibnoul: { x: 0.18, up: 1.45, size: 1, depth: 2 },
   ousseynou: { x: 0.295, up: 0.5, size: 1, depth: 5 },
   sadikh: { x: 0.4, up: 1.05, size: 1, depth: 1 },
