@@ -3,6 +3,7 @@ import { createPortal } from "react-dom";
 import { AnimatePresence, motion } from "framer-motion";
 import { X } from "lucide-react";
 import { cn } from "@/lib/utils";
+import { useLanguage } from "@/lib/language";
 
 const ease = [0.22, 0.8, 0.24, 1];
 const focusable = 'a[href], button:not([disabled]), input, select, textarea, [tabindex]:not([tabindex="-1"])';
@@ -22,6 +23,7 @@ export function Modal({ open, onClose, labelledBy, onKeyDown, width = "max-w-4xl
 }
 
 function Dialog({ onClose, labelledBy, onKeyDown, width, children }) {
+  const { t } = useLanguage();
   const panel = useRef(null);
 
   useEffect(() => {
@@ -81,7 +83,7 @@ function Dialog({ onClose, labelledBy, onKeyDown, width, children }) {
         <button
           type="button"
           onClick={onClose}
-          aria-label="Fermer"
+          aria-label={t("Fermer", "Close")}
           className="absolute right-3 top-3 z-10 grid size-11 place-items-center rounded-full bg-paper text-ink transition-colors hover:bg-haze"
         >
           <X className="size-5" />

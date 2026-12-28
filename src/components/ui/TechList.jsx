@@ -4,7 +4,7 @@ import { techLogos } from "@/data/techLogos";
 /* Technologies and practices without a free logo get a plain icon. */
 const fallbacks = [
   [/^c#/, Hash], [/^java$/, Coffee], [/api/, Network], [/^aws/, Cloud], [/ci\/cd/, Loop],
-  [/oauth/, KeyRound], [/chiffrement/, Lock], [/security|sécurité/, ShieldCheck], [/push/, Bell],
+  [/oauth/, KeyRound], [/chiffrement|encryption/, Lock], [/security|sécurité/, ShieldCheck], [/push/, Bell],
   [/store/, Search], [/monitoring/, Gauge], [/getx|architecture|hive/, Blocks],
 ];
 const match = (list, name) => list.find(([pattern]) => pattern.test(name.toLowerCase()))?.[1];

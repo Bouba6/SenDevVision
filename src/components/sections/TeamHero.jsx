@@ -3,6 +3,7 @@ import { Button } from "@/components/ui/Button";
 import { useReducedMotion } from "@/lib/hooks";
 import { cutOut } from "@/lib/teamChanges";
 import { cn } from "@/lib/utils";
+import { useLanguage } from "@/lib/language";
 
 /* Group photo made from the seven cut-outs, from left to right:
    x = place on the row (0-1), up = height of the chin above the floor, in heads, size = scale of the head,
@@ -36,6 +37,7 @@ const placeOf = ({ id, frame }) => {
 
 /* The upper half of the logo, stretched across the page, with the team standing in front of it. */
 export function TeamHero({ team, onSelect, onMeet }) {
+  const { t } = useLanguage();
   const [active, setActive] = useState(null);
   const reduced = useReducedMotion();
   const mark = useRef(null);
@@ -50,17 +52,19 @@ export function TeamHero({ team, onSelect, onMeet }) {
     <section className="team-hero" onPointerMove={follow}>
       <div className="shell">
         <h1 className="text-[clamp(2.25rem,6vw,5rem)] leading-[1.02] tracking-[-0.032em]">
-          <span className="hero-line"><span>Sept développeurs,</span></span>{" "}
-          <span className="hero-line"><span style={{ animationDelay: "0.1s" }}>{"une aventure née à\u00a0l'école"}</span></span>
+          <span className="hero-line"><span>{t("Sept développeurs,", "Seven developers,")}</span></span>{" "}
+          <span className="hero-line"><span style={{ animationDelay: "0.1s" }}>{t("une aventure née à\u00a0l'école", "one adventure born at\u00a0school")}</span></span>
         </h1>
         <div className="hero-side mt-6 flex flex-col gap-x-14 gap-y-7 lg:flex-row lg:items-center lg:justify-between">
           <p className="max-w-xl text-lead text-slate">
-            Diplômés en génie logiciel, nous avons appris à travailler ensemble avant de travailler pour vous.
-            Choisissez un visage pour faire connaissance.
+            {t(
+              "Diplômés en génie logiciel, nous avons appris à travailler ensemble avant de travailler pour vous. Choisissez un visage pour faire connaissance.",
+              "Software engineering graduates, we learned to work together before working for you. Pick a face to get to know us."
+            )}
           </p>
           <div className="flex shrink-0 flex-col gap-3 sm:flex-row">
-            <Button to="/contact">Démarrer un projet</Button>
-            <Button variant="outline" onClick={onMeet}>{"Rencontrer l'équipe"}</Button>
+            <Button to="/contact">{t("Démarrer un projet", "Start a project")}</Button>
+            <Button variant="outline" onClick={onMeet}>{t("Rencontrer l'équipe", "Meet the team")}</Button>
           </div>
         </div>
       </div>
@@ -89,7 +93,7 @@ export function TeamHero({ team, onSelect, onMeet }) {
                 <button
                   type="button"
                   aria-haspopup="dialog"
-                  aria-label={`Découvrir ${member.name}`}
+                  aria-label={`${t("Découvrir", "Meet")} ${member.name}`}
                   onClick={() => onSelect(team.indexOf(member))}
                   onPointerEnter={() => setActive(member.id)}
                   onPointerLeave={() => setActive(null)}

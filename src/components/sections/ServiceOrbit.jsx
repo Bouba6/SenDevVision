@@ -1,8 +1,8 @@
-import { lazy, Suspense } from "react";
+import { lazy, Suspense, useMemo } from "react";
 import { OrbitCards } from "@/components/effects/OrbitCards";
 import { Box, Card, Check, CLOUD, EMERALD, Globe2D, INK, Mobile, Model, Shirt, WHITE } from "@/components/illustrations/primitives";
-import { services } from "@/data/services";
-import { contact } from "@/data/site";
+import { useContent } from "@/lib/content";
+import { useLanguage } from "@/lib/language";
 
 const Globe = lazy(() => import("@/components/effects/Globe").then(({ Globe }) => ({ default: Globe })));
 
@@ -42,8 +42,8 @@ const Picture = ({ of: Item, className }) => (
   <svg viewBox="0 0 60 60" className={className}><Item x={0} y={0} /></svg>
 );
 
-const gap = 360 / services.length;
-const cards = services.flatMap(({ id, title }, index) => {
+const cardsOf = (services) => services.flatMap(({ id, title }, index) => {
+  const gap = 360 / services.length;
   const [icon, picture, ground] = looks[id];
   return [
     {
@@ -72,6 +72,9 @@ const cards = services.flatMap(({ id, title }, index) => {
 
 /* The five services circling Dakar. Decorative: the list just below links to each service. */
 export function ServiceOrbit() {
+  const { t } = useLanguage();
+  const { contact, services } = useContent();
+  const cards = useMemo(() => cardsOf(services), [services]);
   return (
     <figure>
       <OrbitCards cards={cards}>
@@ -80,7 +83,7 @@ export function ServiceOrbit() {
           <div className="absolute inset-[3.7%] rounded-full bg-navy-raised" />
           <div className="absolute inset-0">
             <Suspense fallback={null}>
-              <Globe label="Globe terrestre centré sur Dakar, entouré de nos services" home={dakar} routes={routes} focus={dakar} />
+              <Globe label={t("Globe terrestre centré sur Dakar, entouré de nos services", "Globe centred on Dakar, surrounded by our services")} home={dakar} routes={routes} focus={dakar} />
             </Suspense>
           </div>
         </div>

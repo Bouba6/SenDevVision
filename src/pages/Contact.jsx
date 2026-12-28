@@ -3,24 +3,20 @@ import { Toaster } from "react-hot-toast";
 import { Accordion } from "@/components/ui/Accordion";
 import { CopyButton } from "@/components/ui/CopyButton";
 import { ContactForm } from "@/components/sections/ContactForm";
-import { faq } from "@/data/content";
-import { contact } from "@/data/site";
+import { useContent } from "@/lib/content";
+import { useLanguage } from "@/lib/language";
 import { usePageTitle } from "@/lib/hooks";
 import { cn } from "@/lib/utils";
 
-const details = [
-  { label: "Téléphone", value: contact.phone, href: contact.phoneHref, note: contact.hours, copy: "Copier le numéro" },
-  { label: "E-mail", value: contact.email, href: contact.emailHref, note: contact.emailNote, copy: "Copier l'adresse e-mail" },
-  { label: "Localisation", value: contact.city, note: contact.cityNote },
-];
-
 function Map() {
+  const { t } = useLanguage();
+  const { contact } = useContent();
   const [loaded, setLoaded] = useState(false);
   return (
     <div className={cn("h-[22rem] bg-haze lg:h-[28rem]", !loaded && "skeleton")}>
       <iframe
         src={contact.mapSrc}
-        title="Carte : Groupe ISM Dakar"
+        title={t("Carte : Groupe ISM Dakar", "Map: Groupe ISM Dakar")}
         loading="lazy"
         allowFullScreen
         referrerPolicy="strict-origin-when-cross-origin"
@@ -34,6 +30,13 @@ function Map() {
 
 export default function ContactPage() {
   usePageTitle("Contact");
+  const { t } = useLanguage();
+  const { contact, faq } = useContent();
+  const details = [
+    { label: t("Téléphone", "Phone"), value: contact.phone, href: contact.phoneHref, note: contact.hours, copy: t("Copier le numéro", "Copy the number") },
+    { label: t("E-mail", "Email"), value: contact.email, href: contact.emailHref, note: contact.emailNote, copy: t("Copier l'adresse e-mail", "Copy the email address") },
+    { label: t("Localisation", "Location"), value: contact.city, note: contact.cityNote },
+  ];
   return (
     <>
       <Toaster
@@ -48,9 +51,9 @@ export default function ContactPage() {
       <section className="bg-mist">
         <div className="shell grid gap-x-8 gap-y-12 pb-16 pt-10 lg:grid-cols-12 lg:pb-24 lg:pt-20">
           <div className="lg:col-span-5">
-            <h1 className="text-display">Démarrons votre projet</h1>
+            <h1 className="text-display">{t("Démarrons votre projet", "Let's start your project")}</h1>
             <p className="mt-5 max-w-md text-lead text-slate">
-              {"Besoin d'aide\u00a0? Notre équipe est là pour vous accompagner."}
+              {t("Besoin d'aide\u00a0? Notre équipe est là pour vous accompagner.", "Need help? Our team is here to support you.")}
             </p>
             <dl className="mt-10 max-w-md border-b border-line">
               {details.map(({ label, value, href, note, copy }) => (
@@ -72,7 +75,7 @@ export default function ContactPage() {
       </section>
       <section className="section-y">
         <div className="shell grid gap-x-8 gap-y-10 lg:grid-cols-12">
-          <h2 className="text-title lg:sticky lg:top-32 lg:col-span-5 lg:self-start">Avant de nous écrire</h2>
+          <h2 className="text-title lg:sticky lg:top-32 lg:col-span-5 lg:self-start">{t("Avant de nous écrire", "Before you write to us")}</h2>
           <div className="lg:col-span-7"><Accordion items={faq} /></div>
         </div>
       </section>

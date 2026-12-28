@@ -6,12 +6,14 @@ import { ShapeDefs } from "@/components/ui/Shapes";
 import { AudienceConsent } from "./AudienceConsent";
 import { Footer } from "./Footer";
 import { Header } from "./Header";
+import { useLanguage } from "@/lib/language";
 
 /* Loaded only with a festive theme. */
 const FestiveSky = lazy(() => import("@/components/theme/FestiveSky"));
 
 export function Layout() {
   const { theme } = useTheme();
+  const { t } = useLanguage();
   const { pathname } = useLocation();
   const initialPath = useRef(pathname);
   const navigated = useRef(false);
@@ -33,7 +35,7 @@ export function Layout() {
         onClick={skipToContent}
         className="fixed left-4 top-0 z-50 -translate-y-full bg-navy px-5 py-3 font-medium text-white focus:translate-y-4"
       >
-        Aller au contenu
+        {t("Aller au contenu", "Skip to content")}
       </button>
       <Header />
       <main id="contenu" tabIndex={-1} key={pathname} className={cn("flex-1 outline-none", navigated.current && "page-in", theme.festive && "max-lg:[&>:is(section,div):first-of-type]:border-t-[1.25rem] max-lg:[&>:is(section,div):first-of-type]:border-transparent")}>

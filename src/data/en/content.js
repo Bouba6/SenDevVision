@@ -1,0 +1,151 @@
+/* English version of ../content.js: same lists, same order. */
+export const heroPhrases = [
+  "websites",
+  "mobile apps",
+  "digital solutions",
+  "AI models",
+  "unique experiences",
+];
+
+export const studioSlides = ["Strategy", "Development", "Partnership"];
+
+export const projectPhases = [
+  {
+    title: "Planning",
+    description: "Needs analysis, scope and goals of the project.",
+    duration: "1 to 2 weeks",
+  },
+  {
+    title: "Design",
+    description: "UI/UX design and architecture for the best user experience.",
+    duration: "2 to 3 weeks",
+  },
+  {
+    title: "Development",
+    description: "Full-stack development with modern technologies and best practices.",
+    duration: "4 to 8 weeks",
+  },
+  {
+    title: "Testing",
+    description: "Full testing and quality assurance before going live.",
+    duration: "1 to 2 weeks",
+  },
+  {
+    title: "Launch",
+    description: "Deployment and go-live, with ongoing support and follow-up.",
+    duration: "1 week",
+  },
+];
+
+/* `mark`: the drawing, named after the French title. */
+export const addedValues = [
+  { title: "Innovation", text: "Boundless creativity to push back the limits." },
+  { title: "Excellence", text: "Flawless quality in every detail." },
+  { title: "Collaboration", text: "Collective strength for exceptional results." },
+  { title: "Sustainability", mark: "Durabilité", text: "A positive impact to build the future." },
+  { title: "Adaptability", mark: "Adaptation", text: "The flexibility to grow with every challenge." },
+];
+
+export const methodSteps = [
+  {
+    title: "Needs analysis",
+    description: "An in-depth look at your requirements and business goals.",
+    details: ["Technical audit", "Scope definition", "Risk identification"],
+  },
+  {
+    title: "Concept and design",
+    description: "Solution architecture and prototyping.",
+    details: ["Wireframing", "Prototyping", "System architecture"],
+  },
+  {
+    title: "Development",
+    description: "Built with the best practices and technologies.",
+    details: ["Quality code", "Automated tests", "Continuous integration"],
+  },
+  {
+    title: "Deployment",
+    description: "Secure release to production and team training.",
+    details: ["Deployment", "Training", "Ongoing support"],
+  },
+];
+
+export const technologies = [
+  {
+    title: "Frontend",
+    description: "Modern, animated and highly responsive interfaces.",
+    techs: ["React", "TypeScript", "JavaScript", "Angular", "Tailwind CSS", "Framer Motion"],
+  },
+  {
+    title: "Backend",
+    description: "Robust APIs and microservice architectures.",
+    techs: ["Spring Boot", "C#", "Java", "PostgreSQL", "MongoDB", "RESTful APIs"],
+  },
+  {
+    title: "Mobile",
+    description: "Fast, native cross-platform apps.",
+    techs: ["Dart", "Flutter", "iOS", "Android", "GetX"],
+  },
+  {
+    title: "Data and AI",
+    description: "Model creation, data analysis and assistants.",
+    techs: ["Python", "Pandas", "scikit-learn", "TensorFlow", "Jupyter"],
+  },
+  {
+    title: "Cloud and DevOps",
+    description: "Infrastructure as Code and continuous deployment.",
+    techs: ["AWS", "Docker", "Kubernetes", "Firebase", "Vercel", "CI/CD"],
+  },
+  {
+    title: "Security",
+    description: "Strong authentication and data protection.",
+    techs: ["Auth0", "JWT", "OAuth 2.0", "Encryption"],
+  },
+];
+
+export const vision = {
+  statement:
+    "To become the leading technology partner in Senegal and across Africa, by creating innovative digital solutions that transform businesses and improve users' lives.",
+  text: "We aim to be recognised for our technical excellence and our positive impact on Africa's digital ecosystem.",
+};
+
+export const aboutTabs = [
+  {
+    id: "histoire",
+    label: "Our story",
+    text: "SenDevVision is a shared adventure that began at school, where we learned, grew and worked together. Today, that mutual trust is the technical strength behind each of our projects.",
+  },
+  {
+    id: "mission",
+    label: "Our mission",
+    text: "To support businesses in their digital transformation by building custom web and mobile solutions. We are committed to delivering high-quality products that meet our clients' specific needs, on time and within the agreed budget.",
+  },
+  {
+    id: "values",
+    label: "Our values",
+    values: [
+      { title: "Innovation", text: "We constantly push the limits of technology to create groundbreaking solutions." },
+      { title: "Passion", text: "Every line of code is written with passion and dedication to create exceptional experiences." },
+      { title: "Excellence", text: "We aim for perfection in every detail, from design to final delivery." },
+      { title: "Impact", text: "We create solutions that bring positive change to businesses and their users." },
+    ],
+  },
+];
+
+export const faq = [
+  {
+    title: "How long does a project take?",
+    content: "Allow 9 to 16 weeks from planning to launch, depending on the size of the project. Development takes up the largest part, from 4 to 8 weeks.",
+  },
+  {
+    title: "Do you work with clients outside Dakar?",
+    content: "Yes. Our team is based in Dakar and available remotely.",
+  },
+  {
+    title: "When will I get a reply?",
+    content: "We reply to emails within 24 hours. You can reach us by phone Monday to Friday, from 9am to 6pm.",
+  },
+  {
+    title: "What happens after the launch?",
+    content: "The launch includes deployment, training for your teams and ongoing support.",
+  },
+];

@@ -1,6 +1,7 @@
 import { Portrait } from "@/components/ui/Portrait";
 import { cutOut } from "@/lib/teamChanges";
 import { cn } from "@/lib/utils";
+import { useLanguage } from "@/lib/language";
 
 /* The logo, filled with the seven portraits: three in the upper form, four in the lower one.
    Lengths are hundredths of the width (cqw). H is the height of a form; every cut follows the 2:1 slope of the logo. */
@@ -23,8 +24,9 @@ const cells = [
 ];
 
 export function TeamLogo({ team, className }) {
+  const { t } = useLanguage();
   return (
-    <div role="img" aria-label="Les sept membres de SenDevVision, réunis dans la forme du logo" className={cn("on-light @container", className)}>
+    <div role="img" aria-label={t("Les sept membres de SenDevVision, réunis dans la forme du logo", "The seven members of SenDevVision, brought together in the shape of the logo")} className={cn("on-light @container", className)}>
       <div className="relative" style={{ height: `${2 * H + 3}cqw` }}>
         {cells.map(({ id, lower, left, width, clip, face = [0, width], head = 0.5, ground, round }, index) => (
           <div key={id} className="scene-rise absolute" style={{ left: `${left}cqw`, top: lower ? `${H + 3}cqw` : 0, width: `${width}cqw`, height: `${H}cqw`, clipPath: clip, animationDelay: `${index * 0.08}s` }}>

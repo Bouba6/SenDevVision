@@ -214,7 +214,7 @@ export default function AdminPage() {
   };
 
   return (
-    <section className="shell min-h-[70vh] pb-20 pt-10 lg:pb-28 lg:pt-20">
+    <section lang="fr" className="shell min-h-[70vh] pb-20 pt-10 lg:pb-28 lg:pt-20">
       <div className="flex flex-wrap items-end justify-between gap-5">
         <div>
           <h1 className="text-display">L'équipe</h1>

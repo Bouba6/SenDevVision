@@ -9,12 +9,13 @@ import { StudioScene } from "@/components/illustrations/StudioScene";
 import { SectionHeader } from "@/components/ui/SectionHeader";
 import { CallToAction } from "@/components/sections/CallToAction";
 import { ServiceShowcase } from "@/components/sections/ServiceShowcase";
-import { methodSteps, studioSlides, technologies } from "@/data/content";
-import { contact } from "@/data/site";
+import { useContent } from "@/lib/content";
+import { useLanguage } from "@/lib/language";
 import { useCycle, usePageTitle } from "@/lib/hooks";
 import { cn } from "@/lib/utils";
 
 function Slideshow() {
+  const { studioSlides } = useContent();
   const [paused, setPaused] = useState(false);
   const [current, setCurrent] = useCycle(studioSlides.length, 5000, paused);
   return (
@@ -76,11 +77,16 @@ function MethodCard({ index, title, description, details }) {
 }
 
 function Method() {
+  const { t } = useLanguage();
+  const { methodSteps } = useContent();
   return (
     <section className="section-y bg-mist">
       <div className="shell grid gap-x-8 gap-y-12 lg:grid-cols-12">
-        <SectionHeader title="Une méthode éprouvée" className="lg:sticky lg:top-28 lg:col-span-5 lg:self-start">
-          Une approche structurée et transparente pour garantir la réussite de votre projet digital.
+        <SectionHeader title={t("Une méthode éprouvée", "A proven method")} className="lg:sticky lg:top-28 lg:col-span-5 lg:self-start">
+          {t(
+            "Une approche structurée et transparente pour garantir la réussite de votre projet digital.",
+            "A structured, transparent approach to make your digital project a success."
+          )}
         </SectionHeader>
         <div className="lg:col-span-7">
           <ScrollStack items={methodSteps.map((step, index) => <MethodCard key={step.title} index={index} {...step} />)} />
@@ -91,12 +97,16 @@ function Method() {
 }
 
 function Technologies() {
+  const { t } = useLanguage();
+  const { technologies } = useContent();
   return (
     <section className="section-y">
       <div className="shell">
-        <SectionHeader title="Une stack puissante et flexible">
-          Nous sélectionnons le meilleur de la technologie pour construire des applications qui ne sont pas
-          seulement fonctionnelles, mais exceptionnelles.
+        <SectionHeader title={t("Une stack puissante et flexible", "A powerful, flexible stack")}>
+          {t(
+            "Nous sélectionnons le meilleur de la technologie pour construire des applications qui ne sont pas seulement fonctionnelles, mais exceptionnelles.",
+            "We pick the best of technology to build applications that are not just functional, but exceptional."
+          )}
         </SectionHeader>
         <dl className="mt-14 border-b border-line">
           {technologies.map(({ title, description, techs }) => (
@@ -118,17 +128,21 @@ function Technologies() {
 
 export default function ServicesPage() {
   usePageTitle("Services");
+  const { language, t } = useLanguage();
+  const { contact } = useContent();
   return (
     <>
       <section className="overflow-x-clip">
         <div className="shell grid items-center gap-x-16 gap-y-12 pb-20 pt-10 lg:grid-cols-2 lg:pb-28 lg:pt-16">
           <div>
-            <LensTitle words={["Créer", "Innover", "Transformer"]} hidden={["Design", "Code", "Cloud"]} className="text-display" />
+            <LensTitle key={language} words={t(["Créer", "Innover", "Transformer"], ["Create", "Innovate", "Transform"])} hidden={["Design", "Code", "Cloud"]} className="text-display" />
             <p className="mt-6 max-w-lg text-lead text-slate">
-              Votre vision, notre expertise. Nous concevons des expériences digitales qui définissent l'avenir
-              et génèrent des résultats.
+              {t(
+                "Votre vision, notre expertise. Nous concevons des expériences digitales qui définissent l'avenir et génèrent des résultats.",
+                "Your vision, our expertise. We design digital experiences that shape the future and deliver results."
+              )}
             </p>
-            <Button to="/contact" className="mt-9">Démarrer votre projet</Button>
+            <Button to="/contact" className="mt-9">{t("Démarrer votre projet", "Start your project")}</Button>
           </div>
           <Slideshow />
         </div>
@@ -136,7 +150,7 @@ export default function ServicesPage() {
 
       <section className="pb-[clamp(4rem,8.5vw,7.5rem)]">
         <div className="shell">
-          <h2 className="sr-only">Nos services</h2>
+          <h2 className="sr-only">{t("Nos services", "Our services")}</h2>
           <ServiceShowcase detailed />
         </div>
       </section>
@@ -145,17 +159,17 @@ export default function ServicesPage() {
       <Technologies />
 
       <CallToAction
-        title={"Prêt à démarrer votre projet\u00a0?"}
+        title={t("Prêt à démarrer votre projet\u00a0?", "Ready to start your project?")}
         actions={
           <>
-            <Button to="/contact">Demander un devis</Button>
+            <Button to="/contact">{t("Demander un devis", "Request a quote")}</Button>
             <Button href={contact.phoneHref} variant="outline-dark">
-              <Phone className="size-4" /> Nous appeler
+              <Phone className="size-4" /> {t("Nous appeler", "Call us")}
             </Button>
           </>
         }
       >
-        Discutons de vos besoins et trouvons ensemble la solution idéale.
+        {t("Discutons de vos besoins et trouvons ensemble la solution idéale.", "Let's talk about your needs and find the ideal solution together.")}
       </CallToAction>
     </>
   );

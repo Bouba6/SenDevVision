@@ -1,9 +1,10 @@
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { team } from "@/data/team";
+import { useContent } from "./content";
 
 /* Photos and texts changed from the admin page replace those shipped with the site. */
-export const withChanges = ({ photos = {}, texts = {} }) =>
-  team.map((member) => {
+export const withChanges = ({ photos = {}, texts = {} }, members = team) =>
+  members.map((member) => {
     const photo = photos[member.id];
     return { ...member, ...texts[member.id], ...(photo && { ...photo, image: photo.src }) };
   });
@@ -27,25 +28,26 @@ const ratioOf = (src) =>
 /* Asked once per visit. Each picture is ready before it takes its place, and any failure
    leaves the shipped one. */
 let request;
-async function fetchTeam() {
+async function fetchChanges() {
   const response = await fetch("/api/photos");
   const { photos, texts } = await response.json();
   const ready = await Promise.all(Object.entries(photos).map(async ([id, photo]) => {
     const ratio = await ratioOf(photo.src);
     return [id, ratio && { ...photo, frame: { ...photo.frame, ratio } }];
   }));
-  return withChanges({ photos: Object.fromEntries(ready), texts });
+  return { photos: Object.fromEntries(ready), texts };
 }
 
 export const forgetTeam = () => { request = undefined; };
 
 export function useTeam() {
-  const [members, setMembers] = useState(team);
+  const { team: members } = useContent();
+  const [changes, setChanges] = useState({});
   useEffect(() => {
     let active = true;
-    request ??= fetchTeam().catch(() => team);
-    request.then((loaded) => active && setMembers(loaded));
+    request ??= fetchChanges().catch(() => ({}));
+    request.then((loaded) => active && setChanges(loaded));
     return () => { active = false; };
   }, []);
-  return members;
+  return useMemo(() => withChanges(changes, members), [changes, members]);
 }

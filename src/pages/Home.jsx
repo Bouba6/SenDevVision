@@ -8,7 +8,8 @@ import { ValueMark } from "@/components/illustrations/ValueMark";
 import { ServiceOrbit } from "@/components/sections/ServiceOrbit";
 import { ServiceMosaic } from "@/components/sections/ServiceMosaic";
 import { CarRapide } from "@/components/theme/CarRapide";
-import { addedValues, heroPhrases } from "@/data/content";
+import { useContent } from "@/lib/content";
+import { useLanguage } from "@/lib/language";
 import { useCycle, usePageTitle } from "@/lib/hooks";
 import { useTheme } from "@/lib/theme";
 import { cn } from "@/lib/utils";
@@ -18,6 +19,8 @@ const FestiveOpening = lazy(() => import("@/components/theme/FestiveOpening"));
 
 function Hero() {
   const { theme, greeting } = useTheme();
+  const { t } = useLanguage();
+  const { heroPhrases } = useContent();
   const [phrase] = useCycle(heroPhrases.length, 3500);
   return (
     <section className="relative overflow-hidden">
@@ -35,20 +38,25 @@ function Hero() {
           )}
           <h1 className="text-display">
             <span className="sr-only">
-              Nous créons des sites web, des applications mobiles, des solutions digitales et des modèles d'IA.
+              {t(
+                "Nous créons des sites web, des applications mobiles, des solutions digitales et des modèles d'IA.",
+                "We build websites, mobile apps, digital solutions and AI models."
+              )}
             </span>
             <span aria-hidden="true">
-              Nous créons des
+              {t("Nous créons des", "We build")}
               <span key={phrase} className="phrase-in block whitespace-nowrap">{heroPhrases[phrase]}</span>
             </span>
           </h1>
           <p className="mt-6 max-w-lg text-lead text-slate">
-            Diplômés en génie logiciel, nous transformons vos idées les plus audacieuses en expériences
-            digitales extraordinaires.
+            {t(
+              "Diplômés en génie logiciel, nous transformons vos idées les plus audacieuses en expériences digitales extraordinaires.",
+              "Software engineering graduates, we turn your boldest ideas into extraordinary digital experiences."
+            )}
           </p>
           <div className="mt-9 flex flex-wrap gap-3">
-            <Button to="/contact">Démarrer un projet</Button>
-            <Button to="/services" variant="outline">Découvrir nos services</Button>
+            <Button to="/contact">{t("Démarrer un projet", "Start a project")}</Button>
+            <Button to="/services" variant="outline">{t("Découvrir nos services", "Explore our services")}</Button>
           </div>
         </div>
         <ServiceMosaic active={phrase} />
@@ -59,16 +67,19 @@ function Hero() {
 }
 
 function WhyUs() {
+  const { t } = useLanguage();
   return (
     <section className="on-ink section-y overflow-hidden bg-navy text-white">
       <div className="shell grid gap-x-16 gap-y-6 lg:grid-cols-2">
-        <h2 className="text-title">Portés par une vision, guidés par l'impact</h2>
+        <h2 className="text-title">{t("Portés par une vision, guidés par l'impact", "Driven by a vision, guided by impact")}</h2>
         <div>
           <p className="text-lead text-slate-inverse">
-            Nous combinons expertise technique, créativité débordante et passion authentique pour transformer
-            vos idées en réalités exceptionnelles.
+            {t(
+              "Nous combinons expertise technique, créativité débordante et passion authentique pour transformer vos idées en réalités exceptionnelles.",
+              "We combine technical expertise, abundant creativity and genuine passion to turn your ideas into something exceptional."
+            )}
           </p>
-          <TextLink to="/apropos" className="mt-6 inline-block">Rencontrer l'équipe</TextLink>
+          <TextLink to="/apropos" className="mt-6 inline-block">{t("Rencontrer l'équipe", "Meet the team")}</TextLink>
         </div>
       </div>
       <div className="mt-8 lg:mt-10"><ServiceOrbit /></div>
@@ -77,15 +88,17 @@ function WhyUs() {
 }
 
 function Values() {
+  const { t } = useLanguage();
+  const { addedValues } = useContent();
   return (
     <section className="section-y">
       <div className="shell">
-        <h2 className="text-title">Nos valeurs ajoutées</h2>
+        <h2 className="text-title">{t("Nos valeurs ajoutées", "What sets us apart")}</h2>
         <dl className="mt-12 grid grid-cols-2 gap-x-6 gap-y-12 sm:grid-cols-3 lg:mt-16 lg:grid-cols-5 lg:gap-x-8">
-          {addedValues.map(({ title, text }) => (
+          {addedValues.map(({ title, mark = title, text }) => (
             <div key={title}>
               <dt className="text-heading font-semibold">
-                <ValueMark name={title} className="mb-6 size-24 lg:size-32" />
+                <ValueMark name={mark} className="mb-6 size-24 lg:size-32" />
                 {title}
               </dt>
               <dd className="mt-2 text-slate">{text}</dd>
@@ -100,6 +113,7 @@ function Values() {
 export default function Home() {
   usePageTitle();
   const { theme } = useTheme();
+  const { t } = useLanguage();
   return (
     <>
       {theme.opening ? (
@@ -110,15 +124,17 @@ export default function Home() {
       <WhyUs />
       <section className="section-y">
         <div className="shell">
-          <SectionHeader title="Ce que nous construisons" className="mb-12" />
+          <SectionHeader title={t("Ce que nous construisons", "What we build")} className="mb-12" />
           <ServiceShowcase />
         </div>
       </section>
       <ProjectTimeline />
       <Values />
       <LaunchCall>
-        Transformons vos idées en réalité numérique. L'intelligence artificielle et la créativité humaine
-        s'unissent pour créer des expériences extraordinaires.
+        {t(
+          "Transformons vos idées en réalité numérique. L'intelligence artificielle et la créativité humaine s'unissent pour créer des expériences extraordinaires.",
+          "Let's turn your ideas into digital reality. Artificial intelligence and human creativity come together to create extraordinary experiences."
+        )}
       </LaunchCall>
     </>
   );

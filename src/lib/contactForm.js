@@ -3,7 +3,6 @@ export const emptyForm = { name: "", email: "", phone: "", service: "", message:
 /* Longest value accepted per field, also set on the inputs. */
 export const maxLengths = { name: 100, email: 254, phone: 25, message: 5000 };
 
-const required = "Ce champ est requis.";
 const validEmail = (value) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value);
 const validPhone = (value) => /^(\+221|221)?\s?7[67850](\s?\d){7}$/.test(value);
 
@@ -26,12 +25,13 @@ export function suggestEmail(value) {
   return name && fix ? `${name}@${fix}` : null;
 }
 
+/* Returns the name of the error, or "". The form holds the texts. */
 export function validateField(name, value) {
-  if (name === "service") return value === "" ? "Veuillez sélectionner un service." : "";
-  if (value.trim() === "") return required;
-  if (value.length > maxLengths[name]) return `${maxLengths[name]} caractères maximum.`;
-  if (name === "email" && !validEmail(value)) return "Veuillez entrer une adresse e-mail valide.";
-  if (name === "phone" && !validPhone(value)) return "Veuillez entrer un numéro de téléphone valide.";
+  if (name === "service") return value === "" ? "service" : "";
+  if (value.trim() === "") return "required";
+  if (value.length > maxLengths[name]) return "tooLong";
+  if (name === "email" && !validEmail(value)) return "email";
+  if (name === "phone" && !validPhone(value)) return "phone";
   return "";
 }
 
