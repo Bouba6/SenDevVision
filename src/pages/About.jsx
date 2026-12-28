@@ -12,13 +12,12 @@ import { Button } from "@/components/ui/Button";
 import { Tabs } from "@/components/ui/Tabs";
 import { useContent } from "@/lib/content";
 import { useLanguage } from "@/lib/language";
-import { usePageTitle, useReducedMotion } from "@/lib/hooks";
+import { useReducedMotion } from "@/lib/hooks";
 import { useTeam } from "@/lib/teamChanges";
 
 export default function AboutPage() {
   const { t } = useLanguage();
   const { aboutTabs, vision } = useContent();
-  usePageTitle(t("À propos", "About"));
   const team = useTeam();
   const reduced = useReducedMotion();
   const [profile, setProfile] = useState(null);

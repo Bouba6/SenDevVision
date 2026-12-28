@@ -6,7 +6,7 @@ import { TechList } from "@/components/ui/TechList";
 import { Button } from "@/components/ui/Button";
 import { getService } from "@/data/services";
 import { contactLink } from "@/data/site";
-import { usePageTitle, useReducedMotion } from "@/lib/hooks";
+import { useReducedMotion } from "@/lib/hooks";
 import { cn } from "@/lib/utils";
 import NotFound from "./NotFound";
 import { useContent } from "@/lib/content";
@@ -84,7 +84,6 @@ export default function ServiceDetailPage() {
   const { t } = useLanguage();
   const { services } = useContent();
   const service = services.find(({ id }) => id === serviceId);
-  usePageTitle(service?.title ?? t("Page introuvable", "Page not found"));
 
   if (!service) return <NotFound title={t("Ce service n'existe pas", "This service does not exist")} />;
 

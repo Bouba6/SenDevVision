@@ -4,7 +4,7 @@
 
 Le site de SenDev Vision, une équipe de développeurs à Dakar : sites web, applications mobiles, solutions sur mesure, IA et cloud.
 
-**En ligne : [sendevvision.vercel.app](https://sendevvision.vercel.app)**
+**En ligne : [sendevvision.com](https://sendevvision.com)**
 
 ![Page d'accueil](docs/accueil.jpg)
 
@@ -27,6 +27,9 @@ Le site de SenDev Vision, une équipe de développeurs à Dakar : sites web, app
 **Deux langues, sans bibliothèque.** Le site s'affiche en français ou en anglais, dessins compris, et retient le choix du visiteur. Les phrases des composants s'écrivent côte à côte, `t("français", "English")` ; les textes de `src/data` ont leur version anglaise dans `src/data/en`. Un test signale tout texte de `src/data` sans traduction.
 → [`src/lib/language.js`](src/lib/language.js), testé dans [`tests/language.test.js`](tests/language.test.js)
 
+**Lisible par Google.** À la construction, chaque page reçoit son fichier HTML, avec son titre, sa description et son image de partage. Le plan du site est généré à partir de la même liste.
+→ [`src/data/pages.js`](src/data/pages.js), [`server/sitePages.js`](server/sitePages.js), testés dans [`tests/pages.test.js`](tests/pages.test.js)
+
 **Une politique de sécurité stricte.** Tout est bloqué par défaut (`default-src 'none'`), puis autorisé au cas par cas.
 → [`vercel.json`](vercel.json)
 
@@ -45,8 +48,8 @@ src/
   data/          textes, services, équipe ; en/ pour l'anglais
   lib/           calendrier, canvas, formulaire
 api/             fonctions Vercel : session, photos et textes de l'équipe
-server/          code partagé par ces fonctions
-tests/           calendrier des fêtes, traductions, admin de l'équipe
+server/          code partagé par ces fonctions, pages HTML pour Google
+tests/           calendrier des fêtes, traductions, pages, admin de l'équipe
 ```
 
 ## Lancer le projet
@@ -63,14 +66,14 @@ npm run dev
 | --- | --- |
 | `npm run dev` | site en local |
 | `npm run lint` | vérifie le code |
-| `npm test` | teste le calendrier des fêtes, les traductions et l'admin |
+| `npm test` | teste le calendrier des fêtes, les traductions, les pages et l'admin |
 | `npm run build` | prépare la version en ligne |
 
 Sans la clé `VITE_WEB3_FORMS_API_KEY`, tout fonctionne sauf l'envoi du formulaire.
 
 ## Modifier l'équipe
 
-La page `/#/admin`, protégée par mot de passe, permet de changer la photo, le titre et le descriptif de chaque membre sans toucher au code. Un texte modifié ici s'affiche tel quel dans les deux langues. En ligne, il faut un stockage Vercel Blob **privé** relié au projet et la variable `ADMIN_PASSWORD` (16 caractères au moins) ; sans elle, l'admin reste fermé. En local, `ADMIN_PASSWORD` se met dans `.env.local` et tout est enregistré dans `.photos/`.
+La page `/admin`, protégée par mot de passe, permet de changer la photo, le titre et le descriptif de chaque membre sans toucher au code. Un texte modifié ici s'affiche tel quel dans les deux langues. En ligne, il faut un stockage Vercel Blob **privé** relié au projet et la variable `ADMIN_PASSWORD` (16 caractères au moins) ; sans elle, l'admin reste fermé. En local, `ADMIN_PASSWORD` se met dans `.env.local` et tout est enregistré dans `.photos/`.
 
 ## Travailler à plusieurs
 

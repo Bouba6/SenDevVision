@@ -1,6 +1,5 @@
 import { TextLink } from "@/components/ui/Button";
 import { contact } from "@/data/site";
-import { usePageTitle } from "@/lib/hooks";
 import { useLanguage } from "@/lib/language";
 
 const mail = <TextLink href={contact.emailHref}>{contact.email}</TextLink>;
@@ -62,7 +61,6 @@ const parts = {
 
 export default function PrivacyPage() {
   const { language, t } = useLanguage();
-  usePageTitle(t("Confidentialité", "Privacy"));
   return (
     <section className="shell pb-20 pt-10 lg:pb-28 lg:pt-20">
       <h1 className="text-display max-w-3xl">{t("Vos données, en clair", "Your data, in plain words")}</h1>

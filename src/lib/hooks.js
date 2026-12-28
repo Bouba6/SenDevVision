@@ -26,8 +26,9 @@ export function useCycle(length, delay, paused = false) {
   return [index, setIndex];
 }
 
+/* For pages missing from src/data/pages.js. */
 export function usePageTitle(title) {
   useEffect(() => {
-    document.title = title ? `${title} | SenDev Vision` : "SenDev Vision";
+    document.title = `${title} | SenDev Vision`;
   }, [title]);
 }

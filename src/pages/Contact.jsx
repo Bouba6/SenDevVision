@@ -4,10 +4,8 @@ import { CopyButton } from "@/components/ui/CopyButton";
 import { ContactForm } from "@/components/sections/ContactForm";
 import { useContent } from "@/lib/content";
 import { useLanguage } from "@/lib/language";
-import { usePageTitle } from "@/lib/hooks";
 
 export default function ContactPage() {
-  usePageTitle("Contact");
   const { t } = useLanguage();
   const { contact, faq } = useContent();
   const details = [
