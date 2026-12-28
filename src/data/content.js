@@ -42,6 +42,24 @@ export const projectPhases = [
   },
 ];
 
+/* Shown without client names or links. */
+export const projects = [
+  {
+    id: "stock",
+    title: "Gestion de stock",
+    text: "Pour les commerces et les distributeurs. Nous y avons intégré un modèle de prévision, qui estime les ventes à venir à partir des ventes passées.",
+    points: ["Quand commander, et en quelle quantité", "Alertes avant une rupture ou une péremption", "Plusieurs points de vente"],
+    alt: "Page des prévisions : ventes prévues, ruptures à venir et quantités à commander",
+  },
+  {
+    id: "credit",
+    title: "Ventes à crédit et paiements",
+    text: "Pour les entreprises qui vendent à crédit\u00a0: qui doit combien, depuis quand, et qui relancer aujourd'hui.",
+    points: ["Relances par WhatsApp ou par téléphone", "Rapports de ventes et de caisse", "Un accès pour chaque employé"],
+    alt: "Tableau de bord des ventes à crédit : montant à récupérer, retards et encaissements sur six mois",
+  },
+];
+
 export const addedValues = [
   { title: "Innovation", text: "Créativité sans limites pour repousser les frontières." },
   { title: "Excellence", text: "Qualité irréprochable dans chaque détail." },

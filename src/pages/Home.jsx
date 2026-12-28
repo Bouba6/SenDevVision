@@ -3,8 +3,8 @@ import { Button, TextLink } from "@/components/ui/Button";
 import { SectionHeader } from "@/components/ui/SectionHeader";
 import { LaunchCall } from "@/components/sections/LaunchCall";
 import { ProjectTimeline } from "@/components/sections/ProjectTimeline";
-import { ServiceShowcase } from "@/components/sections/ServiceShowcase";
-import { ValueMark } from "@/components/illustrations/ValueMark";
+import { ProjectShowcase } from "@/components/sections/ProjectShowcase";
+import { ServiceList } from "@/components/sections/ServiceList";
 import { ServiceOrbit } from "@/components/sections/ServiceOrbit";
 import { ServiceMosaic } from "@/components/sections/ServiceMosaic";
 import { CarRapide } from "@/components/theme/CarRapide";
@@ -94,13 +94,10 @@ function Values() {
     <section className="section-y">
       <div className="shell">
         <h2 className="text-title">{t("Nos valeurs ajoutées", "What sets us apart")}</h2>
-        <dl className="mt-12 grid grid-cols-2 gap-x-6 gap-y-12 sm:grid-cols-3 lg:mt-16 lg:grid-cols-5 lg:gap-x-8">
-          {addedValues.map(({ title, mark = title, text }) => (
+        <dl className="mt-12 grid grid-cols-2 gap-x-6 gap-y-10 sm:grid-cols-3 lg:grid-cols-5 lg:gap-x-8">
+          {addedValues.map(({ title, text }) => (
             <div key={title}>
-              <dt className="text-heading font-semibold">
-                <ValueMark name={mark} className="mb-6 size-24 lg:size-32" />
-                {title}
-              </dt>
+              <dt className="text-heading font-semibold">{title}</dt>
               <dd className="mt-2 text-slate">{text}</dd>
             </div>
           ))}
@@ -123,8 +120,19 @@ export default function Home() {
       <WhyUs />
       <section className="section-y">
         <div className="shell">
-          <SectionHeader title={t("Ce que nous construisons", "What we build")} className="mb-12" />
-          <ServiceShowcase />
+          <SectionHeader title={t("Des logiciels faits pour votre métier", "Software made for your business")} className="mb-12 lg:mb-16">
+            {t(
+              "Voici deux outils de gestion que nous avons créés. Les données affichées sont fictives.",
+              "Here are two management tools we have built. The data shown is fictional."
+            )}
+          </SectionHeader>
+          <ProjectShowcase />
+        </div>
+      </section>
+      <section className="pb-[clamp(4rem,8.5vw,7.5rem)]">
+        <div className="shell">
+          <SectionHeader title={t("Ce que nous construisons", "What we build")} className="mb-10" />
+          <ServiceList />
         </div>
       </section>
       <ProjectTimeline />
