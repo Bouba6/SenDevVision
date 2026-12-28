@@ -97,7 +97,7 @@ function Editor({ member, draft, onFrame, onSave, onCancel, busy, error }) {
 
 function TextEditor({ member, onSave, onCancel, busy, error }) {
   const [role, setRole] = useState(member.role);
-  const [quote, setQuote] = useState(member.quote);
+  const [quote, setQuote] = useState(member.quote ?? "");
   const submit = (event) => {
     event.preventDefault();
     onSave({ role, quote });

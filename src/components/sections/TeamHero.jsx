@@ -5,23 +5,24 @@ import { cutOut } from "@/lib/teamChanges";
 import { cn } from "@/lib/utils";
 import { useLanguage } from "@/lib/language";
 
-/* Group photo made from the seven cut-outs, from left to right:
+/* Group photo made from the eight cut-outs, from left to right:
    x = place on the row (0-1), up = height of the chin above the floor, in heads, size = scale of the head,
    depth = 1 at the back, 5 at the front,
-   near = furthest distance from the middle, in heads. Assane's photo is narrow: Birane and Ameth
+   near = furthest distance from Birane, in heads. Assane's photo is narrow: Birane and Ameth
    hide its sides, so these three stay close on every screen. */
 const poses = {
-  ibnoul: { x: 0.08, up: 1.45, size: 1, depth: 2 },
-  ousseynou: { x: 0.215, up: 0.5, size: 1, depth: 5 },
-  sadikh: { x: 0.355, up: 1.05, size: 1, depth: 1 },
-  birane: { x: 0.5, up: 0.62, size: 1, depth: 3 },
-  assane: { x: 0.645, near: 0.832, up: 1.22, size: 1.05, depth: 2 },
-  ameth: { x: 0.79, near: 1.664, up: 0.6, size: 1, depth: 5 },
-  sidy: { x: 0.885, up: 1.55, size: 0.95, depth: 1 },
+  henry: { x: 0.075, up: 0.55, size: 1, depth: 4 },
+  ibnoul: { x: 0.18, up: 1.45, size: 1, depth: 2 },
+  ousseynou: { x: 0.295, up: 0.5, size: 1, depth: 5 },
+  sadikh: { x: 0.4, up: 1.05, size: 1, depth: 1 },
+  birane: { x: 0.52, up: 0.62, size: 1, depth: 3 },
+  assane: { x: 0.665, near: 0.832, up: 1.22, size: 1.05, depth: 2 },
+  ameth: { x: 0.81, near: 1.664, up: 0.6, size: 1, depth: 5 },
+  sidy: { x: 0.9, up: 1.55, size: 0.95, depth: 1 },
 };
 const order = Object.keys(poses);
 
-const leftOf = ({ x, near }) => (near ? `min(${x * 100}cqw, 50cqw + var(--head) * ${near})` : `${x * 100}%`);
+const leftOf = ({ x, near }) => (near ? `min(${x * 100}cqw, ${poses.birane.x * 100}cqw + var(--head) * ${near})` : `${x * 100}%`);
 
 const placeOf = ({ id, frame }) => {
   const { up, size } = poses[id];
@@ -52,7 +53,7 @@ export function TeamHero({ team, onSelect, onMeet }) {
     <section className="team-hero" onPointerMove={follow}>
       <div className="shell">
         <h1 className="text-[clamp(2.25rem,6vw,5rem)] leading-[1.02] tracking-[-0.032em]">
-          <span className="hero-line"><span>{t("Sept développeurs,", "Seven developers,")}</span></span>{" "}
+          <span className="hero-line"><span>{t("Huit développeurs,", "Eight developers,")}</span></span>{" "}
           <span className="hero-line"><span style={{ animationDelay: "0.1s" }}>{t("une aventure née à\u00a0l'école", "one adventure born at\u00a0school")}</span></span>
         </h1>
         <div className="hero-side mt-6 flex flex-col gap-x-14 gap-y-7 lg:flex-row lg:items-center lg:justify-between">
@@ -78,7 +79,7 @@ export function TeamHero({ team, onSelect, onMeet }) {
               const photo = cutOut(member);
               const { depth } = poses[member.id];
               return (
-                <div key={member.id} className="team-mate" style={{ ...placeOf(photo), zIndex: depth, "--depth": depth - 3, animationDelay: `${0.5 + Math.abs(index - 3) * 0.07}s` }}>
+                <div key={member.id} className="team-mate" style={{ ...placeOf(photo), zIndex: depth, "--depth": depth - 3, animationDelay: `${0.5 + Math.abs(index - 3.5) * 0.07}s` }}>
                   <img src={photo.image} alt="" className={cn("size-full max-w-none", active !== member.id && "grayscale")} />
                 </div>
               );

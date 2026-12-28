@@ -2,6 +2,7 @@ import ameth from "@/assets/team/ameth.webp";
 import assane from "@/assets/team/assane.webp";
 import assaneGroup from "@/assets/team/assane-group.webp";
 import birane from "@/assets/team/birane.webp";
+import henry from "@/assets/team/henry.webp";
 import ibnoul from "@/assets/team/ibnoul.webp";
 import ousseynou from "@/assets/team/ousseynou.webp";
 import sadikh from "@/assets/team/sadikh.webp";
@@ -12,6 +13,7 @@ import sidy from "@/assets/team/sidy.webp";
  * can be scaled to the same head size, whatever the original framing:
  *   ratio = width / height, cx = head centre (0-1 of the width),
  *   top / chin = top of the hair and chin (0-1 of the height).
+ * `quote`, `strengths`, `linkedin`, `github` and `email` are optional: what is missing is not shown.
  * A photo that keeps its background has `cut: false`, and its cut-out for the group pictures in `group`.
  */
 export const team = [
@@ -106,5 +108,12 @@ export const team = [
     linkedin: "https://www.linkedin.com/in/sidy-mohamed-saizonou",
     github: "https://github.com/sidymohamed12",
     email: "mohamedsaizonou86@gmail.com",
+  },
+  {
+    id: "henry",
+    name: "Henry Pierre Bassene",
+    role: "Développeur",
+    image: henry,
+    frame: { ratio: 720 / 1030, cx: 0.524, top: 0.011, chin: 0.323 },
   },
 ];
