@@ -24,8 +24,8 @@ const parts = {
       body: "Votre réponse sur la mesure d'audience, la langue choisie, et le mode clair ou sombre, pour afficher la bonne couleur dès l'ouverture.",
     },
     {
-      title: "Les autres services",
-      body: "Le site est hébergé par Vercel. La carte de la page Contact vient de Google Maps. Pour s'afficher, ces services reçoivent votre adresse IP, comme tout site que vous visitez.",
+      title: "L'hébergement",
+      body: "Le site est hébergé par Vercel, qui reçoit votre adresse IP pour l'afficher, comme tout site que vous visitez.",
     },
     {
       title: "Vos droits",
@@ -50,8 +50,8 @@ const parts = {
       body: "Your answer about audience measurement, the language you chose, and light or dark mode, to show the right colour as soon as the site opens.",
     },
     {
-      title: "Other services",
-      body: "The site is hosted by Vercel. The map on the Contact page comes from Google Maps. To work, these services receive your IP address, like any site you visit.",
+      title: "Hosting",
+      body: "The site is hosted by Vercel, which receives your IP address in order to show it, like any site you visit.",
     },
     {
       title: "Your rights",

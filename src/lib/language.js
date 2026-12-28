@@ -1,8 +1,8 @@
 import { createContext, useContext } from "react";
 
 export const languages = [
-  { id: "fr", name: "Français", action: "Passer en français" },
-  { id: "en", name: "English", action: "Switch to English" },
+  { id: "fr", name: "Français" },
+  { id: "en", name: "English" },
 ];
 
 const storageKey = "sdv-language";

@@ -6,6 +6,7 @@ import { ShapeDefs } from "@/components/ui/Shapes";
 import { AudienceConsent } from "./AudienceConsent";
 import { Footer } from "./Footer";
 import { Header } from "./Header";
+import { TopLine } from "./TopLine";
 import { useLanguage } from "@/lib/language";
 
 /* Loaded only with a festive theme. */
@@ -37,6 +38,7 @@ export function Layout() {
       >
         {t("Aller au contenu", "Skip to content")}
       </button>
+      <TopLine />
       <Header />
       <main id="contenu" tabIndex={-1} key={pathname} className={cn("flex-1 outline-none", navigated.current && "page-in", theme.festive && "max-lg:[&>:is(section,div):first-of-type]:border-t-[1.25rem] max-lg:[&>:is(section,div):first-of-type]:border-transparent")}>
         <Outlet />

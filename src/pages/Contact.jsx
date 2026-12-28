@@ -1,4 +1,3 @@
-import { useState } from "react";
 import { Toaster } from "react-hot-toast";
 import { Accordion } from "@/components/ui/Accordion";
 import { CopyButton } from "@/components/ui/CopyButton";
@@ -6,27 +5,6 @@ import { ContactForm } from "@/components/sections/ContactForm";
 import { useContent } from "@/lib/content";
 import { useLanguage } from "@/lib/language";
 import { usePageTitle } from "@/lib/hooks";
-import { cn } from "@/lib/utils";
-
-function Map() {
-  const { t } = useLanguage();
-  const { contact } = useContent();
-  const [loaded, setLoaded] = useState(false);
-  return (
-    <div className={cn("h-[22rem] bg-haze lg:h-[28rem]", !loaded && "skeleton")}>
-      <iframe
-        src={contact.mapSrc}
-        title={t("Carte : Groupe ISM Dakar", "Map: Groupe ISM Dakar")}
-        loading="lazy"
-        allowFullScreen
-        referrerPolicy="strict-origin-when-cross-origin"
-        sandbox="allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox"
-        onLoad={() => setLoaded(true)}
-        className={cn("size-full border-0 transition-opacity duration-500 dark:hue-rotate-180 dark:invert-[.9]", loaded ? "opacity-100" : "opacity-0")}
-      />
-    </div>
-  );
-}
 
 export default function ContactPage() {
   usePageTitle("Contact");
@@ -79,7 +57,6 @@ export default function ContactPage() {
           <div className="lg:col-span-7"><Accordion items={faq} /></div>
         </div>
       </section>
-      <Map />
     </>
   );
 }

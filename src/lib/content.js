@@ -14,7 +14,7 @@ const contents = {
   fr: { ...french, contact, navItems, services, team },
   en: {
     ...english,
-    contact: { ...contact, ...englishSite.contact, mapSrc: contact.mapSrc.replace("!1sfr!", "!1sen!") },
+    contact: { ...contact, ...englishSite.contact },
     navItems: navItems.map((item) => ({ ...item, label: englishSite.navLabels[item.to] })),
     services: translated(services, englishServices),
     team: translated(team, englishTeam),
