@@ -33,6 +33,10 @@ test("chaque service existe en anglais", () => {
 test("chaque membre de l'équipe existe en anglais", () => {
   /* Lu comme du texte : le fichier importe des images. */
   const ids = [...readFileSync(new URL("../src/data/team.js", import.meta.url), "utf8").matchAll(/^ {4}id: "(\w+)"/gm)].map(([, id]) => id);
-  assert.equal(ids.length, 7);
-  for (const id of ids) compare({ role: "", quote: "", strengths: ["", ""] }, { ...englishTeam[id], strengths: englishTeam[id].strengths.slice(0, 2) }, id);
+  assert.equal(ids.length, 8);
+  /* Henry n'a pas encore donné son texte ni ses points forts. */
+  for (const id of ids) {
+    if (id === "henry") compare({ role: "" }, englishTeam[id], id);
+    else compare({ role: "", quote: "", strengths: ["", ""] }, { ...englishTeam[id], strengths: englishTeam[id].strengths.slice(0, 2) }, id);
+  }
 });
