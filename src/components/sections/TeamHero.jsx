@@ -6,23 +6,27 @@ import { cn } from "@/lib/utils";
 
 /* Group photo made from the seven cut-outs, from left to right:
    x = place on the row (0-1), up = height of the chin above the floor, in heads, size = scale of the head,
-   depth = 1 at the back, 5 at the front. */
+   depth = 1 at the back, 5 at the front,
+   near = furthest distance from the middle, in heads. Assane's photo stops at the collar: the shoulders
+   of Birane and Ameth hide its bottom edge, so these three stay close on every screen. */
 const poses = {
   ibnoul: { x: 0.08, up: 1.45, size: 1, depth: 2 },
   ousseynou: { x: 0.215, up: 0.5, size: 1, depth: 5 },
   sadikh: { x: 0.355, up: 1.05, size: 1, depth: 1 },
   birane: { x: 0.5, up: 0.62, size: 1, depth: 3 },
-  assane: { x: 0.645, up: 0.36, size: 1.1, depth: 2 },
-  ameth: { x: 0.79, up: 0.6, size: 1, depth: 5 },
+  assane: { x: 0.645, near: 0.832, up: 0.62, size: 1.1, depth: 2 },
+  ameth: { x: 0.79, near: 1.664, up: 0.6, size: 1, depth: 5 },
   sidy: { x: 0.885, up: 1.55, size: 0.95, depth: 1 },
 };
 const order = Object.keys(poses);
 
+const leftOf = ({ x, near }) => (near ? `min(${x * 100}cqw, 50cqw + var(--head) * ${near})` : `${x * 100}%`);
+
 const placeOf = ({ id, frame }) => {
-  const { x, up, size } = poses[id];
+  const { up, size } = poses[id];
   const height = size / (frame.chin - frame.top); // in heads
   return {
-    left: `${x * 100}%`,
+    left: leftOf(poses[id]),
     width: `calc(var(--head) * ${height * frame.ratio})`,
     height: `calc(var(--head) * ${height})`,
     bottom: `calc(var(--head) * ${up - (1 - frame.chin) * height})`,
@@ -79,7 +83,7 @@ export function TeamHero({ team, onSelect, onMeet }) {
         </div>
         <ul className="team-row z-10">
           {members.map((member) => {
-            const { x, up, size } = poses[member.id];
+            const { up, size } = poses[member.id];
             return (
               <li key={member.id}>
                 <button
@@ -92,7 +96,7 @@ export function TeamHero({ team, onSelect, onMeet }) {
                   onFocus={() => setActive(member.id)}
                   onBlur={() => setActive(null)}
                   className="team-face"
-                  style={{ left: `${x * 100}%`, bottom: `calc(var(--head) * ${up - 0.1})`, height: `calc(var(--head) * ${size * 1.15})` }}
+                  style={{ left: leftOf(poses[member.id]), bottom: `calc(var(--head) * ${up - 0.1})`, height: `calc(var(--head) * ${size * 1.15})` }}
                 >
                   <span className={cn("team-tag", active === member.id && "opacity-100")} aria-hidden="true">{member.name}</span>
                 </button>
