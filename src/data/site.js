@@ -11,7 +11,7 @@ export const gaId = "G-RB3F8WQ4ZF";
 export const contact = {
   phone: "+221 77 815 65 69",
   phoneHref: "tel:+221778156569",
-  hours: "Lun-Ven, 9h-18h",
+  hours: "Disponibles 7j/7",
   email: "contact@sendevvision.com",
   emailHref: "mailto:contact@sendevvision.com",
   emailNote: "Réponse sous 24h",

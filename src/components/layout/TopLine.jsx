@@ -10,7 +10,7 @@ export function TopLine() {
       <p className="shell flex h-[calc(var(--topline)-1px)] items-center justify-center gap-3 whitespace-nowrap text-[0.8125rem] font-medium uppercase tracking-[0.08em]">
         {t("Basés à", "Based in")} {contact.city}
         <span className="flex gap-3 max-md:hidden"><span aria-hidden="true">·</span>{contact.cityNote}</span>
-        <span className="flex gap-3 max-md:hidden"><span aria-hidden="true">·</span>{contact.hours}</span>
+        <span className="flex gap-3 max-md:hidden"><span aria-hidden="true">·</span>{t("7j/7", "7 days a week")}</span>
       </p>
     </div>
   );

@@ -147,7 +147,7 @@ export const faq = [
   },
   {
     title: "Quand aurai-je une réponse\u00a0?",
-    content: "Nous répondons aux e-mails sous 24h. Par téléphone, nous sommes joignables du lundi au vendredi, de 9h à 18h.",
+    content: "Nous répondons aux e-mails sous 24h. Par téléphone, nous sommes joignables tous les jours.",
   },
   {
     title: "Que se passe-t-il après la mise en ligne\u00a0?",
