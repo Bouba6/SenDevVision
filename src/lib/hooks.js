@@ -28,6 +28,6 @@ export function useCycle(length, delay, paused = false) {
 
 export function usePageTitle(title) {
   useEffect(() => {
-    document.title = title ? `${title} | SenDevVision` : "SenDevVision";
+    document.title = title ? `${title} | SenDev Vision` : "SenDev Vision";
   }, [title]);
 }

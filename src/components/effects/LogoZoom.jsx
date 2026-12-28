@@ -114,7 +114,7 @@ export function LogoZoom({ children }) {
   return (
     <div ref={track}>
       <div ref={stage} className={cn("isolate overflow-hidden bg-navy", reduced ? "relative" : "sticky top-0 min-h-svh")}>
-        <svg role="img" aria-label="SenDevVision" className="absolute inset-0 -z-10 size-full">
+        <svg role="img" aria-label="SenDev Vision" className="absolute inset-0 -z-10 size-full">
           <defs>
             <linearGradient id="name-fade" gradientUnits="userSpaceOnUse" x1="0" x2="0" y1={nameBox.top} y2={nameBox.top + nameBox.height * 0.85}>
               <stop stopColor="#fff" stopOpacity="0.3" />

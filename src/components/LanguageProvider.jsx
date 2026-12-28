@@ -3,7 +3,7 @@ import { LanguageContext, savedLanguage, saveLanguage } from "@/lib/language";
 
 const descriptions = {
   fr: document.querySelector('meta[name="description"]')?.content,
-  en: "SenDevVision builds websites, mobile apps, custom solutions and AI models, deployed to the cloud, in Dakar, Senegal.",
+  en: "SenDev Vision builds websites, mobile apps, custom solutions and AI models, deployed to the cloud, in Dakar, Senegal.",
 };
 
 export function LanguageProvider({ children }) {

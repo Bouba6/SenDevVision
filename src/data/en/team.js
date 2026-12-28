@@ -9,7 +9,7 @@ export const team = {
   sadikh: {
     role: "Full-stack developer",
     quote:
-      "I have developed a strong ability to work in a team and to move projects forward together. SenDevVision is the fruit of that shared passion, and I am convinced that we will go far with this group.",
+      "I have developed a strong ability to work in a team and to move projects forward together. SenDev Vision is the fruit of that shared passion, and I am convinced that we will go far with this group.",
     strengths: ["Team spirit", "Rigour", "Adaptability"],
   },
   ibnoul: {

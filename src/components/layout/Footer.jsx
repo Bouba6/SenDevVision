@@ -60,7 +60,7 @@ export function Footer() {
           </div>
           <div className="mt-auto pt-6 md:pt-10">
             <div className="flex flex-wrap items-center gap-x-8 border-t border-line-inverse py-3 text-[0.9375rem] text-slate-inverse md:py-4">
-              <p className="mr-auto">© {new Date().getFullYear()} SenDevVision</p>
+              <p className="mr-auto">© {new Date().getFullYear()} SenDev Vision</p>
               <Link to="/confidentialite" className={row}>{t("Confidentialité", "Privacy")}</Link>
               <AudienceLink className={row} />
               <button type="button" onClick={() => window.scrollTo({ top: 0, behavior: reduced ? "auto" : "smooth" })} className={`${row} gap-2`}>
