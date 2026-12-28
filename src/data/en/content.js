@@ -142,7 +142,7 @@ export const faq = [
   },
   {
     title: "When will I get a reply?",
-    content: "We reply to emails within 24 hours. You can reach us by phone Monday to Friday, from 9am to 6pm.",
+    content: "We reply to emails within 24 hours. You can reach us by phone every day.",
   },
   {
     title: "What happens after the launch?",

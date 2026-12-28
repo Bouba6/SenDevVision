@@ -7,7 +7,7 @@ export const navLabels = {
 };
 
 export const contact = {
-  hours: "Mon-Fri, 9am-6pm",
+  hours: "Open 7 days a week",
   emailNote: "Reply within 24 hours",
   city: "Dakar, Senegal",
   cityNote: "Available remotely",

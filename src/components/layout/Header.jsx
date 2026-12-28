@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { Menu, X } from "lucide-react";
 import logo from "@/assets/brand/sdv-horizontal-color.svg";
@@ -9,7 +9,7 @@ import { useTheme } from "@/lib/theme";
 import { useContent } from "@/lib/content";
 import { useLanguage } from "@/lib/language";
 import { cn } from "@/lib/utils";
-import { LanguageButton, LanguageSwitch } from "./LanguageSwitch";
+import { LanguageSwitch } from "./LanguageSwitch";
 
 const isCurrent = (pathname, to) =>
   pathname === to ||
@@ -22,6 +22,8 @@ export function Header() {
   const { t } = useLanguage();
   const { contact, navItems } = useContent();
   const [open, setOpen] = useState(false);
+  const [menuTop, setMenuTop] = useState(0); // the bar sits lower while the line above it is visible
+  const bar = useRef(null);
   const [scrolled, setScrolled] = useState(false);
 
   useEffect(() => {
@@ -49,13 +51,13 @@ export function Header() {
   return (
     <header className="sticky top-0 z-40">
       <Garland id={theme.id} hidden={scrolled || open || (theme.opening && isCurrent(pathname, "/accueil"))} />
-      <div className={cn("border-b bg-paper transition-colors duration-200", scrolled || open ? "border-line" : "border-transparent")}>
-      <div className="shell flex h-[72px] items-center gap-6 md:gap-4 lg:gap-6">
+      <div ref={bar} className={cn("border-b bg-paper transition-colors duration-200", scrolled || open ? "border-line" : "border-transparent")}>
+      <div className="shell flex h-[72px] items-center gap-2 min-[24rem]:gap-3 md:gap-4 lg:gap-6">
         <Link to="/accueil" onClick={() => setOpen(false)} aria-label={t("SenDevVision, accueil", "SenDevVision, home")} className="mr-auto shrink-0">
-          <img src={theme.mode === "dark" ? logoReversed : logo} alt="" width="217" height="32" className="h-7 w-auto lg:h-8" />
+          <img src={theme.mode === "dark" ? logoReversed : logo} alt="" width="217" height="32" className="h-7 w-auto max-[24rem]:h-6 max-[21rem]:h-5 lg:h-8" />
         </Link>
 
-        <nav aria-label={t("Navigation principale", "Main navigation")} className="hidden h-full items-center gap-7 md:flex lg:gap-9">
+        <nav aria-label={t("Navigation principale", "Main navigation")} className="hidden h-full items-center gap-7 overflow-y-clip md:flex lg:gap-9">
           {navItems.map(({ label, to }) => {
             const current = isCurrent(pathname, to);
             return (
@@ -79,14 +81,16 @@ export function Header() {
               </Link>
             );
           })}
-          <LanguageSwitch />
-          <Button to="/contact" className="min-h-11 max-lg:hidden">{t("Démarrer un projet", "Start a project")}</Button>
         </nav>
 
-        <LanguageButton className="-mr-6 max-[21rem]:hidden md:hidden" />
+        <LanguageSwitch />
+        <Button to="/contact" className="min-h-11 max-lg:hidden">{t("Démarrer un projet", "Start a project")}</Button>
         <button
           type="button"
-          onClick={() => setOpen((value) => !value)}
+          onClick={() => {
+            setMenuTop(bar.current.getBoundingClientRect().bottom);
+            setOpen((value) => !value);
+          }}
           aria-expanded={open}
           aria-controls="menu-mobile"
           aria-label={open ? t("Fermer le menu", "Close the menu") : t("Ouvrir le menu", "Open the menu")}
@@ -98,7 +102,7 @@ export function Header() {
       </div>
 
       {open && (
-        <div id="menu-mobile" className="pop-in fixed inset-x-0 bottom-0 top-[73px] overflow-y-auto bg-paper md:hidden">
+        <div id="menu-mobile" style={{ top: menuTop }} className="pop-in fixed inset-x-0 bottom-0 overflow-y-auto bg-paper md:hidden">
           <nav aria-label={t("Navigation mobile", "Mobile navigation")} className="shell flex min-h-full flex-col justify-between gap-10 py-6">
             <ul>
               {navItems.map(({ label, to }) => {
@@ -119,7 +123,6 @@ export function Header() {
               })}
             </ul>
             <div className="space-y-5 pb-4">
-              <LanguageSwitch full />
               <Button to="/contact" onClick={() => setOpen(false)} className="w-full">{t("Démarrer un projet", "Start a project")}</Button>
               <p className="flex flex-col text-slate">
                 <a href={contact.phoneHref} className="py-2">{contact.phone}</a>

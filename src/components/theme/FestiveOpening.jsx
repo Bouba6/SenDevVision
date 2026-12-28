@@ -106,7 +106,7 @@ function Scene({ onEnter, still }) {
       </div>
       <div
         data-words
-        className="pointer-events-none absolute inset-0 flex flex-col items-center justify-between px-5 pb-[clamp(1.25rem,4svh,2.5rem)] pt-[clamp(1.25rem,5svh,3.5rem)] text-center"
+        className="pointer-events-none absolute inset-0 flex flex-col items-center justify-between px-5 pb-[calc(clamp(1.25rem,4svh,2.5rem)+var(--topline))] pt-[clamp(1.25rem,5svh,3.5rem)] text-center"
       >
         <div>
           <p className={serif ? "font-festive font-medium italic text-[clamp(2.5rem,min(7vw,10svh),5.5rem)] leading-none" : "text-display font-semibold"}>{greeting}</p>
