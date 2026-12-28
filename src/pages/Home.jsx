@@ -10,7 +10,7 @@ import { ServiceMosaic } from "@/components/sections/ServiceMosaic";
 import { CarRapide } from "@/components/theme/CarRapide";
 import { useContent } from "@/lib/content";
 import { useLanguage } from "@/lib/language";
-import { useCycle, usePageTitle } from "@/lib/hooks";
+import { useCycle } from "@/lib/hooks";
 import { useTheme } from "@/lib/theme";
 import { cn } from "@/lib/utils";
 
@@ -111,7 +111,6 @@ function Values() {
 }
 
 export default function Home() {
-  usePageTitle();
   const { theme } = useTheme();
   const { t } = useLanguage();
   return (

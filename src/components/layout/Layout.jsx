@@ -7,13 +7,14 @@ import { AudienceConsent } from "./AudienceConsent";
 import { Footer } from "./Footer";
 import { Header } from "./Header";
 import { useLanguage } from "@/lib/language";
+import { findPage } from "@/data/pages";
 
 /* Loaded only with a festive theme. */
 const FestiveSky = lazy(() => import("@/components/theme/FestiveSky"));
 
 export function Layout() {
   const { theme } = useTheme();
-  const { t } = useLanguage();
+  const { language, t } = useLanguage();
   const { pathname } = useLocation();
   const initialPath = useRef(pathname);
   const navigated = useRef(false);
@@ -23,13 +24,22 @@ export function Layout() {
     window.scrollTo(0, 0);
   }, [pathname]);
 
+  /* Unknown addresses and the admin page name themselves, with usePageTitle. */
+  useEffect(() => {
+    const page = findPage(pathname);
+    if (!page) return;
+    const { title, description } = language === "en" ? page.en : page;
+    document.title = title;
+    document.querySelector('meta[name="description"]')?.setAttribute("content", description);
+  }, [pathname, language]);
+
   const skipToContent = () => document.getElementById("contenu")?.focus();
 
   return (
     <div className="flex min-h-dvh flex-col">
       {theme.festive && <Suspense fallback={null}><FestiveSky key={theme.id} /></Suspense>}
       <ShapeDefs />
-      {/* A button, not an anchor: the hash belongs to the router. */}
+      {/* A button, not an anchor: it leaves the address alone. */}
       <button
         type="button"
         onClick={skipToContent}

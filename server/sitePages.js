@@ -1,0 +1,80 @@
+import { contact } from "../src/data/site.js";
+import { pages, siteUrl } from "../src/data/pages.js";
+
+const escape = (text) => text.replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;");
+const addressOf = (path) => siteUrl + path;
+const picture = `${siteUrl}/partage.jpg`;
+
+/* Tells Google who we are. Data, not a script: the security policy does not apply to it. */
+const company = {
+  "@context": "https://schema.org",
+  "@graph": [
+    { "@type": "WebSite", name: "SenDev Vision", url: addressOf("/") },
+    {
+      "@type": "Organization",
+      name: "SenDev Vision",
+      url: addressOf("/"),
+      logo: `${siteUrl}/apple-touch-icon-180.png`,
+      email: contact.email,
+      telephone: contact.phone,
+      address: { "@type": "PostalAddress", addressLocality: "Dakar", addressCountry: "SN" },
+    },
+  ],
+};
+
+function headOf({ path, title, description }) {
+  const tags = { type: "website", site_name: "SenDev Vision", locale: "fr_FR", url: addressOf(path), title, description, image: picture, "image:width": "1200", "image:height": "630", "image:alt": "SenDev Vision, sites web, applications, IA et cloud, à Dakar" };
+  return [
+    `<link rel="canonical" href="${addressOf(path)}" />`,
+    ...Object.entries(tags).map(([name, value]) => `<meta property="og:${name}" content="${escape(value)}" />`),
+    `<meta name="twitter:card" content="summary_large_image" />`,
+    ...(path === "/" ? [`<script type="application/ld+json">${JSON.stringify(company)}</script>`] : []),
+  ];
+}
+
+/* For visitors and robots that do not run JavaScript. */
+const plain = ({ title, description }) => `<noscript>
+    <style>.boot { display: none; }</style>
+    <h1>${escape(title)}</h1>
+    <p>${escape(description)}</p>
+    <ul>${pages.map((page) => `<li><a href="${page.path}">${escape(page.title)}</a></li>`).join("")}</ul>
+    <p>${escape(contact.phone)}, ${escape(contact.email)}</p>
+  </noscript>`;
+
+/** Puts the texts of a page in the built index.html. */
+export function pageHtml(html, page) {
+  const head = page.hidden ? [`<meta name="robots" content="noindex" />`] : headOf(page);
+  return html
+    .replace(/<title>.*?<\/title>/, () => `<title>${escape(page.title)}</title>`)
+    .replace(/<meta name="description"[^>]*>/, () => (page.hidden ? "" : `<meta name="description" content="${escape(page.description)}" />`))
+    .replace("</head>", () => `  ${head.join("\n  ")}\n</head>`)
+    .replace("</body>", () => (page.hidden ? "</body>" : `  ${plain(page)}\n</body>`));
+}
+
+export const sitemap = () => `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+${pages.map(({ path }) => `  <url><loc>${addressOf(path)}</loc></url>`).join("\n")}
+</urlset>
+`;
+
+/* One HTML file per address, so that each has its own title and an unknown address answers 404. */
+export function sitePages() {
+  return {
+    name: "site-pages",
+    apply: "build",
+    enforce: "post",
+    generateBundle(_, bundle) {
+      const index = bundle["index.html"];
+      const html = index.source;
+      const emit = (fileName, source) => this.emitFile({ type: "asset", fileName, source });
+      const home = pages.find(({ path }) => path === "/");
+      index.source = pageHtml(html, home);
+      emit("accueil.html", pageHtml(html, home));
+      for (const page of pages) if (page !== home) emit(`${page.path.slice(1)}.html`, pageHtml(html, page));
+      emit("admin.html", pageHtml(html, { title: "Admin | SenDev Vision", hidden: true }));
+      emit("404.html", pageHtml(html, { title: "Page introuvable | SenDev Vision", hidden: true }));
+      emit("sitemap.xml", sitemap());
+      emit("robots.txt", `User-agent: *\nAllow: /\n\nSitemap: ${siteUrl}/sitemap.xml\n`);
+    },
+  };
+}

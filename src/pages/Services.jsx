@@ -11,7 +11,7 @@ import { CallToAction } from "@/components/sections/CallToAction";
 import { ServiceShowcase } from "@/components/sections/ServiceShowcase";
 import { useContent } from "@/lib/content";
 import { useLanguage } from "@/lib/language";
-import { useCycle, usePageTitle } from "@/lib/hooks";
+import { useCycle } from "@/lib/hooks";
 import { cn } from "@/lib/utils";
 
 function Slideshow() {
@@ -127,7 +127,6 @@ function Technologies() {
 }
 
 export default function ServicesPage() {
-  usePageTitle("Services");
   const { language, t } = useLanguage();
   const { contact } = useContent();
   return (

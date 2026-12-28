@@ -73,7 +73,7 @@ export function saveChoice(answer) {
   applyChoice(answer);
 }
 
-/** Pages live after the `#`, which Google ignores: each one is sent as a real address. */
+/** Sends a page view, once per page. */
 export function trackPage(pathname) {
   const page = window.location.origin + (pathname === "/" ? "/accueil" : pathname);
   if (!running || page === lastPage) return;
