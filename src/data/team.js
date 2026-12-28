@@ -1,5 +1,6 @@
 import ameth from "@/assets/team/ameth.webp";
 import assane from "@/assets/team/assane.webp";
+import assaneGroup from "@/assets/team/assane-group.webp";
 import birane from "@/assets/team/birane.webp";
 import ibnoul from "@/assets/team/ibnoul.webp";
 import ousseynou from "@/assets/team/ousseynou.webp";
@@ -11,6 +12,7 @@ import sidy from "@/assets/team/sidy.webp";
  * can be scaled to the same head size, whatever the original framing:
  *   ratio = width / height, cx = head centre (0-1 of the width),
  *   top / chin = top of the hair and chin (0-1 of the height).
+ * A photo that keeps its background has `cut: false`, and its cut-out for the group pictures in `group`.
  */
 export const team = [
   {
@@ -56,7 +58,9 @@ export const team = [
     name: "Assane Ndiaye",
     role: "Développeur full-stack",
     image: assane,
-    frame: { ratio: 717 / 900, cx: 0.508, top: 0.126, chin: 0.784 },
+    frame: { ratio: 896 / 1113, cx: 0.508, top: 0.12, chin: 0.775 },
+    cut: false,
+    group: { image: assaneGroup, frame: { ratio: 717 / 1293, cx: 0.508, top: 0.088, chin: 0.546 } },
     quote:
       "SenDev Vision, c'est l'histoire de développeurs réunis dès l'école autour d'une idée simple : faire de la technologie un moteur de confiance et de performance, avec une précision sans compromis.",
     strengths: ["Esprit d'équipe", "Gestion des priorités"],

@@ -9,13 +9,18 @@ export const withChanges = ({ photos = {}, texts = {} }) =>
   });
 
 /* A photo that kept its background cannot join a group picture: the shipped cut-out takes its place. */
-export const cutOut = (member) => (member.cut === false ? team.find(({ id }) => id === member.id) : member);
+export const cutOut = (member) => {
+  if (member.cut !== false) return member;
+  const shipped = team.find(({ id }) => id === member.id);
+  return shipped.group ? { ...shipped, ...shipped.group, cut: true } : shipped;
+};
 
-const loads = (src) =>
+/* Width / height of the picture once loaded, or 0 when it cannot be. */
+const ratioOf = (src) =>
   new Promise((resolve) => {
     const image = new Image();
-    image.onload = () => resolve(true);
-    image.onerror = () => resolve(false);
+    image.onload = () => resolve(image.naturalWidth / image.naturalHeight);
+    image.onerror = () => resolve(0);
     image.src = src;
   });
 
@@ -25,7 +30,10 @@ let request;
 async function fetchTeam() {
   const response = await fetch("/api/photos");
   const { photos, texts } = await response.json();
-  const ready = await Promise.all(Object.entries(photos).map(async ([id, photo]) => [id, (await loads(photo.src)) && photo]));
+  const ready = await Promise.all(Object.entries(photos).map(async ([id, photo]) => {
+    const ratio = await ratioOf(photo.src);
+    return [id, ratio && { ...photo, frame: { ...photo.frame, ratio } }];
+  }));
   return withChanges({ photos: Object.fromEntries(ready), texts });
 }
 
