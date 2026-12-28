@@ -13,7 +13,7 @@ const up = (width) => `polygon(${SLOPE}cqw 0, 100% 0, ${width}cqw 100%, 0 100%)`
 
 /* left and width: the box of the cell. face: where the portrait sits in it, when not the whole box. head: size of the face. */
 const cells = [
-  { id: "assane", left: 0, width: 15.3 + SLOPE, clip: `polygon(0 0, 15.3cqw 0, 100% 100%, 0 100%)`, face: [0, 27], head: 0.58, ground: "bg-mint", round: "rounded-l-full" },
+  { id: "assane", left: 0, width: 15.3 + SLOPE, clip: `polygon(0 0, 15.3cqw 0, 100% 100%, 0 100%)`, face: [1.5, 27], head: 0.66, ground: "bg-mint", round: "rounded-l-full" },
   { id: "sidy", left: 15.3 + GAP, width: 19 + SLOPE, clip: down(19), ground: "bg-emerald" },
   { id: "ibnoul", left: 34.3 + 2 * GAP, width: 19 + SLOPE, clip: down(19), ground: "bg-haze" },
   { id: "ameth", lower: true, left: 0, width: 20.1 + SLOPE, clip: up(20.1), ground: "bg-haze" },

@@ -12,7 +12,7 @@ const poses = {
   ousseynou: { x: 0.215, up: 0.5, size: 1, depth: 5 },
   sadikh: { x: 0.355, up: 1.05, size: 1, depth: 1 },
   birane: { x: 0.5, up: 0.62, size: 1, depth: 3 },
-  assane: { x: 0.64, up: 0.96, size: 1, depth: 2 },
+  assane: { x: 0.645, up: 0.36, size: 1.1, depth: 2 },
   ameth: { x: 0.79, up: 0.6, size: 1, depth: 5 },
   sidy: { x: 0.885, up: 1.55, size: 0.95, depth: 1 },
 };

@@ -56,7 +56,7 @@ export const team = [
     name: "Assane Ndiaye",
     role: "Développeur full-stack",
     image: assane,
-    frame: { ratio: 433 / 577, cx: 0.505, top: 0.153, chin: 0.57 },
+    frame: { ratio: 717 / 900, cx: 0.508, top: 0.126, chin: 0.784 },
     quote:
       "SenDev Vision, c'est l'histoire de développeurs réunis dès l'école autour d'une idée simple : faire de la technologie un moteur de confiance et de performance, avec une précision sans compromis.",
     strengths: ["Esprit d'équipe", "Gestion des priorités"],
