@@ -276,6 +276,14 @@
   padding-inline: clamp(1.25rem, 4vw, 2.5rem);
 }
 
+/* The header: wider than the page. */
+@utility shell-wide {
+  width: 100%;
+  max-width: 120rem;
+  margin-inline: auto;
+  padding-inline: clamp(1.25rem, 3.5vw, 3.5rem);
+}
+
 @utility section-y {
   padding-block: clamp(4rem, 8.5vw, 7.5rem);
 }
