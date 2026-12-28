@@ -40,7 +40,7 @@ export const team = {
     quote: "I don't work to shine, but to build. I want what I create to be useful. Every detail counts.",
     strengths: ["Team spirit", "Curiosity", "Rigour"],
   },
-  henry: {
+  henri: {
     role: "IT Manager",
     quote:
       "A good project depends as much on organisation as on technology. My role is to keep us on course: clear priorities, reliable systems and a team moving in the same direction, so that every client knows where their project stands.",

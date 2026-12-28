@@ -20,7 +20,7 @@ const cells = [
   { id: "ameth", lower: true, left: 0, width: 15.5 + SLOPE, clip: up(15.5), ground: "bg-haze" },
   { id: "sadikh", lower: true, left: 15.5 + GAP, width: 15.5 + SLOPE, clip: up(15.5), head: 0.52, ground: "bg-emerald" },
   { id: "ousseynou", lower: true, left: 31 + 2 * GAP, width: 15.5 + SLOPE, clip: up(15.5), ground: "bg-mint" },
-  { id: "henry", lower: true, left: 46.5 + 3 * GAP, width: 15.5 + SLOPE, clip: up(15.5), ground: "bg-haze" },
+  { id: "henri", lower: true, left: 46.5 + 3 * GAP, width: 15.5 + SLOPE, clip: up(15.5), ground: "bg-haze" },
   { id: "birane", lower: true, left: 62 + 4 * GAP, width: 33.2, clip: `polygon(${SLOPE}cqw 0, 100% 0, 100% 100%, 0 100%)`, face: [7, 26], head: 0.55, ground: "bg-emerald", round: "rounded-r-full" },
 ];
 
