@@ -430,6 +430,49 @@
 .hero-note { transform: translateZ(20cqw); }
 @media (width >= 64rem) { .hero-scene { width: 106%; margin-left: 4%; } }
 
+/* Products on the home page. On a wide window the computer goes past the text column, toward the edge. */
+.devices { --bleed: clamp(0px, (100vw - 75rem) / 2 - 2rem, 8rem); position: relative; isolation: isolate; container-type: inline-size; padding: 0 5% 6% 0; }
+.devices-flipped { padding: 0 0 6% 5%; }
+@media (width >= 64rem) {
+  .devices { margin-left: calc(-1 * var(--bleed)); }
+  .devices-flipped { margin-left: 0; margin-right: calc(-1 * var(--bleed)); }
+}
+/* Light behind the screen, and one thin line in the accent color. */
+.devices::before {
+  content: "";
+  position: absolute;
+  inset: -4% 2% -2%;
+  z-index: -2;
+  background: radial-gradient(closest-side, color-mix(in oklab, var(--color-emerald) 20%, transparent), transparent);
+}
+.devices-arc {
+  position: absolute;
+  inset: -5% 0 14% 45%;
+  z-index: -1;
+  border: 1px solid color-mix(in oklab, var(--color-emerald) 60%, transparent);
+  border-left: 0;
+  border-radius: 0 50cqw 50cqw 0;
+}
+.devices-flipped .devices-arc { inset: -5% 45% 14% 0; border-left: 1px solid color-mix(in oklab, var(--color-emerald) 60%, transparent); border-right: 0; border-radius: 50cqw 0 0 50cqw; }
+.device-screen, .device-phone { background: linear-gradient(160deg, #4a5268, #171d2d 22%, #0b0f1b); }
+.device-screen {
+  padding: 0.85cqw;
+  border-radius: 1.7cqw;
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.35), 0 0 0 1px rgb(255 255 255 / 0.1), 0 1cqw 2cqw rgb(4 8 20 / 0.2), 0 5cqw 8cqw -2cqw rgb(4 8 20 / 0.5);
+}
+.device-screen img { display: block; width: 100%; height: auto; border-radius: 0.95cqw; }
+.device-phone {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: 20%;
+  padding: 0.65cqw;
+  border-radius: 3.2cqw;
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.45), 0 0 0 1px rgb(255 255 255 / 0.14), -1cqw 1.5cqw 3cqw rgb(4 8 20 / 0.28), -2cqw 5cqw 7cqw -1cqw rgb(4 8 20 / 0.55);
+}
+.device-phone img { display: block; width: 100%; height: auto; border-radius: 2.6cqw; }
+.devices-flipped .device-phone { right: auto; left: 0; }
+
 /* Opening of the "À propos" page. --h is the height of the logo bar, --head the height of a face. */
 .team-hero { position: relative; overflow: clip; padding-top: clamp(2rem, 5vh, 4rem); }
 .hero-line { display: block; overflow: hidden; padding-block: 0.12em; margin-block: -0.12em; }
