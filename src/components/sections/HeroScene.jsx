@@ -1,47 +1,70 @@
-import { useRef } from "react";
-import { Check, TrendingDown } from "lucide-react";
+import { useEffect, useRef, useState } from "react";
 import overview from "@/assets/projects/stock-overview.webp";
 import creditPhone from "@/assets/projects/credit-phone.webp";
-import { useReducedMotion } from "@/lib/hooks";
+import { useMedia, useReducedMotion } from "@/lib/hooks";
 import { useLanguage } from "@/lib/language";
+import { cn } from "@/lib/utils";
 
-function Note({ Icon, title, text, className }) {
-  return (
-    <div className={className}>
-      <div className="scene-rise flex items-center gap-[0.7em] rounded-l-[4px] rounded-r-full border border-line bg-paper py-[0.6em] pl-[0.7em] pr-[1.4em] shadow-float" style={{ animationDelay: "0.55s" }}>
-        <span className="grid size-[2.3em] shrink-0 place-items-center rounded-l-[3px] rounded-r-full bg-emerald text-on-accent">
-          <Icon className="size-[1.2em]" aria-hidden="true" />
-        </span>
-        <span className="whitespace-nowrap leading-tight">
-          <span className="block font-semibold">{title}</span>
-          <span className="block text-[0.85em] text-slate">{text}</span>
-        </span>
-      </div>
-    </div>
-  );
-}
+const HEADER = 72;
 
-/* Two real tools, standing in space on the round form of the logo. The scene leans a little toward the mouse;
-   on a phone, and for reduced motion, it stays still. Sizes are relative to the scene (see .hero-scene in index.css). */
+/* The three pieces of the logo, as in sdv-symbol.svg. */
+const pieces = [
+  ["hero-piece hero-piece-top", "M23 0H45.056L68.056 46H23A23 23 0 0 1 23 0Z"],
+  ["hero-piece hero-piece-vee", "M54 0H100L77 46Z"],
+  ["hero-piece hero-piece-base", "M23 54H77A23 23 0 0 1 77 100H0Z"],
+];
+
+/* Played once per visit: coming back to the home page shows the scene already open. */
+let played = false;
+
+/* The logo comes together, then opens on two real tools. On a computer the scene leans toward the mouse and
+   straightens with the scroll; on a phone, and for reduced motion, it stays still. Styles: .hero-scene in index.css. */
 export function HeroScene() {
   const { t } = useLanguage();
   const reduced = useReducedMotion();
+  const wide = useMedia("(width >= 64rem)");
+  const moving = wide && !reduced;
   const scene = useRef(null);
+  const [opening] = useState(!played);
 
   const lean = (x, y) => {
     scene.current.style.setProperty("--lean-x", x.toFixed(3));
     scene.current.style.setProperty("--lean-y", y.toFixed(3));
   };
   const follow = (event) => {
-    if (reduced || event.pointerType !== "mouse") return;
+    if (!moving || event.pointerType !== "mouse") return;
     const box = event.currentTarget.getBoundingClientRect();
     lean((event.clientX - box.left) / box.width - 0.5, (event.clientY - box.top) / box.height - 0.5);
   };
 
+  useEffect(() => {
+    const element = scene.current;
+    if (!moving) return;
+    const section = element.closest("section");
+    let frame = 0;
+    let last;
+    const update = () => {
+      frame = 0;
+      const { top, height } = section.getBoundingClientRect();
+      const settled = Math.min(1, Math.max(0, (HEADER - top) / (height * 0.6))).toFixed(3);
+      if (settled !== last) element.style.setProperty("--settled", (last = settled));
+    };
+    const request = () => {
+      frame ||= requestAnimationFrame(update);
+    };
+    update();
+    window.addEventListener("scroll", request, { passive: true });
+    return () => {
+      window.removeEventListener("scroll", request);
+      cancelAnimationFrame(frame);
+      element.style.removeProperty("--settled");
+    };
+  }, [moving]);
+
   return (
     <div
       ref={scene}
-      className="hero-scene"
+      className={cn("hero-scene", opening && "hero-opening")}
       role="img"
       aria-label={t(
         "Notre logiciel de gestion de stock sur ordinateur et notre logiciel de ventes à crédit sur téléphone, avec des données fictives",
@@ -49,17 +72,20 @@ export function HeroScene() {
       )}
       onPointerMove={follow}
       onPointerLeave={() => lean(0, 0)}
+      onAnimationEnd={(event) => {
+        if (event.animationName === "hero-phone-in") played = true;
+      }}
     >
-      <div className="hero-space on-light">
-        <div className="hero-ground scene-rise" />
+      <div className="hero-space">
+        {pieces.map(([name, path]) => (
+          <svg key={name} viewBox="0 0 100 100" className={name} aria-hidden="true"><path d={path} /></svg>
+        ))}
         <div className="hero-screen">
-          <img src={overview} alt="" width="1500" height="938" fetchPriority="high" className="scene-rise" style={{ animationDelay: "0.12s" }} />
+          <img src={overview} alt="" width="1500" height="938" fetchPriority="high" />
         </div>
         <div className="hero-phone">
-          <img src={creditPhone} alt="" width="480" height="1039" className="scene-rise" style={{ animationDelay: "0.3s" }} />
+          <img src={creditPhone} alt="" width="480" height="1039" />
         </div>
-        <Note Icon={TrendingDown} title={t("Rupture dans 3 jours", "Out of stock in 3 days")} text={t("Commander 78 boîtes", "Order 78 boxes")} className="hero-note top-[1%] right-[7%]" />
-        <Note Icon={Check} title={t("Paiement reçu", "Payment received")} text="45 000 F" className="hero-note bottom-[4%] left-[27%]" />
       </div>
     </div>
   );

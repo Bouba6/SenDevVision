@@ -45,8 +45,10 @@ function Hero() {
               )}
             </span>
             <span aria-hidden="true">
-              {t("Nous créons des", "We build")}
-              <span key={phrase} className="phrase-in block whitespace-nowrap">{heroPhrases[phrase]}</span>
+              <span className="hero-line"><span>{t("Nous créons des", "We build")}</span></span>
+              <span className="hero-line"><span style={{ animationDelay: "0.12s" }}>
+                <span key={phrase} className={cn("block whitespace-nowrap", phrase > 0 && "phrase-in")}>{heroPhrases[phrase]}</span>
+              </span></span>
             </span>
           </h1>
           <p className="mt-7 max-w-lg text-lead text-slate">
