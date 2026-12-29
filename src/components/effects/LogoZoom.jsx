@@ -41,7 +41,9 @@ export function LogoZoom({ children }) {
     const slots = [...content.current.querySelectorAll("[data-logo]")];
     let view = null;
 
+    /* The app pages have no footer: a last scroll or resize can arrive while it is being removed. */
     const draw = () => {
+      if (!track.current) return;
       const box = track.current.getBoundingClientRect();
       if (box.top > window.innerHeight) return;
       const length = box.height - Math.max(view.height, window.innerHeight);
@@ -65,6 +67,7 @@ export function LogoZoom({ children }) {
     };
 
     const measure = () => {
+      if (!stage.current) return;
       const width = area.clientWidth;
       const height = area.clientHeight;
       const origin = area.getBoundingClientRect();

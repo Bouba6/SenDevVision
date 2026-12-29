@@ -1,0 +1,18 @@
+.city { display: block; width: 100%; height: 100%; background: var(--sea, #b9dbe6); }
+.city-camera { transition: transform .5s linear; }
+.city path { fill: none; stroke-linejoin: round; stroke-linecap: round; }
+.city .city-land { fill: var(--land, #f1eeea); }
+.city .city-beach { stroke: var(--beach, #f5e4bf); stroke-width: 20; }
+.city .city-park { fill: var(--park, #cfe5c0); }
+.city .city-building { fill: var(--building, #e3deD8); }
+.city .tone-1 { opacity: .78; }
+.city .tone-2 { opacity: .56; }
+.city .city-lane { stroke: var(--street, #fff); stroke-width: 5; }
+.city .city-edge { stroke: var(--edge, #d9d3cb); stroke-width: 14; }
+.city .city-edge.large { stroke-width: 24; }
+.city .city-street { stroke: var(--street, #fff); stroke-width: 11; }
+.city .city-street.large { stroke: var(--avenue, #fff); stroke-width: 20; }
+.city .city-route { stroke: var(--route, #17110d); stroke-width: 9; transition: stroke-dashoffset .5s linear; }
+.city .city-route.under { stroke: var(--route-done, #17110d33); }
+.city text { font: 600 15px var(--map-font, inherit); fill: var(--map-text, #7b736b); paint-order: stroke; stroke: var(--map-halo, #ffffffd9); stroke-width: 4px; stroke-linejoin: round; text-anchor: middle; }
+@media (prefers-reduced-motion: reduce) { .city-camera, .city .city-route { transition: none; } }

@@ -79,6 +79,30 @@ export const serviceScreens = {
   },
 };
 
+/* The apps to try, in the order of src/demos/index.js. `name` is the made-up brand of the app. */
+export const demos = [
+  {
+    title: "Logiciel de gestion",
+    name: "Grenier",
+    text: "Le logiciel d'un grossiste de Dakar. Vendez dix sacs de riz : le stock baisse, la caisse monte. Puis suivez les camions sur la carte et relancez un client en retard.",
+  },
+  {
+    title: "Rendez-vous en ligne",
+    name: "Monrang",
+    text: "Un service par abonnement pour les cabinets médicaux. Déplacez un rendez-vous à la souris, ouvrez un dossier, répondez à un patient, ou réservez vous-même sur la page du cabinet.",
+  },
+  {
+    title: "Application mobile",
+    name: "Bol Bi",
+    text: "Une application de livraison de plats. Choisissez un thiéboudienne ou un yassa, payez avec Wave ou Orange Money et suivez la moto jusqu'à votre porte.",
+  },
+  {
+    title: "Site web",
+    name: "Le Ponton",
+    text: "Le site d'un lodge du Sine Saloum. Visitez les cases, regardez les nuits encore libres et réservez votre séjour en trois étapes.",
+  },
+];
+
 export const addedValues = [
   { title: "Innovation", text: "Créativité sans limites pour repousser les frontières." },
   { title: "Excellence", text: "Qualité irréprochable dans chaque détail." },

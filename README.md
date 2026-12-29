@@ -21,6 +21,9 @@ Le site de SenDev Vision, une équipe de développeurs à Dakar : sites web, app
 **Un globe dessiné à la main.** Un canvas 2D avec projection, avions et trajets, sans moteur 3D. Les cartes qui tournent autour sont en CSS 3D, empilées à la main parce que Safari se trompait dans l'ordre de profondeur.
 → [`Globe.jsx`](src/components/effects/Globe.jsx), [`OrbitCards.jsx`](src/components/effects/OrbitCards.jsx)
 
+**Quatre applications à essayer.** Un logiciel de gestion, un service de rendez-vous, une application de livraison et le site d'un lodge, sur la page `/demos`. Chacune a son identité, ses données d'exemple, ses versions téléphone et ordinateur, et n'est chargée que lorsqu'on la regarde. Les aperçus du site sont les vraies applications, réduites, qui se jouent toutes seules.
+→ [`src/demos`](src/demos), [`DemoStage.jsx`](src/components/sections/DemoStage.jsx)
+
 **Des animations qui restent légères.** Elles s'arrêtent hors de l'écran et respectent le réglage « réduire les animations ».
 → [`useCanvas.js`](src/lib/useCanvas.js)
 
@@ -45,6 +48,7 @@ src/
     theme/       fêtes et ouvertures
     sections/    blocs des pages
     ui/          boutons, champs, onglets
+  demos/         applications à essayer, un dossier chacune
   data/          textes, services, équipe ; en/ pour l'anglais
   lib/           calendrier, canvas, formulaire
 api/             fonctions Vercel : session, photos et textes de l'équipe

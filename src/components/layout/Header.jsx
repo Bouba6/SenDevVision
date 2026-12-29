@@ -55,7 +55,7 @@ export function Header() {
           <img src={theme.mode === "dark" ? logoReversed : logo} alt="" width="211" height="32" className="h-7 w-auto max-[24rem]:h-6 max-[21rem]:h-5 lg:h-8" />
         </Link>
 
-        <nav aria-label={t("Navigation principale", "Main navigation")} className="hidden h-full items-center gap-7 overflow-y-clip md:flex lg:gap-8 xl:gap-12">
+        <nav aria-label={t("Navigation principale", "Main navigation")} className="hidden h-full items-center gap-5 overflow-y-clip whitespace-nowrap md:flex lg:gap-8 xl:gap-12">
           {navItems.map(({ label, to }) => {
             const current = isCurrent(pathname, to);
             return (

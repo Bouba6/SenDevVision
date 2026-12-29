@@ -3,8 +3,10 @@ import { Link, useParams } from "react-router-dom";
 import { ArrowLeft, ArrowRight } from "lucide-react";
 import { CloudFlow } from "@/components/ui/CloudFlow";
 import { Screens } from "@/components/ui/Screens";
+import { DemoStage } from "@/components/sections/DemoStage";
 import { TechList } from "@/components/ui/TechList";
 import { Button } from "@/components/ui/Button";
+import { demos } from "@/demos";
 import { getService } from "@/data/services";
 import { contactLink } from "@/data/site";
 import { useReducedMotion } from "@/lib/hooks";
@@ -83,12 +85,13 @@ function Block({ id, title, children }) {
 export default function ServiceDetailPage() {
   const { serviceId } = useParams();
   const { t } = useLanguage();
-  const { services, serviceScreens } = useContent();
+  const { services, serviceScreens, demos: demoTexts } = useContent();
   const service = services.find(({ id }) => id === serviceId);
 
   if (!service) return <NotFound title={t("Ce service n'existe pas", "This service does not exist")} />;
 
   const work = serviceScreens[service.id];
+  const examples = demos.map((demo, index) => ({ ...demo, ...demoTexts[index] })).filter((demo) => demo.service === serviceId);
   const others = services.filter(({ id }) => id !== service.id);
 
   return (
@@ -164,6 +167,17 @@ export default function ServiceDetailPage() {
           </Block>
         </div>
       </div>
+
+      {examples.length > 0 && (
+        <section className="section-y bg-mist">
+          <div className="shell">
+            <h2 className="text-title mb-10">{t("À essayer tout de suite", "Try it right now")}</h2>
+            <div className={cn("grid gap-x-10 gap-y-14", examples.length > 1 && "lg:grid-cols-2")}>
+              {examples.map((demo) => <DemoStage key={demo.id} demo={demo} name={demo.name} className="min-w-0" />)}
+            </div>
+          </div>
+        </section>
+      )}
 
       <nav aria-label={t("Autres services", "Other services")} className="border-t border-line">
         <div className="shell grid sm:grid-cols-2">

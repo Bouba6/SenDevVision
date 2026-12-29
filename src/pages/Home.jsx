@@ -2,6 +2,7 @@ import { lazy, Suspense } from "react";
 import { ArrowRight } from "lucide-react";
 import { Button, TextLink } from "@/components/ui/Button";
 import { SectionHeader } from "@/components/ui/SectionHeader";
+import { DemoTabs } from "@/components/sections/DemoTabs";
 import { LaunchCall } from "@/components/sections/LaunchCall";
 import { ProjectTimeline } from "@/components/sections/ProjectTimeline";
 import { ProjectShowcase } from "@/components/sections/ProjectShowcase";
@@ -108,6 +109,7 @@ export default function Home() {
         <Hero />
       )}
       <WhyUs />
+      <DemoTabs />
       <section className="section-y">
         <div className="shell">
           <SectionHeader title={t("Des logiciels faits pour votre métier", "Software made for your business")} className="mb-12 lg:mb-16">

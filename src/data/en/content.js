@@ -72,6 +72,29 @@ export const serviceScreens = {
   },
 };
 
+export const demos = [
+  {
+    title: "Business software",
+    name: "Grenier",
+    text: "The software of a food wholesaler in Dakar. Sell ten bags of rice: the stock goes down, the till goes up. Then follow the trucks on the map and remind a client who is late.",
+  },
+  {
+    title: "Online booking",
+    name: "Monrang",
+    text: "A subscription service for medical practices. Drag an appointment to another time, open a record, answer a patient, or book for yourself on the practice's page.",
+  },
+  {
+    title: "Mobile app",
+    name: "Bol Bi",
+    text: "A food delivery app. Choose a thieboudienne or a yassa, pay with Wave or Orange Money and follow the motorbike to your door.",
+  },
+  {
+    title: "Website",
+    name: "Le Ponton",
+    text: "The website of a lodge in Sine Saloum. Look around the cabins, see which nights are still free and book your stay in three steps.",
+  },
+];
+
 export const addedValues = [
   { title: "Innovation", text: "Boundless creativity to push back the limits." },
   { title: "Excellence", text: "Flawless quality in every detail." },
