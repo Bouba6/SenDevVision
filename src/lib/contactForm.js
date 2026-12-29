@@ -4,7 +4,12 @@ export const emptyForm = { name: "", email: "", phone: "", service: "", message:
 export const maxLengths = { name: 100, email: 254, phone: 25, message: 5000 };
 
 const validEmail = (value) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value);
-const validPhone = (value) => /^(\+221|221)?\s?7[67850](\s?\d){7}$/.test(value);
+
+/* Any country with its code (+33 or 0033), or a Senegalese number without it: 9 digits, starting with 7 or 3. */
+function validPhone(value) {
+  const number = value.trim().replace(/\(0\)|[\s().\-\u2010-\u2015/]/g, "").replace(/^00/, "+");
+  return /^\+[1-9]\d{6,14}$/.test(number) || /^(221)?[73]\d{8}$/.test(number);
+}
 
 const domainTypos = {
   "gmial.com": "gmail.com",
