@@ -84,7 +84,7 @@ function ConsentCard({ choice, onAnswer, onClose }) {
       aria-labelledby="audience-title"
       tabIndex={-1}
       onKeyDown={onKeyDown}
-      className="audience fixed bottom-4 left-4 z-40 max-h-[calc(100dvh-6rem)] w-[calc(100%-2rem)] max-w-[25rem] overflow-y-auto overscroll-contain rounded-lg border border-line bg-paper p-5 text-ink shadow-float outline-none [[data-mode=dark]_&]:border-line-strong/50 [[data-mode=dark]_&]:bg-navy"
+      className="audience fixed bottom-4 left-4 z-40 lg:left-auto lg:right-4 max-h-[calc(100dvh-6rem)] w-[calc(100%-2rem)] max-w-[25rem] overflow-y-auto overscroll-contain rounded-lg border border-line bg-paper p-5 text-ink shadow-float outline-none [[data-mode=dark]_&]:border-line-strong/50 [[data-mode=dark]_&]:bg-navy"
       initial={{ opacity: 0, y: 24 }}
       animate={{ opacity: 1, y: 0 }}
       exit={{ opacity: 0, y: 16, transition: { duration: 0.18 } }}
