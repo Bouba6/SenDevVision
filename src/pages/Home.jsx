@@ -127,6 +127,12 @@ export default function Home() {
             )}
           </SectionHeader>
           <ProjectShowcase />
+          <div className="mt-[clamp(3.5rem,7vw,6rem)] flex flex-wrap items-center justify-between gap-x-12 gap-y-6 border-t border-line pt-8 lg:pt-10">
+            <p className="max-w-xl text-heading font-semibold">
+              {t("Au moins trois clients nous ont déjà confié leur projet.", "At least three clients have already trusted us with their project.")}
+            </p>
+            <Button to="/contact">{t("Parler de votre projet", "Talk about your project")}</Button>
+          </div>
         </div>
       </section>
       <section className="pb-[clamp(4rem,8.5vw,7.5rem)]">
