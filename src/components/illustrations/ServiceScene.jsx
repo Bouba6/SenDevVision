@@ -1,6 +1,8 @@
+import { useRef } from "react";
+import { useInView } from "framer-motion";
 import { cn } from "@/lib/utils";
 import {
-  Bag, Box, Browser, CLOUD, Card, EMERALD, Globe2D, HAZE, INK, MINT, MIST, Mobile, Model, Mug, Phone, Pill, Shirt, T, WHITE,
+  Bag, Box, Browser, CLOUD, Card, EMERALD, Globe2D, HAZE, INK, MINT, MIST, Mobile, Model, Mug, Phone, Pill, Shirt, T, Truck, WHITE,
 } from "./primitives";
 
 /* An online shop, on a computer and on a phone. */
@@ -104,31 +106,43 @@ function ConnectedSystem() {
   );
 }
 
-/* A sales forecast, and an assistant that answers a real question. */
+const inputs = [[Bag, "Ventes"], [Box, "Stock"], [Truck, "Livraisons"]];
+const outputs = [["À commander", "78 boîtes"], ["Rupture", "dans 3 jours"], ["Péremption", "8 produits"]];
+const rows = [28, 174, 320];
+const flows = ["M196 74H222V196H248", "M196 220H248", "M196 366H222V244H248", "M406 196H432V74H456", "M406 220H456", "M406 244H432V366H456"];
+
+/* What the stock software does: the shop's data goes in, the model works, useful answers come out. */
 function DataAI() {
   return (
     <>
       <path d="M220 0H420A220 220 0 0 1 420 440H220A220 220 0 0 1 220 0Z" fill={MINT} />
-      <Browser x={30} y={34} w={400} h={300} url="Tableau de bord">
-        <T x={24} y={68} size={26}>Ventes</T>
-        {[110, 160, 210].map((y) => <path key={y} d={`M24 ${y}H376`} stroke={HAZE} strokeWidth="2" />)}
-        <path d="M24 226L76 196L128 208L180 150L226 162V240H24Z" fill={HAZE} />
-        <path d="M24 226L76 196L128 208L180 150L226 162" fill="none" stroke={INK} strokeWidth="7" strokeLinejoin="round" />
-        <path d="M226 162L276 122L320 130L372 88" fill="none" stroke={EMERALD} strokeWidth="7" strokeDasharray="13 9" />
-        <circle cx="226" cy="162" r="10" fill={EMERALD} />
-        <T x={376} y={72} size={21} fill="var(--color-emerald-deep)" end>Prévision</T>
-        <path d="M24 241H376" stroke={INK} strokeWidth="3" />
-        <T x={24} y={266} size={18} bold={false}>Janv.</T>
-        <T x={226} y={266} size={18} bold={false} middle>Juin</T>
-      </Browser>
-      <rect x="312" y="206" width="308" height="222" rx="12" fill={INK} />
-      <T x={334} y={240} size={20} fill={WHITE}>Assistant IA</T>
-      <circle cx="594" cy="233" r="7" fill={EMERALD} />
-      <path d="M356 256H604V304H380A24 24 0 0 1 356 280Z" fill={EMERALD} />
-      <T x={480} y={286} size={19} middle>Quoi commander ?</T>
-      <path d="M330 318H552A30 30 0 0 1 582 348V384A24 24 0 0 1 558 408H330Z" fill={WHITE} />
-      <T x={348} y={352} size={19}>Des t-shirts : il en</T>
-      <T x={348} y={382} size={19}>reste pour 3 jours.</T>
+      {flows.map((d) => (
+        <g key={d} fill="none" strokeWidth="6" strokeLinejoin="round">
+          <path d={d} stroke={INK} />
+          <path d={d} stroke={EMERALD} strokeDasharray="16 44" className="data-flow" />
+        </g>
+      ))}
+      {inputs.map(([Item, label], index) => (
+        <g key={label} transform={`translate(12 ${rows[index]})`}>
+          <rect width="184" height="92" rx="8" fill={WHITE} />
+          <Item x={14} y={22} size={48} />
+          <T x={74} y={53} size={21}>{label}</T>
+        </g>
+      ))}
+      <path d="M248 92H350A56 56 0 0 1 406 148V348H248Z" fill={INK} />
+      <T x={268} y={136} size={23} fill={WHITE}>Modèle de</T>
+      <T x={268} y={164} size={23} fill={WHITE}>prévision</T>
+      <path d="M268 292L292 266L312 276L334 240" fill="none" stroke={WHITE} strokeWidth="6" strokeLinejoin="round" />
+      <path d="M334 240L356 222L386 194" fill="none" stroke={EMERALD} strokeWidth="6" strokeDasharray="10 7" />
+      <circle cx="334" cy="240" r="9" fill={EMERALD} />
+      <path d="M268 318H386" stroke={WHITE} strokeWidth="3" opacity=".45" />
+      {outputs.map(([label, value], index) => (
+        <g key={label} transform={`translate(456 ${rows[index]})`}>
+          <path d="M0 0H126A46 46 0 0 1 126 92H0Z" fill={index ? WHITE : EMERALD} />
+          <T x={18} y={39} size={18} bold={false}>{label}</T>
+          <T x={18} y={69} size={22}>{value}</T>
+        </g>
+      ))}
     </>
   );
 }
@@ -163,11 +177,13 @@ function CloudDeploy() {
 
 const scenes = { "dev-web": Website, "ui-ux": MobileApp, branding: ConnectedSystem, "data-ia": DataAI, cloud: CloudDeploy };
 
-/* One scene per service id. Decorative: the title and text beside it carry the meaning. */
+/* One scene per service id. Decorative: the title and text beside it carry the meaning. Its animation waits while it is off screen. */
 export function ServiceScene({ id, className }) {
   const Scene = scenes[id];
+  const root = useRef(null);
+  const visible = useInView(root);
   return (
-    <svg viewBox="0 0 640 440" aria-hidden="true" className={cn("art block h-auto w-full select-none", className)}>
+    <svg ref={root} data-still={!visible || undefined} viewBox="0 0 640 440" aria-hidden="true" className={cn("art block h-auto w-full select-none", className)}>
       <Scene />
     </svg>
   );

@@ -515,6 +515,7 @@
 
 .map-dot { animation: map-dot 0.7s ease-out backwards; transform-box: fill-box; transform-origin: center; }
 .data-flow { animation: data-flow 2.4s linear infinite; }
+[data-still] .data-flow { animation-play-state: paused; }
 .map-ring { animation: map-ring 3s ease-out infinite; }
 .page-in { animation: page-in 0.35s ease-out; }
 .phrase-in { animation: phrase-in 0.45s var(--ease-brand); }

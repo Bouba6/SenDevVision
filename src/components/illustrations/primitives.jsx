@@ -74,6 +74,13 @@ export const Box = ({ x, y, size = 60 }) => (
     <path d="M24 16H36V32H24Z" fill={INK} />
   </g>
 );
+export const Truck = ({ x, y, size = 60 }) => (
+  <g transform={at(x, y, size)}>
+    <path d="M0 12H36V46H0Z" fill={EMERALD} />
+    <path d="M36 22H49L60 34V46H36Z" fill={INK} />
+    {[14, 46].map((cx) => <circle key={cx} cx={cx} cy="47" r="7.5" fill={INK} stroke={WHITE} strokeWidth="3" />)}
+  </g>
+);
 export const Model = ({ x, y, size = 60 }) => (
   <g transform={at(x, y, size)}>
     <path d="M10 9L48 30M10 30H48M10 51L48 30" fill="none" stroke={INK} strokeWidth="4" />
