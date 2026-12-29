@@ -39,8 +39,8 @@ export const validateForm = (values) =>
   Object.fromEntries(Object.entries(values).map(([name, value]) => [name, validateField(name, value)]));
 
 export async function sendContactForm(form) {
-  const key = import.meta.env.VITE_WEB3_FORMS_API_KEY;
-  if (!key) throw new Error("VITE_WEB3_FORMS_API_KEY is not set");
+  const key = import.meta.env.WEB3_FORMS_API_KEY;
+  if (!key) throw new Error("WEB3_FORMS_API_KEY is not set");
   const body = new FormData(form);
   body.append("access_key", key);
   const response = await fetch("https://api.web3forms.com/submit", {

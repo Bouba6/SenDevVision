@@ -69,7 +69,7 @@ npm run dev
 | `npm test` | teste le calendrier des fêtes, les traductions, les pages et l'admin |
 | `npm run build` | prépare la version en ligne |
 
-Sans la clé `VITE_WEB3_FORMS_API_KEY`, tout fonctionne sauf l'envoi du formulaire.
+Sans la clé `WEB3_FORMS_API_KEY`, tout fonctionne sauf l'envoi du formulaire.
 
 ## Modifier l'équipe
 
