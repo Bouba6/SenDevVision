@@ -37,13 +37,29 @@ export const projectPhases = [
   },
 ];
 
-/* `mark`: the drawing, named after the French title. */
+export const projects = [
+  {
+    id: "stock",
+    title: "Stock management",
+    text: "For shops and distributors. We built in a forecasting model that estimates future sales from past ones.",
+    points: ["When to order, and how much", "Alerts before stock runs out or expires", "Several points of sale"],
+    alt: "Forecast page: expected sales, upcoming shortages and quantities to order",
+  },
+  {
+    id: "credit",
+    title: "Credit sales and payments",
+    text: "For businesses that sell on credit: who owes how much, since when, and who to follow up with today.",
+    points: ["Follow-ups by WhatsApp or phone", "Sales and cash reports", "An account for each employee"],
+    alt: "Credit sales dashboard: amount to collect, late payments and money received over six months",
+  },
+];
+
 export const addedValues = [
   { title: "Innovation", text: "Boundless creativity to push back the limits." },
   { title: "Excellence", text: "Flawless quality in every detail." },
   { title: "Collaboration", text: "Collective strength for exceptional results." },
-  { title: "Sustainability", mark: "Durabilité", text: "A positive impact to build the future." },
-  { title: "Adaptability", mark: "Adaptation", text: "The flexibility to grow with every challenge." },
+  { title: "Sustainability", text: "A positive impact to build the future." },
+  { title: "Adaptability", text: "The flexibility to grow with every challenge." },
 ];
 
 export const methodSteps = [
