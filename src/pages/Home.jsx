@@ -65,7 +65,7 @@ function Hero() {
             <Button to="/services" variant="outline" className="min-h-14 pl-6 pr-7">{t("Découvrir nos services", "Explore our services")}</Button>
           </div>
         </div>
-        <HeroScene phrase={phrase} />
+        <HeroScene />
       </div>
       <CarRapide />
     </section>
