@@ -28,7 +28,7 @@ const errorTexts = {
   service: ["Veuillez sélectionner un service.", "Please select a service."],
   tooLong: ["Ce texte est trop long.", "This text is too long."],
   email: ["Veuillez entrer une adresse e-mail valide.", "Please enter a valid email address."],
-  phone: ["Veuillez entrer un numéro de téléphone valide.", "Please enter a valid phone number."],
+  phone: ["Vérifiez le numéro. Hors du Sénégal, ajoutez l'indicatif du pays, par exemple +33.", "Check the number. Outside Senegal, add the country code, for example +33."],
 };
 
 export function ContactForm() {
