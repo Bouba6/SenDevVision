@@ -326,12 +326,22 @@
 @keyframes scene-drop { from { opacity: 0; transform: translateY(-120px) rotate(-40deg); } }
 @keyframes scene-settle { from { transform: scale(1.12); } }
 @keyframes scene-wipe { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0); } }
-/* Top of the home page: the pieces slide in. Without an end, each one stops at the place given by .hero-*. */
-@keyframes hero-turn { from { transform: perspective(190cqw) rotateX(0deg) rotateY(0deg) rotateZ(0deg); } }
-@keyframes hero-top-in { from { transform: translate(-90cqw, 0); opacity: 0; } }
-@keyframes hero-base-in { from { transform: translate(90cqw, 0); opacity: 0; } }
-@keyframes hero-vee-in { from { transform: translate(0, -90cqw); opacity: 0; } }
-@keyframes hero-flow { to { stroke-dashoffset: -4.8; } }
+/* Top of the home page. Without an end, each one stops at the place given by .hero-*. */
+@keyframes hero-turn { 0%, 50% { transform: perspective(190cqw) rotateX(0deg) rotateY(0deg) rotateZ(0deg); } }
+@keyframes hero-top-in {
+  0% { transform: translate(-90cqw, 0); opacity: 0; animation-timing-function: cubic-bezier(0.16, 1, 0.3, 1); }
+  38%, 50% { transform: translate(0, 0); opacity: 1; animation-timing-function: var(--ease-brand); }
+}
+@keyframes hero-base-in {
+  0% { transform: translate(90cqw, 0); opacity: 0; animation-timing-function: cubic-bezier(0.16, 1, 0.3, 1); }
+  38%, 50% { transform: translate(0, 0); opacity: 1; animation-timing-function: var(--ease-brand); }
+}
+@keyframes hero-vee-in {
+  0%, 12% { transform: translate(0, -90cqw); opacity: 0; animation-timing-function: cubic-bezier(0.3, 0.9, 0.4, 1); }
+  42%, 50% { transform: translate(0, 0); opacity: 1; animation-timing-function: var(--ease-brand); }
+}
+@keyframes hero-screen-in { from { clip-path: inset(49% 0 51%); } to { clip-path: inset(-10% -20% -40%); } }
+@keyframes hero-phone-in { from { opacity: 0; transform: translateY(14cqw); } }
 @keyframes page-in { from { opacity: 0; } }
 @keyframes phrase-in { from { opacity: 0; transform: translateY(0.35em); } }
 @keyframes pop-in { from { opacity: 0; transform: translateY(-6px); } }
@@ -413,55 +423,45 @@
 }
 .launch-switch[aria-checked="true"] .launch-mark { background: var(--vee, var(--color-emerald)); transform: translateY(0.03em); }
 
-/* Top of the home page: the pieces of the logo become what the headline names. Sizes follow the width of the scene (cqw).
-   --settled goes from 0 to 1 with the scroll: the scene straightens. */
+/* Top of the home page: the logo opens on two screens standing in space. Every size follows the width of the scene (cqw).
+   --settled goes from 0 to 1 with the scroll: the scene straightens and the logo closes in behind the screens. */
 .hero-scene { --lean-x: 0; --lean-y: 0; --settled: 0; --open: calc(1 - var(--settled)); container-type: inline-size; aspect-ratio: 10 / 8.4; }
 .hero-space {
   position: relative;
   height: 100%;
   transform-style: preserve-3d;
-  transform: perspective(190cqw) rotateX(calc((7deg - var(--lean-y) * 5deg) * var(--open))) rotateY(calc((-15deg + var(--lean-x) * 9deg) * var(--open))) rotateZ(calc(1.5deg * var(--open)));
+  transform: perspective(190cqw) rotateX(calc((7deg - var(--lean-y) * 5deg) * var(--open))) rotateY(calc((-15deg + var(--lean-x) * 7deg) * var(--open))) rotateZ(calc(1.5deg * var(--open)));
   transition: transform 0.7s var(--ease-brand);
 }
-.hero-space > svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
-/* Each piece stands a little higher than the one below, with an edge that the light side of the scene shows. */
-.hero-piece { --tone: var(--color-ink); }
-.hero-base { z-index: 1; }
-.hero-top { z-index: 2; transform: translateZ(3cqw); }
-.hero-vee { z-index: 3; transform: translateZ(5cqw); --tone: var(--vee, var(--color-emerald)); }
-.hero-detail { z-index: 4; transform: translateZ(5cqw); }
-.hero-piece path { fill: var(--tone); transition: fill 0.7s; }
-.hero-piece .hero-edge { fill: color-mix(in oklab, var(--tone) 72%, var(--color-paper)); transform: translate(1.1px, 1.3px); }
-[data-shape="mobile"] .hero-top { --tone: color-mix(in oklab, var(--color-ink) 82%, var(--color-paper)); }
-[data-shape="tableau"] .hero-top { --tone: color-mix(in oklab, var(--color-ink) 45%, var(--color-paper)); }
-:is([data-shape="mobile"], [data-shape="tableau"]) :is(.hero-top, .hero-vee) .hero-edge { fill: var(--tone); transform: none; }
-
-/* What makes each shape precise: leaves at once, comes back when the pieces are in place. */
-.hero-detail { opacity: 0; transition: opacity 0.18s; }
-.hero-detail[data-on] { opacity: 1; transition: opacity 0.35s 0.68s; }
-.hero-pale { fill: var(--color-paper); }
-.hero-ink { fill: var(--color-ink); }
-.hero-accent { fill: var(--vee, var(--color-emerald)); }
-.hero-on-accent { fill: var(--color-on-accent); }
-.hero-stroke-pale, .hero-stroke-on-accent, .hero-links path { fill: none; stroke: var(--color-paper); stroke-width: 1.2; stroke-linecap: round; stroke-linejoin: round; }
-.hero-stroke-on-accent { stroke: var(--color-on-accent); stroke-width: 1.6; }
-.hero-draw, .hero-grow { transform-box: fill-box; transform-origin: 0 100%; }
-.hero-draw { transform: scaleX(0); }
-.hero-grow { transform: scaleY(0); }
-.hero-trace { stroke-dasharray: 1; stroke-dashoffset: 1; }
-[data-on] :is(.hero-draw, .hero-grow) { transform: none; transition: transform 0.6s 0.7s cubic-bezier(0.16, 1, 0.3, 1); }
-[data-on] .hero-trace { stroke-dashoffset: 0; transition: stroke-dashoffset 0.9s 0.8s ease-out; }
-.hero-links { opacity: 0; transition: opacity 0.15s; }
-.hero-links path { stroke: var(--color-line-strong); stroke-dasharray: 0.06 0.04; }
-.hero-links[data-on] { opacity: 1; transition: opacity 0.4s 0.6s; }
-.hero-links[data-on] path { animation: hero-flow 40s linear infinite; }
+.hero-space > * { position: absolute; }
+/* --x and --y: how far each piece stands from its place in the logo once open. */
+.hero-piece {
+  top: 5cqw;
+  left: 13cqw;
+  width: 74cqw;
+  height: 74cqw;
+  overflow: visible;
+  fill: var(--color-ink);
+  pointer-events: none;
+  transform: translate(calc(var(--x) * var(--open)), calc(var(--y) * var(--open)));
+  transition: transform 0.7s var(--ease-brand);
+}
+.hero-piece-top { --x: -8cqw; --y: -5cqw; }
+.hero-piece-vee { --x: 7cqw; --y: -5cqw; fill: var(--vee, var(--color-emerald)); }
+.hero-piece-base { --x: 7cqw; --y: 5cqw; }
+.hero-screen { top: 14cqw; left: 7%; width: 86%; transform: translateZ(7cqw); }
+.hero-screen img { width: 100%; height: auto; border-radius: 1.3cqw; box-shadow: 0 0 0 1px rgb(11 21 48 / 0.08), 0 1cqw 2cqw rgb(11 21 48 / 0.12), 0 5cqw 9cqw -2cqw rgb(11 21 48 / 0.45); }
+.hero-phone { bottom: 0; left: 1%; width: 23%; transform: translateZ(17cqw); }
+.hero-phone img { width: 100%; height: auto; border: 0.75cqw solid #0b1530; border-radius: 3.4cqw; box-shadow: 0 4cqw 7cqw -1.5cqw rgb(11 21 48 / 0.55); }
 @media (width >= 64rem) { .hero-scene { width: 106%; margin-left: 4%; } }
 
-/* The opening: the pieces slide in and hold for a moment as the logo. */
-.hero-opening .hero-space { animation: hero-turn 0.9s 0.9s var(--ease-brand) backwards; }
-.hero-opening .hero-top { animation: hero-top-in 0.75s cubic-bezier(0.16, 1, 0.3, 1) backwards; }
-.hero-opening .hero-base { animation: hero-base-in 0.75s cubic-bezier(0.16, 1, 0.3, 1) backwards; }
-.hero-opening .hero-vee { animation: hero-vee-in 0.8s 0.3s cubic-bezier(0.16, 1, 0.3, 1) backwards; }
+/* The opening: the pieces slide in, hold for a moment as the logo, then part. The screen unfolds from the gap between them. */
+.hero-opening .hero-space { animation: hero-turn 1.9s var(--ease-brand) backwards; }
+.hero-opening .hero-piece-top { animation: hero-top-in 1.9s backwards; }
+.hero-opening .hero-piece-base { animation: hero-base-in 1.9s backwards; }
+.hero-opening .hero-piece-vee { animation: hero-vee-in 1.9s backwards; }
+.hero-opening .hero-screen img { animation: hero-screen-in 0.95s 1.02s cubic-bezier(0.16, 1, 0.3, 1) backwards; }
+.hero-opening .hero-phone img { animation: hero-phone-in 0.8s 1.3s cubic-bezier(0.16, 1, 0.3, 1) backwards; }
 /* Waits for the visitor to come through the festive opening. */
 [data-opening] .hero-opening * { animation-play-state: paused !important; }
 
