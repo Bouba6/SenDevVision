@@ -150,7 +150,7 @@ export default function ServicesPage() {
       <section className="pb-[clamp(4rem,8.5vw,7.5rem)]">
         <div className="shell">
           <h2 className="sr-only">{t("Nos services", "Our services")}</h2>
-          <ServiceShowcase detailed />
+          <ServiceShowcase />
         </div>
       </section>
 

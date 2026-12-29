@@ -60,6 +60,25 @@ export const projects = [
   },
 ];
 
+/* The real work shown for a service, by service id. A service without a line here is presented in words. */
+export const serviceScreens = {
+  "dev-web": {
+    screen: "site",
+    alt: "Page « À propos » du site de SenDev Vision, avec la photo de l'équipe",
+    caption: "Notre propre site, conçu et développé par l'équipe.",
+  },
+  branding: {
+    screen: "credit",
+    alt: "Tableau de bord des ventes à crédit : montant à récupérer, retards et encaissements sur six mois",
+    caption: "Ventes à crédit, un logiciel que nous avons créé. Données fictives.",
+  },
+  "data-ia": {
+    screen: "stock",
+    alt: "Page des prévisions : ventes prévues, ruptures à venir et quantités à commander",
+    caption: "Le modèle de prévision de notre logiciel de gestion de stock. Données fictives.",
+  },
+};
+
 export const addedValues = [
   { title: "Innovation", text: "Créativité sans limites pour repousser les frontières." },
   { title: "Excellence", text: "Qualité irréprochable dans chaque détail." },

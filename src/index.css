@@ -315,7 +315,6 @@
   }
 }
 
-@keyframes data-flow { to { stroke-dashoffset: -120; } }
 @keyframes map-ring { from { transform: scale(0.6); opacity: 0.9; } to { transform: scale(4.5); opacity: 0; } }
 @keyframes map-dot { from { opacity: 0; transform: scale(0); } 55% { opacity: 1; transform: scale(1.7); fill: var(--color-emerald); } }
 @keyframes line-in { from { transform: translateY(110%); } }
@@ -514,8 +513,6 @@
 [data-held="true"] :is(.scene-rise, .scene-drop, .scene-settle, .scene-wipe) { animation-play-state: paused; }
 
 .map-dot { animation: map-dot 0.7s ease-out backwards; transform-box: fill-box; transform-origin: center; }
-.data-flow { animation: data-flow 2.4s linear infinite; }
-[data-still] .data-flow { animation-play-state: paused; }
 .map-ring { animation: map-ring 3s ease-out infinite; }
 .page-in { animation: page-in 0.35s ease-out; }
 .phrase-in { animation: phrase-in 0.45s var(--ease-brand); }
