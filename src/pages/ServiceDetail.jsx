@@ -1,7 +1,6 @@
 import { useEffect, useState } from "react";
 import { Link, useParams } from "react-router-dom";
 import { ArrowLeft, ArrowRight } from "lucide-react";
-import { ServiceScene } from "@/components/illustrations/ServiceScene";
 import { TechList } from "@/components/ui/TechList";
 import { Button } from "@/components/ui/Button";
 import { getService } from "@/data/services";
@@ -96,15 +95,16 @@ export default function ServiceDetailPage() {
           <Link to="/services" className="inline-flex items-center gap-2.5 py-2 text-slate-inverse transition-colors hover:text-white">
             <ArrowLeft className="size-4" /> {t("Tous les services", "All services")}
           </Link>
-          <div className="mt-8 grid items-center gap-x-8 gap-y-12 lg:mt-10 lg:grid-cols-12">
-            <div className="lg:col-span-5">
+          <div className="mt-8 grid items-end gap-x-8 gap-y-6 lg:mt-14 lg:grid-cols-12">
+            <div className="lg:col-span-7">
               <h1 className="text-display">{service.title}</h1>
               <p className="mt-4 text-lead text-emerald">{service.subtitle}</p>
-              <p className="mt-5 text-lead text-slate-inverse">{service.description}</p>
+            </div>
+            <div className="lg:col-span-5">
+              <p className="text-lead text-slate-inverse">{service.description}</p>
               {/* The form knows the services by their French title. */}
               <Button to={contactLink(getService(service.id).title)} variant="accent" className="mt-8">{t("Demander un devis", "Request a quote")}</Button>
             </div>
-            <ServiceScene id={service.id} className="page-in lg:col-span-7" />
           </div>
         </div>
       </section>
