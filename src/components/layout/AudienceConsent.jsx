@@ -1,46 +1,42 @@
-import { useEffect, useState } from "react";
-import { motion } from "framer-motion";
+// Adapted from Cookie Consent by Hirael <https://hirael.com/blocks/widgets/cookie-consent>
+// MIT · Mohammad Shehadeh · https://github.com/MohammadShehadeh/hirael
+import { useEffect, useRef, useState } from "react";
+import { AnimatePresence, motion } from "framer-motion";
+import { Cookie, X } from "lucide-react";
 import { Link, useLocation } from "react-router-dom";
 import { Button } from "@/components/ui/Button";
-import { Modal } from "@/components/ui/Modal";
-import { applyChoice, measurable, savedChoice, saveChoice, trackEvent, trackPage } from "@/lib/analytics";
+import { applyChoice, askable, savedChoice, saveChoice, trackEvent, trackPage } from "@/lib/analytics";
 import { cn } from "@/lib/utils";
 import { useLanguage } from "@/lib/language";
 
 const reopen = "sdv:audience";
-const compact = "whitespace-nowrap max-sm:px-3"; // two buttons side by side on the smallest phones
+const ease = [0.22, 0.8, 0.24, 1];
 
 /* In the footer, to change one's mind at any time. */
 export function AudienceLink({ className }) {
   const { t } = useLanguage();
-  if (!measurable) return null;
+  if (!askable) return null;
   return <button type="button" className={className} onClick={() => window.dispatchEvent(new Event(reopen))}>{t("Gérer les cookies", "Manage cookies")}</button>;
 }
 
 function Category({ id, title, body, children }) {
   return (
-    <div className="border-t border-line py-5">
-      <div className="flex min-h-7 items-center justify-between gap-6">
-        <h3 id={id} className="text-lead font-medium">{title}</h3>
+    <div className="p-3.5">
+      <div className="flex min-h-6 items-center justify-between gap-4">
+        <h3 id={id} className="font-medium leading-tight">{title}</h3>
         {children}
       </div>
-      <p className="mt-2 text-[0.9375rem] leading-normal text-slate">{body}</p>
+      <p className="mt-1.5 text-sm leading-normal text-slate">{body}</p>
     </div>
   );
 }
 
-/* Refusing is as easy as accepting: same button, same place. Measuring is off until switched on. */
-function Preferences({ measured, onAnswer }) {
+function Categories({ audience, setAudience }) {
   const { t } = useLanguage();
-  const [audience, setAudience] = useState(measured);
   return (
-    <div className="p-6 sm:p-8">
-      <h2 id="cookies-title" className="pr-10 text-heading font-semibold">{t("Gérer les cookies", "Manage cookies")}</h2>
-      <p className="mb-6 mt-2.5 leading-relaxed text-slate">
-        {t("Choisissez ce que vous acceptez. Le site fonctionne de la même façon dans tous les cas.", "Choose what you accept. The site works the same way in every case.")} <Link to="/confidentialite" onClick={() => onAnswer(null)} className="text-ink underline underline-offset-4">{t("Politique de confidentialité", "Privacy policy")}</Link>
-      </p>
+    <div className="mt-4 divide-y divide-line rounded-md border border-line">
       <Category title={t("Nécessaires", "Necessary")} body={t("Retiennent votre réponse, la langue et le mode clair ou sombre. Rien n'est transmis à un tiers.", "Remember your answer, the language and light or dark mode. Nothing is shared with third parties.")}>
-        <span className="shrink-0 text-[0.9375rem] text-slate">{t("Toujours actifs", "Always on")}</span>
+        <span className="shrink-0 text-sm text-slate">{t("Toujours actifs", "Always on")}</span>
       </Category>
       <Category id="cookies-audience" title={t("Mesure d'audience", "Audience measurement")} body={t("Google Analytics nous montre les pages vues, le pays et le type d'appareil. Jamais utilisé pour la publicité. Conservés 13 mois au plus.", "Google Analytics shows us page views, country and device type. Never used for advertising. Kept for 13 months at most.")}>
         <button
@@ -49,26 +45,88 @@ function Preferences({ measured, onAnswer }) {
           aria-checked={audience}
           aria-labelledby="cookies-audience"
           onClick={() => setAudience(!audience)}
-          className={cn("relative h-7 w-12 shrink-0 rounded-full border transition-colors duration-200 after:absolute after:-inset-2", audience ? "border-emerald bg-emerald" : "border-slate bg-transparent")}
+          className={cn("relative h-6 w-11 shrink-0 rounded-full border transition-colors duration-200 after:absolute after:-inset-2.5", audience ? "border-emerald bg-emerald" : "border-slate bg-transparent")}
         >
-          <span className={cn("absolute left-1 top-1/2 size-[1.125rem] -translate-y-1/2 rounded-full transition-transform duration-200", audience ? "translate-x-5 bg-on-accent" : "bg-slate")} />
+          <span className={cn("absolute left-1 top-1/2 size-3.5 -translate-y-1/2 rounded-full transition-transform duration-200", audience ? "translate-x-5 bg-on-accent" : "bg-slate")} />
         </button>
       </Category>
-      <div className="grid grid-cols-2 gap-3 border-t border-line pt-6">
-        <Button variant="outline" onClick={() => onAnswer("no")} className={compact}>{t("Tout refuser", "Reject all")}</Button>
-        <Button variant="outline" onClick={() => onAnswer("yes")} className={compact}>{t("Tout accepter", "Accept all")}</Button>
-        <Button onClick={() => onAnswer(audience ? "yes" : "no")} className="col-span-2">{t("Enregistrer mes choix", "Save my choices")}</Button>
-      </div>
     </div>
   );
 }
 
-/* Asks before measuring. It does not block the page, and waits for the end of a festive opening. */
-export function AudienceConsent() {
+/* A small card that leaves the page usable. Refusing is as easy as accepting: same button, same place.
+   Measuring is off until switched on. `onClose` exists only once an answer has been given. */
+function ConsentCard({ choice, onAnswer, onClose }) {
   const { t } = useLanguage();
+  const card = useRef(null);
+  const [detailed, setDetailed] = useState(Boolean(onClose));
+  const [audience, setAudience] = useState(choice === "yes");
+
+  /* Reopened from the footer: the keyboard goes to the card, then back to the link. */
+  const asked = Boolean(onClose);
+  useEffect(() => {
+    if (!asked) return;
+    const origin = document.activeElement;
+    card.current.focus({ preventScroll: true });
+    return () => origin?.focus?.({ preventScroll: true });
+  }, [asked]);
+
+  const onKeyDown = (event) => {
+    if (event.key !== "Escape") return;
+    if (onClose) onClose();
+    else setDetailed(false);
+  };
+
+  return (
+    <motion.section
+      ref={card}
+      role="dialog"
+      aria-labelledby="audience-title"
+      tabIndex={-1}
+      onKeyDown={onKeyDown}
+      className="audience fixed bottom-4 left-4 z-40 max-h-[calc(100dvh-6rem)] w-[calc(100%-2rem)] max-w-[25rem] overflow-y-auto overscroll-contain rounded-lg border border-line bg-paper p-5 text-ink shadow-float outline-none [[data-mode=dark]_&]:border-line-strong/50 [[data-mode=dark]_&]:bg-navy"
+      initial={{ opacity: 0, y: 24 }}
+      animate={{ opacity: 1, y: 0 }}
+      exit={{ opacity: 0, y: 16, transition: { duration: 0.18 } }}
+      transition={{ duration: 0.4, ease }}
+    >
+      <div className="flex min-h-6 items-center gap-2.5">
+        <Cookie className="size-5 shrink-0 text-emerald-deep" aria-hidden="true" />
+        <h2 id="audience-title" className="flex-1 text-lead font-semibold leading-tight">{t("Votre vie privée compte", "Your privacy matters")}</h2>
+        {onClose && (
+          <button type="button" onClick={onClose} aria-label={t("Fermer", "Close")} className="-m-2.5 grid size-11 shrink-0 place-items-center text-slate transition-colors hover:text-ink">
+            <X className="size-5" aria-hidden="true" />
+          </button>
+        )}
+      </div>
+      <p className="mt-2 text-[0.9375rem] leading-normal text-slate">
+        {t("Nous aimerions utiliser des cookies de mesure d'audience pour améliorer ce site. Ils ne sont déposés qu'avec votre accord.", "We would like to use audience measurement cookies to improve this site. They are only set with your consent.")} <Link to="/confidentialite" onClick={onClose} className="text-ink underline underline-offset-4">{t("Politique de confidentialité", "Privacy policy")}</Link>
+      </p>
+      <AnimatePresence initial={false}>
+        {detailed && (
+          <motion.div key="categories" className="overflow-hidden" initial={{ height: 0, opacity: 0 }} animate={{ height: "auto", opacity: 1 }} exit={{ height: 0, opacity: 0 }} transition={{ duration: 0.3, ease }}>
+            <Categories audience={audience} setAudience={setAudience} />
+          </motion.div>
+        )}
+      </AnimatePresence>
+      <div className="mt-4 grid grid-cols-2 gap-2.5">
+        <Button onClick={() => onAnswer("no")} className="whitespace-nowrap px-3 text-[0.9375rem]">{t("Tout refuser", "Reject all")}</Button>
+        <Button onClick={() => onAnswer("yes")} className="whitespace-nowrap px-3 text-[0.9375rem]">{t("Tout accepter", "Accept all")}</Button>
+        {detailed ? (
+          <Button variant="outline" onClick={() => onAnswer(audience ? "yes" : "no")} className="col-span-2 text-[0.9375rem]">{t("Enregistrer mes choix", "Save my choices")}</Button>
+        ) : (
+          <button type="button" aria-expanded={false} onClick={() => setDetailed(true)} className="col-span-2 -mb-2 min-h-11 text-[0.9375rem] font-medium underline-offset-4 hover:underline">{t("Personnaliser", "Customise")}</button>
+        )}
+      </div>
+    </motion.section>
+  );
+}
+
+/* Asks before measuring, and waits for the end of a festive opening. */
+export function AudienceConsent() {
   const { pathname } = useLocation();
   const [choice, setChoice] = useState(savedChoice);
-  const [choosing, setChoosing] = useState(false);
+  const [reopened, setReopened] = useState(false);
 
   useEffect(() => {
     applyChoice(choice);
@@ -76,8 +134,8 @@ export function AudienceConsent() {
   }, [choice, pathname]);
 
   useEffect(() => {
-    if (!measurable) return;
-    const onReopen = () => setChoosing(true);
+    if (!askable) return;
+    const onReopen = () => setReopened(true);
     const onClick = ({ target }) => {
       const link = target.closest?.("a[href^='tel:'], a[href^='mailto:']");
       if (link) trackEvent("contact", { method: link.protocol === "tel:" ? "phone" : "email" });
@@ -90,43 +148,17 @@ export function AudienceConsent() {
     };
   }, []);
 
-  if (!measurable) return null;
+  if (!askable) return null;
+  const close = () => setReopened(false);
   const answer = (value) => {
-    setChoosing(false);
-    if (!value) return;
+    close();
     saveChoice(value);
     setChoice(value);
   };
 
   return (
-    <>
-      {/* Sticky, not fixed: at the end of the page it sits below the footer instead of covering it. */}
-      {choice === null && (
-        <motion.section
-          aria-labelledby="audience-title"
-          className="audience on-ink sticky bottom-0 z-40 border-t border-line-inverse bg-navy text-white"
-          initial={{ y: "100%" }}
-          animate={{ y: 0 }}
-          transition={{ duration: 0.4, ease: [0.22, 0.8, 0.24, 1] }}
-        >
-          <div className="shell flex flex-col gap-x-12 gap-y-5 py-5 lg:flex-row lg:items-center lg:justify-between lg:py-6">
-            <div className="max-w-2xl">
-              <h2 id="audience-title" className="text-lead font-semibold">{t("Votre vie privée compte", "Your privacy matters")}</h2>
-              <p className="mt-1.5 text-[0.9375rem] leading-normal text-slate-inverse">
-                {t("Nous aimerions utiliser des cookies de mesure d'audience pour améliorer ce site. Ils ne sont déposés qu'avec votre accord.", "We would like to use audience measurement cookies to improve this site. They are only set with your consent.")} <Link to="/confidentialite" className="text-white underline underline-offset-4">{t("Politique de confidentialité", "Privacy policy")}</Link>
-              </p>
-            </div>
-            <div className="grid shrink-0 grid-cols-2 gap-x-3 gap-y-1 sm:flex sm:items-center">
-              <button type="button" onClick={() => setChoosing(true)} className="order-last col-span-2 min-h-11 px-3 font-medium underline-offset-4 hover:underline sm:order-first">{t("Personnaliser", "Customise")}</button>
-              <Button variant="accent" onClick={() => answer("no")} className={compact}>{t("Tout refuser", "Reject all")}</Button>
-              <Button variant="accent" onClick={() => answer("yes")} className={compact}>{t("Tout accepter", "Accept all")}</Button>
-            </div>
-          </div>
-        </motion.section>
-      )}
-      <Modal open={choosing} onClose={() => setChoosing(false)} labelledBy="cookies-title" width="max-w-xl">
-        <Preferences measured={choice === "yes"} onAnswer={answer} />
-      </Modal>
-    </>
+    <AnimatePresence>
+      {(choice === null || reopened) && <ConsentCard key="consent" choice={choice} onAnswer={answer} onClose={choice === null ? undefined : close} />}
+    </AnimatePresence>
   );
 }
