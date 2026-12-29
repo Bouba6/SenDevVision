@@ -326,6 +326,22 @@
 @keyframes scene-drop { from { opacity: 0; transform: translateY(-120px) rotate(-40deg); } }
 @keyframes scene-settle { from { transform: scale(1.12); } }
 @keyframes scene-wipe { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0); } }
+/* Top of the home page. Without an end, each one stops at the place given by .hero-*. */
+@keyframes hero-turn { 0%, 50% { transform: perspective(190cqw) rotateX(0deg) rotateY(0deg) rotateZ(0deg); } }
+@keyframes hero-top-in {
+  0% { transform: translate(-90cqw, 0); opacity: 0; animation-timing-function: cubic-bezier(0.16, 1, 0.3, 1); }
+  38%, 50% { transform: translate(0, 0); opacity: 1; animation-timing-function: var(--ease-brand); }
+}
+@keyframes hero-base-in {
+  0% { transform: translate(90cqw, 0); opacity: 0; animation-timing-function: cubic-bezier(0.16, 1, 0.3, 1); }
+  38%, 50% { transform: translate(0, 0); opacity: 1; animation-timing-function: var(--ease-brand); }
+}
+@keyframes hero-vee-in {
+  0%, 12% { transform: translate(0, -90cqw); opacity: 0; animation-timing-function: cubic-bezier(0.3, 0.9, 0.4, 1); }
+  42%, 50% { transform: translate(0, 0); opacity: 1; animation-timing-function: var(--ease-brand); }
+}
+@keyframes hero-screen-in { from { clip-path: inset(49% 0 51%); } to { clip-path: inset(-10% -20% -40%); } }
+@keyframes hero-phone-in { from { opacity: 0; transform: translateY(14cqw); } }
 @keyframes page-in { from { opacity: 0; } }
 @keyframes phrase-in { from { opacity: 0; transform: translateY(0.35em); } }
 @keyframes pop-in { from { opacity: 0; transform: translateY(-6px); } }
@@ -407,28 +423,47 @@
 }
 .launch-switch[aria-checked="true"] .launch-mark { background: var(--vee, var(--color-emerald)); transform: translateY(0.03em); }
 
-/* Top of the home page: two screens standing in space. Every size follows the width of the scene (cqw). */
-.hero-scene { --lean-x: 0; --lean-y: 0; container-type: inline-size; aspect-ratio: 10 / 8.2; }
+/* Top of the home page: the logo opens on two screens standing in space. Every size follows the width of the scene (cqw).
+   --settled goes from 0 to 1 with the scroll: the scene straightens and the logo closes in behind the screens. */
+.hero-scene { --lean-x: 0; --lean-y: 0; --settled: 0; --open: calc(1 - var(--settled)); container-type: inline-size; aspect-ratio: 10 / 8.4; }
 .hero-space {
   position: relative;
   height: 100%;
-  font-size: max(0.6875rem, 2.35cqw);
   transform-style: preserve-3d;
-  transform: perspective(190cqw) rotateX(calc(7deg - var(--lean-y) * 5deg)) rotateY(calc(-15deg + var(--lean-x) * 7deg)) rotateZ(1.5deg);
+  transform: perspective(190cqw) rotateX(calc((7deg - var(--lean-y) * 5deg) * var(--open))) rotateY(calc((-15deg + var(--lean-x) * 7deg) * var(--open))) rotateZ(calc(1.5deg * var(--open)));
   transition: transform 0.7s var(--ease-brand);
 }
 .hero-space > * { position: absolute; }
-.hero-ground {
-  inset: 3% 0 7% 9%;
-  border-radius: 4px 50cqw 50cqw 4px;
-  background: linear-gradient(125deg, var(--color-mint), var(--color-haze) 75%);
+/* --x and --y: how far each piece stands from its place in the logo once open. */
+.hero-piece {
+  top: 5cqw;
+  left: 13cqw;
+  width: 74cqw;
+  height: 74cqw;
+  overflow: visible;
+  fill: var(--color-ink);
+  pointer-events: none;
+  transform: translate(calc(var(--x) * var(--open)), calc(var(--y) * var(--open)));
+  transition: transform 0.7s var(--ease-brand);
 }
-.hero-screen { top: 12%; left: 7%; width: 88%; transform: translateZ(7cqw); }
+.hero-piece-top { --x: -8cqw; --y: -5cqw; }
+.hero-piece-vee { --x: 7cqw; --y: -5cqw; fill: var(--vee, var(--color-emerald)); }
+.hero-piece-base { --x: 7cqw; --y: 5cqw; }
+.hero-screen { top: 14cqw; left: 7%; width: 86%; transform: translateZ(7cqw); }
 .hero-screen img { width: 100%; height: auto; border-radius: 1.3cqw; box-shadow: 0 0 0 1px rgb(11 21 48 / 0.08), 0 1cqw 2cqw rgb(11 21 48 / 0.12), 0 5cqw 9cqw -2cqw rgb(11 21 48 / 0.45); }
 .hero-phone { bottom: 0; left: 1%; width: 23%; transform: translateZ(17cqw); }
 .hero-phone img { width: 100%; height: auto; border: 0.75cqw solid #0b1530; border-radius: 3.4cqw; box-shadow: 0 4cqw 7cqw -1.5cqw rgb(11 21 48 / 0.55); }
-.hero-note { transform: translateZ(20cqw); }
 @media (width >= 64rem) { .hero-scene { width: 106%; margin-left: 4%; } }
+
+/* The opening: the pieces slide in, hold for a moment as the logo, then part. The screen unfolds from the gap between them. */
+.hero-opening .hero-space { animation: hero-turn 1.9s var(--ease-brand) backwards; }
+.hero-opening .hero-piece-top { animation: hero-top-in 1.9s backwards; }
+.hero-opening .hero-piece-base { animation: hero-base-in 1.9s backwards; }
+.hero-opening .hero-piece-vee { animation: hero-vee-in 1.9s backwards; }
+.hero-opening .hero-screen img { animation: hero-screen-in 0.95s 1.02s cubic-bezier(0.16, 1, 0.3, 1) backwards; }
+.hero-opening .hero-phone img { animation: hero-phone-in 0.8s 1.3s cubic-bezier(0.16, 1, 0.3, 1) backwards; }
+/* Waits for the visitor to come through the festive opening. */
+[data-opening] .hero-opening * { animation-play-state: paused !important; }
 
 /* Products on the home page. On a wide window the computer goes past the text column, toward the edge. */
 .devices { --bleed: clamp(0px, (100vw - 75rem) / 2 - 2rem, 8rem); position: relative; isolation: isolate; container-type: inline-size; padding: 0 5% 6% 0; }
@@ -475,7 +510,7 @@
 
 /* Opening of the "À propos" page. --h is the height of the logo bar, --head the height of a face. */
 .team-hero { position: relative; overflow: clip; padding-top: clamp(2rem, 5vh, 4rem); }
-.hero-line { display: block; overflow: hidden; padding-block: 0.12em; margin-block: -0.12em; }
+.hero-line { display: block; overflow: visible clip; padding-block: 0.12em; margin-block: -0.12em; }
 .hero-line > span { display: block; animation: line-in 0.9s cubic-bezier(0.16, 1, 0.3, 1) backwards; }
 .hero-side { animation: page-in 0.7s 0.45s ease-out backwards; }
 .team-mark {
