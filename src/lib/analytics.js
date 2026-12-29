@@ -9,6 +9,9 @@ const sixMonths = 182 * 864e5;
 
 export const measurable = Boolean(gaId) && !import.meta.env.SSR && !["localhost", "127.0.0.1", "[::1]"].includes(window.location.hostname);
 
+/* While developing, the banner shows and remembers the answer, but nothing is ever measured. */
+export const askable = measurable || import.meta.env.DEV;
+
 /** "yes", "no", or null when the question must be asked (again, after six months). */
 export function savedChoice() {
   try {
