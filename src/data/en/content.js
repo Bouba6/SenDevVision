@@ -70,6 +70,14 @@ export const serviceScreens = {
     alt: "Forecast page: expected sales, upcoming shortages and quantities to order",
     caption: "The forecasting model in our stock management software. Fictional data.",
   },
+  cloud: {
+    nodes: [
+      { label: "Going live", text: "Your website or app is hosted in the cloud, at your own address." },
+      { label: "AI models", text: "The model goes online too, and your website or app can query it." },
+      { label: "Updates", text: "Each new version is tested, then put online automatically." },
+      { label: "Monitoring", text: "We keep an eye on how it runs and back up your data." },
+    ],
+  },
 };
 
 export const addedValues = [

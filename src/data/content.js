@@ -60,7 +60,7 @@ export const projects = [
   },
 ];
 
-/* The real work shown for a service, by service id. A service without a line here is presented in words. */
+/* What is shown for a service, by service id: a real screen, or `nodes` for the cloud diagram. A service without a line here is presented in words. */
 export const serviceScreens = {
   "dev-web": {
     screen: "site",
@@ -76,6 +76,14 @@ export const serviceScreens = {
     screen: "stock",
     alt: "Page des prévisions : ventes prévues, ruptures à venir et quantités à commander",
     caption: "Le modèle de prévision de notre logiciel de gestion de stock. Données fictives.",
+  },
+  cloud: {
+    nodes: [
+      { label: "Mise en ligne", text: "Votre site ou votre application est hébergé dans le cloud, à votre adresse." },
+      { label: "Modèles d'IA", text: "Le modèle est mis en ligne lui aussi, et votre site ou votre application peut l'interroger." },
+      { label: "Mises à jour", text: "Chaque nouvelle version est testée, puis mise en ligne automatiquement." },
+      { label: "Surveillance", text: "Nous suivons le bon fonctionnement et sauvegardons vos données." },
+    ],
   },
 };
 

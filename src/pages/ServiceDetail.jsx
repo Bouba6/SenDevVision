@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { Link, useParams } from "react-router-dom";
 import { ArrowLeft, ArrowRight } from "lucide-react";
+import { CloudFlow } from "@/components/ui/CloudFlow";
 import { Screens } from "@/components/ui/Screens";
 import { TechList } from "@/components/ui/TechList";
 import { Button } from "@/components/ui/Button";
@@ -107,8 +108,8 @@ export default function ServiceDetailPage() {
             </div>
             {work ? (
               <div className="lg:col-span-7">
-                <Screens id={work.screen} alt={work.alt} eager />
-                <p className="mt-4 text-sm text-slate-inverse">{work.caption}</p>
+                {work.nodes ? <CloudFlow nodes={work.nodes} interactive /> : <Screens id={work.screen} alt={work.alt} eager />}
+                {work.caption && <p className="mt-4 text-sm text-slate-inverse">{work.caption}</p>}
               </div>
             ) : (
               <ul className="border-b border-line-inverse lg:col-span-5 lg:col-start-8">

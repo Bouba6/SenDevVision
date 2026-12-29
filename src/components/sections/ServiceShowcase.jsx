@@ -1,5 +1,6 @@
 import { Link } from "react-router-dom";
 import { ArrowRight } from "lucide-react";
+import { CloudFlow } from "@/components/ui/CloudFlow";
 import { Screens } from "@/components/ui/Screens";
 import { useContent } from "@/lib/content";
 import { useLanguage } from "@/lib/language";
@@ -44,8 +45,8 @@ export function ServiceShowcase() {
             {work ? (
               <Link to={`/service/${id}`} className="group grid items-center gap-x-8 gap-y-7 lg:grid-cols-12">
                 <div className={cn("lg:col-span-7", flipped && "lg:order-2 lg:col-start-6")}>
-                  <Screens id={work.screen} alt={work.alt} flipped={flipped} />
-                  <p className="mt-4 text-sm text-slate">{work.caption}</p>
+                  {work.nodes ? <CloudFlow nodes={work.nodes} /> : <Screens id={work.screen} alt={work.alt} flipped={flipped} />}
+                  {work.caption && <p className="mt-4 text-sm text-slate">{work.caption}</p>}
                 </div>
                 <div className={cn("lg:col-span-4", flipped ? "lg:col-start-1" : "lg:col-start-9")}>
                   <h3 className="text-title">{title}</h3>
