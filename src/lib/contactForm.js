@@ -1,5 +1,17 @@
 export const emptyForm = { name: "", email: "", phone: "", service: "", message: "" };
 
+/* French name, received by the team, and English one, only shown. */
+export const services = {
+  "Développement Web": "Web Development",
+  "Applications Mobiles": "Mobile Apps",
+  "Solutions Sur Mesure": "Custom Solutions",
+  "Data et IA": "Data and AI",
+  "Déploiement Cloud": "Cloud Deployment",
+  "Consulting IT": "IT Consulting",
+  "Maintenance & Support": "Maintenance & Support",
+  "Autre": "Other",
+};
+
 /* Longest value accepted per field, also set on the inputs. */
 export const maxLengths = { name: 100, email: 254, phone: 25, message: 5000 };
 
@@ -32,7 +44,7 @@ export function suggestEmail(value) {
 
 /* Returns the name of the error, or "". The form holds the texts. */
 export function validateField(name, value) {
-  if (name === "service") return value === "" ? "service" : "";
+  if (name === "service") return Object.hasOwn(services, value) ? "" : "service";
   if (value.trim() === "") return "required";
   if (value.length > maxLengths[name]) return "tooLong";
   if (name === "email" && !validEmail(value)) return "email";
@@ -43,16 +55,11 @@ export function validateField(name, value) {
 export const validateForm = (values) =>
   Object.fromEntries(Object.entries(values).map(([name, value]) => [name, validateField(name, value)]));
 
-export async function sendContactForm(form) {
-  const key = import.meta.env.WEB3_FORMS_API_KEY;
-  if (!key) throw new Error("WEB3_FORMS_API_KEY is not set");
-  const body = new FormData(form);
-  body.append("access_key", key);
-  const response = await fetch("https://api.web3forms.com/submit", {
+export async function sendContactForm(form, language) {
+  const response = await fetch("/api/contact", {
     method: "POST",
-    body,
-    credentials: "omit",
-    referrerPolicy: "strict-origin",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ ...Object.fromEntries(new FormData(form)), language }),
     signal: AbortSignal.timeout(20000),
   });
   return response.json();

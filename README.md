@@ -35,7 +35,7 @@ Le site de SenDev Vision, une équipe de développeurs à Dakar : sites web, app
 
 ## Technique
 
-React 19, Vite 6, Tailwind CSS 4, Framer Motion, React Router 7. Formulaire de contact avec Web3Forms. Hébergé sur Vercel.
+React 19, Vite 6, Tailwind CSS 4, Framer Motion, React Router 7. Formulaire de contact avec Brevo. Hébergé sur Vercel.
 
 ```
 src/
@@ -69,7 +69,7 @@ npm run dev
 | `npm test` | teste le calendrier des fêtes, les traductions, les pages et l'admin |
 | `npm run build` | prépare la version en ligne |
 
-Sans la clé `WEB3_FORMS_API_KEY`, tout fonctionne sauf l'envoi du formulaire.
+Sans la clé `BREVO_API_KEY`, tout fonctionne sauf l'envoi du formulaire.
 
 ## Modifier l'équipe
 
