@@ -54,6 +54,32 @@ export const projects = [
   },
 ];
 
+export const serviceScreens = {
+  "dev-web": {
+    screen: "site",
+    alt: "About page of the SenDev Vision website, with the team photo",
+    caption: "Our own website, designed and built by the team.",
+  },
+  branding: {
+    screen: "credit",
+    alt: "Credit sales dashboard: amount to collect, late payments and money received over six months",
+    caption: "Credit sales, software we built. Fictional data.",
+  },
+  "data-ia": {
+    screen: "stock",
+    alt: "Forecast page: expected sales, upcoming shortages and quantities to order",
+    caption: "The forecasting model in our stock management software. Fictional data.",
+  },
+  cloud: {
+    nodes: [
+      { label: "Going live", text: "Your website or app is hosted in the cloud, at your own address." },
+      { label: "AI models", text: "The model goes online too, and your website or app can query it." },
+      { label: "Updates", text: "Each new version is tested, then put online automatically." },
+      { label: "Monitoring", text: "We keep an eye on how it runs and back up your data." },
+    ],
+  },
+};
+
 export const addedValues = [
   { title: "Innovation", text: "Boundless creativity to push back the limits." },
   { title: "Excellence", text: "Flawless quality in every detail." },

@@ -48,18 +48,6 @@ const at = (x, y, size) => `translate(${x} ${y}) scale(${size / 60})`;
 export const Shirt = ({ x, y, size = 60, fill = EMERALD }) => (
   <path transform={at(x, y, size)} d="M20 4L2 14L10 28L16 25V58H44V25L50 28L58 14L40 4A10 9 0 0 1 20 4Z" fill={fill} />
 );
-export const Bag = ({ x, y, size = 60, fill = INK }) => (
-  <g transform={at(x, y, size)}>
-    <path d="M8 20H52L56 58H4Z" fill={fill} />
-    <path d="M20 28V14A10 10 0 0 1 40 14V28" fill="none" stroke={EMERALD} strokeWidth="5" />
-  </g>
-);
-export const Mug = ({ x, y, size = 60, fill = EMERALD }) => (
-  <g transform={at(x, y, size)}>
-    <path d="M42 22H48A9 9 0 0 1 48 42H42" fill="none" stroke={fill} strokeWidth="6" />
-    <path d="M6 12H44V44A10 10 0 0 1 34 54H16A10 10 0 0 1 6 44Z" fill={fill} />
-  </g>
-);
 export const Card = ({ x, y, size = 60 }) => (
   <g transform={at(x, y, size)}>
     <rect y="10" width="60" height="42" rx="5" fill={INK} />

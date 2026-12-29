@@ -14,7 +14,7 @@ const poses = {
   henri: { x: 0.075, up: 0.55, size: 1, depth: 4 },
   ibnoul: { x: 0.18, up: 1.45, size: 1, depth: 2 },
   ousseynou: { x: 0.295, up: 0.5, size: 1, depth: 5 },
-  sadikh: { x: 0.4, up: 1.05, size: 1, depth: 1 },
+  sadikh: { x: 0.4, up: 1.22, size: 1.05, depth: 1 },
   birane: { x: 0.52, up: 0.62, size: 1, depth: 3 },
   assane: { x: 0.665, near: 0.832, up: 1.22, size: 1.05, depth: 2 },
   ameth: { x: 0.81, near: 1.664, up: 0.6, size: 1, depth: 5 },

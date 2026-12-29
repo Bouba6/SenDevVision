@@ -1,7 +1,8 @@
 import { useEffect, useState } from "react";
 import { Link, useParams } from "react-router-dom";
 import { ArrowLeft, ArrowRight } from "lucide-react";
-import { ServiceScene } from "@/components/illustrations/ServiceScene";
+import { CloudFlow } from "@/components/ui/CloudFlow";
+import { Screens } from "@/components/ui/Screens";
 import { TechList } from "@/components/ui/TechList";
 import { Button } from "@/components/ui/Button";
 import { getService } from "@/data/services";
@@ -82,11 +83,12 @@ function Block({ id, title, children }) {
 export default function ServiceDetailPage() {
   const { serviceId } = useParams();
   const { t } = useLanguage();
-  const { services } = useContent();
+  const { services, serviceScreens } = useContent();
   const service = services.find(({ id }) => id === serviceId);
 
   if (!service) return <NotFound title={t("Ce service n'existe pas", "This service does not exist")} />;
 
+  const work = serviceScreens[service.id];
   const others = services.filter(({ id }) => id !== service.id);
 
   return (
@@ -97,14 +99,28 @@ export default function ServiceDetailPage() {
             <ArrowLeft className="size-4" /> {t("Tous les services", "All services")}
           </Link>
           <div className="mt-8 grid items-center gap-x-8 gap-y-12 lg:mt-10 lg:grid-cols-12">
-            <div className="lg:col-span-5">
+            <div className={work ? "lg:col-span-5" : "lg:col-span-6"}>
               <h1 className="text-display">{service.title}</h1>
               <p className="mt-4 text-lead text-emerald">{service.subtitle}</p>
               <p className="mt-5 text-lead text-slate-inverse">{service.description}</p>
               {/* The form knows the services by their French title. */}
               <Button to={contactLink(getService(service.id).title)} variant="accent" className="mt-8">{t("Demander un devis", "Request a quote")}</Button>
             </div>
-            <ServiceScene id={service.id} className="page-in lg:col-span-7" />
+            {work ? (
+              <div className="lg:col-span-7">
+                {work.nodes ? <CloudFlow nodes={work.nodes} interactive /> : <Screens id={work.screen} alt={work.alt} eager />}
+                {work.caption && <p className="mt-4 text-sm text-slate-inverse">{work.caption}</p>}
+              </div>
+            ) : (
+              <ul className="border-b border-line-inverse lg:col-span-5 lg:col-start-8">
+                {service.features.map((feature) => (
+                  <li key={feature} className="flex items-baseline gap-4 border-t border-line-inverse py-4 text-heading font-medium">
+                    <span className="vee" aria-hidden="true" />
+                    {feature}
+                  </li>
+                ))}
+              </ul>
+            )}
           </div>
         </div>
       </section>
@@ -114,14 +130,17 @@ export default function ServiceDetailPage() {
         <div className="space-y-16 lg:col-span-8 lg:space-y-20">
           <Block id="vision" title={t("Vision du service", "About this service")}>
             <p className="text-lead text-slate">{service.detailedDescription}</p>
-            <ul className="mt-8 grid gap-x-8 gap-y-3 sm:grid-cols-2">
-              {service.features.map((feature) => (
-                <li key={feature} className="flex items-baseline gap-3">
-                  <span className="vee" aria-hidden="true" />
-                  {feature}
-                </li>
-              ))}
-            </ul>
+            {/* Without a screen, the features are already at the top of the page. */}
+            {work && (
+              <ul className="mt-8 grid gap-x-8 gap-y-3 sm:grid-cols-2">
+                {service.features.map((feature) => (
+                  <li key={feature} className="flex items-baseline gap-3">
+                    <span className="vee" aria-hidden="true" />
+                    {feature}
+                  </li>
+                ))}
+              </ul>
+            )}
           </Block>
           <Block id="technologies" title="Technologies">
             <TechList items={service.technologies} />
