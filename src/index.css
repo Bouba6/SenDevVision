@@ -327,8 +327,6 @@
 @keyframes scene-settle { from { transform: scale(1.12); } }
 @keyframes scene-wipe { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0); } }
 @keyframes page-in { from { opacity: 0; } }
-@keyframes slide-from-left { from { transform: translateX(-36px); } }
-@keyframes slide-from-right { from { transform: translateX(36px); } }
 @keyframes phrase-in { from { opacity: 0; transform: translateY(0.35em); } }
 @keyframes pop-in { from { opacity: 0; transform: translateY(-6px); } }
 
@@ -408,6 +406,29 @@
   transition: transform 0.46s var(--ease-brand), background-color 0.3s;
 }
 .launch-switch[aria-checked="true"] .launch-mark { background: var(--vee, var(--color-emerald)); transform: translateY(0.03em); }
+
+/* Top of the home page: two screens standing in space. Every size follows the width of the scene (cqw). */
+.hero-scene { --lean-x: 0; --lean-y: 0; container-type: inline-size; aspect-ratio: 10 / 8.2; }
+.hero-space {
+  position: relative;
+  height: 100%;
+  font-size: max(0.6875rem, 2.35cqw);
+  transform-style: preserve-3d;
+  transform: perspective(190cqw) rotateX(calc(7deg - var(--lean-y) * 5deg)) rotateY(calc(-15deg + var(--lean-x) * 7deg)) rotateZ(1.5deg);
+  transition: transform 0.7s var(--ease-brand);
+}
+.hero-space > * { position: absolute; }
+.hero-ground {
+  inset: 3% 0 7% 9%;
+  border-radius: 4px 50cqw 50cqw 4px;
+  background: linear-gradient(125deg, var(--color-mint), var(--color-haze) 75%);
+}
+.hero-screen { top: 12%; left: 7%; width: 88%; transform: translateZ(7cqw); }
+.hero-screen img { width: 100%; height: auto; border-radius: 1.3cqw; box-shadow: 0 0 0 1px rgb(11 21 48 / 0.08), 0 1cqw 2cqw rgb(11 21 48 / 0.12), 0 5cqw 9cqw -2cqw rgb(11 21 48 / 0.45); }
+.hero-phone { bottom: 0; left: 1%; width: 23%; transform: translateZ(17cqw); }
+.hero-phone img { width: 100%; height: auto; border: 0.75cqw solid #0b1530; border-radius: 3.4cqw; box-shadow: 0 4cqw 7cqw -1.5cqw rgb(11 21 48 / 0.55); }
+.hero-note { transform: translateZ(20cqw); }
+@media (width >= 64rem) { .hero-scene { width: 106%; margin-left: 4%; } }
 
 /* Opening of the "À propos" page. --h is the height of the logo bar, --head the height of a face. */
 .team-hero { position: relative; overflow: clip; padding-top: clamp(2rem, 5vh, 4rem); }
@@ -520,8 +541,6 @@
 .page-in { animation: page-in 0.35s ease-out; }
 .phrase-in { animation: phrase-in 0.45s var(--ease-brand); }
 .pop-in { animation: pop-in 0.18s var(--ease-brand); }
-.from-left { animation: slide-from-left 0.8s var(--ease-brand) backwards; }
-.from-right { animation: slide-from-right 0.8s var(--ease-brand) backwards; }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {

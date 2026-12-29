@@ -1,4 +1,5 @@
 import { lazy, Suspense } from "react";
+import { ArrowRight } from "lucide-react";
 import { Button, TextLink } from "@/components/ui/Button";
 import { SectionHeader } from "@/components/ui/SectionHeader";
 import { LaunchCall } from "@/components/sections/LaunchCall";
@@ -6,7 +7,7 @@ import { ProjectTimeline } from "@/components/sections/ProjectTimeline";
 import { ProjectShowcase } from "@/components/sections/ProjectShowcase";
 import { ServiceList } from "@/components/sections/ServiceList";
 import { ServiceOrbit } from "@/components/sections/ServiceOrbit";
-import { ServiceMosaic } from "@/components/sections/ServiceMosaic";
+import { HeroScene } from "@/components/sections/HeroScene";
 import { CarRapide } from "@/components/theme/CarRapide";
 import { useContent } from "@/lib/content";
 import { useLanguage } from "@/lib/language";
@@ -26,8 +27,8 @@ function Hero() {
     <section className="relative overflow-hidden">
       <div
         className={cn(
-          "shell grid items-center gap-x-10 gap-y-12 lg:min-h-[min(calc(100dvh-72px),54rem)] lg:grid-cols-[9fr_11fr]",
-          theme.festive ? "pb-28 pt-16 lg:pb-24 lg:pt-14" : "pb-16 pt-10 lg:pb-14 lg:pt-6"
+          "shell grid items-center gap-x-10 gap-y-14 lg:min-h-[min(calc(100dvh-72px),54rem)] lg:grid-cols-2",
+          theme.festive ? "pb-28 pt-16 lg:pb-24 lg:pt-24" : "pb-16 pt-10 lg:pb-14 lg:pt-6"
         )}
       >
         <div>
@@ -36,7 +37,7 @@ function Hero() {
               <span className="vee size-4" aria-hidden="true" /> {greeting}
             </p>
           )}
-          <h1 className="text-display">
+          <h1 className="text-display text-[clamp(1.9rem,9.6vw,3.25rem)] lg:text-[clamp(3rem,5.1vw,4.125rem)]">
             <span className="sr-only">
               {t(
                 "Nous créons des sites web, des applications mobiles, des solutions digitales et des modèles d'IA.",
@@ -48,18 +49,21 @@ function Hero() {
               <span key={phrase} className="phrase-in block whitespace-nowrap">{heroPhrases[phrase]}</span>
             </span>
           </h1>
-          <p className="mt-6 max-w-lg text-lead text-slate">
+          <p className="mt-7 max-w-lg text-lead text-slate">
             {t(
               "Diplômés en génie logiciel, nous transformons vos idées les plus audacieuses en expériences digitales extraordinaires.",
               "Software engineering graduates, we turn your boldest ideas into extraordinary digital experiences."
             )}
           </p>
-          <div className="mt-9 flex flex-wrap gap-3">
-            <Button to="/contact">{t("Démarrer un projet", "Start a project")}</Button>
-            <Button to="/services" variant="outline">{t("Découvrir nos services", "Explore our services")}</Button>
+          <div className="mt-10 flex flex-wrap items-center gap-x-4 gap-y-3">
+            <Button to="/contact" className="min-h-14 pl-7 pr-7 text-lg font-semibold shadow-float">
+              {t("Démarrer un projet", "Start a project")}
+              <ArrowRight className="size-5 transition-transform duration-200 group-hover/button:translate-x-1" aria-hidden="true" />
+            </Button>
+            <Button to="/services" variant="outline" className="min-h-14 pl-6 pr-7">{t("Découvrir nos services", "Explore our services")}</Button>
           </div>
         </div>
-        <ServiceMosaic active={phrase} />
+        <HeroScene />
       </div>
       <CarRapide />
     </section>
