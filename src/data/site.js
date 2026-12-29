@@ -13,7 +13,7 @@ export const logo = { src: "/sendev-vision-logo.png", width: 1600, height: 500 }
 export const logoSymbol = "/sendev-vision-symbole.png";
 
 /* Addresses of the company's own pages (LinkedIn, X...). Google links them to the site. Not the pages of the members. */
-export const socials = [];
+export const socials = ["https://www.linkedin.com/company/sendev-vision/", "https://x.com/SenDevVision"];
 
 export const contact = {
   phone: "+221 77 815 65 69",
