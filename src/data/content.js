@@ -1,11 +1,3 @@
-export const heroPhrases = [
-  "sites web",
-  "applications mobiles",
-  "solutions digitales",
-  "modèles d'IA",
-  "expériences uniques",
-];
-
 export const studioSlides = ["Stratégie", "Développement", "Partenariat"];
 
 /* weeks: [minimum, maximum] */

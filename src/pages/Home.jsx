@@ -7,13 +7,11 @@ import { ProjectTimeline } from "@/components/sections/ProjectTimeline";
 import { ProjectShowcase } from "@/components/sections/ProjectShowcase";
 import { ServiceList } from "@/components/sections/ServiceList";
 import { ServiceOrbit } from "@/components/sections/ServiceOrbit";
-import { HeroScene } from "@/components/sections/HeroScene";
+import { HeroWindow } from "@/components/sections/HeroWindow";
 import { CarRapide } from "@/components/theme/CarRapide";
 import { useContent } from "@/lib/content";
 import { useLanguage } from "@/lib/language";
-import { useCycle } from "@/lib/hooks";
 import { useTheme } from "@/lib/theme";
-import { cn } from "@/lib/utils";
 
 /* Christmas, New Year, Korité and Tabaski open on the logo wearing a hat, or horns. The space is kept while it loads. */
 const FestiveOpening = lazy(() => import("@/components/theme/FestiveOpening"));
@@ -21,51 +19,37 @@ const FestiveOpening = lazy(() => import("@/components/theme/FestiveOpening"));
 function Hero() {
   const { theme, greeting } = useTheme();
   const { t } = useLanguage();
-  const { heroPhrases } = useContent();
-  const [phrase] = useCycle(heroPhrases.length, 3500);
   return (
-    <section className="relative overflow-hidden">
-      <div
-        className={cn(
-          "shell grid items-center gap-x-10 gap-y-14 lg:min-h-[min(calc(100dvh-72px),54rem)] lg:grid-cols-2",
-          theme.festive ? "pb-28 pt-16 lg:pb-24 lg:pt-24" : "pb-16 pt-10 lg:pb-14 lg:pt-6"
-        )}
-      >
-        <div>
+    <section className="hero">
+      <div className="hero-grid">
+        <div className="hero-text">
           {greeting && !theme.opening && (
             <p className="mb-5 flex items-center gap-3 text-lead font-semibold">
               <span className="vee size-4" aria-hidden="true" /> {greeting}
             </p>
           )}
-          <h1 className="text-display text-[clamp(1.9rem,9.6vw,3.25rem)] lg:text-[clamp(3rem,5.1vw,4.125rem)]">
-            <span className="sr-only">
-              {t(
-                "Nous créons des sites web, des applications mobiles, des solutions digitales et des modèles d'IA.",
-                "We build websites, mobile apps, digital solutions and AI models."
-              )}
-            </span>
-            <span aria-hidden="true">
-              <span className="hero-line"><span>{t("Nous créons des", "We build")}</span></span>
-              <span className="hero-line"><span style={{ animationDelay: "0.12s" }}>
-                <span key={phrase} className={cn("block whitespace-nowrap", phrase > 0 && "phrase-in")}>{heroPhrases[phrase]}</span>
-              </span></span>
-            </span>
+          <h1 className="hero-title">
+            <span className="block">{t("Vous apportez l'idée.", "You bring the idea.")}</span>{" "}
+            <span className="mt-[0.32em] block">{t("Nous voyons déjà le produit.", "We already see the product.")}</span>
           </h1>
-          <p className="mt-7 max-w-lg text-lead text-slate">
+          <p className="mt-7 max-w-[34rem] text-lead text-slate">
             {t(
-              "Diplômés en génie logiciel, nous transformons vos idées les plus audacieuses en expériences digitales extraordinaires.",
-              "Software engineering graduates, we turn your boldest ideas into extraordinary digital experiences."
+              "Quel que soit votre métier, nous créons votre site web, votre application, votre logiciel ou votre modèle d'IA. À Dakar et à distance.",
+              "Whatever your field, we build your website, your app, your business software or your AI model. In Dakar and remotely."
             )}
           </p>
-          <div className="mt-10 flex flex-wrap items-center gap-x-4 gap-y-3">
+          <div className="mt-8 flex flex-wrap items-center gap-x-4 gap-y-3">
             <Button to="/contact" className="min-h-14 pl-7 pr-7 text-lg font-semibold shadow-float">
               {t("Démarrer un projet", "Start a project")}
               <ArrowRight className="size-5 transition-transform duration-200 group-hover/button:translate-x-1" aria-hidden="true" />
             </Button>
             <Button to="/services" variant="outline" className="min-h-14 pl-6 pr-7">{t("Découvrir nos services", "Explore our services")}</Button>
           </div>
+          <p className="mt-7 text-[0.9375rem] text-slate">
+            {t("Déplacez le S sur les maquettes. Exemples fictifs.", "Move the S across the wireframes. Fictional examples.")}
+          </p>
         </div>
-        <HeroScene />
+        <HeroWindow />
       </div>
       <CarRapide />
     </section>

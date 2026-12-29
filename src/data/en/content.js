@@ -1,12 +1,4 @@
 /* English version of ../content.js: same lists, same order. */
-export const heroPhrases = [
-  "websites",
-  "mobile apps",
-  "digital solutions",
-  "AI models",
-  "unique experiences",
-];
-
 export const studioSlides = ["Strategy", "Development", "Partnership"];
 
 export const projectPhases = [
