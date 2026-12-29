@@ -8,6 +8,13 @@ export const navItems = [
 /* Google Analytics 4 measurement ID ("G-..."). Public. Empty: no measurement, no question to visitors. */
 export const gaId = "G-RB3F8WQ4ZF";
 
+/* Files for Google and for people who write about us, in public/. The symbol is the square logo next to our name on Google. */
+export const logo = { src: "/sendev-vision-logo.png", width: 1600, height: 500 };
+export const logoSymbol = "/sendev-vision-symbole.png";
+
+/* Addresses of the company's own pages (LinkedIn, X...). Google links them to the site. Not the pages of the members. */
+export const socials = [];
+
 export const contact = {
   phone: "+221 77 815 65 69",
   phoneHref: "tel:+221778156569",
