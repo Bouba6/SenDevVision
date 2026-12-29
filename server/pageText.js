@@ -41,6 +41,7 @@ export async function pageReader(root) {
     mode: "production",
     logLevel: "error",
     appType: "custom",
+    cacheDir: "node_modules/.vite-pages", // not the one of the local site, which may be open during a build
     server: { middlewareMode: true, hmr: false, ws: false, watch: null },
     optimizeDeps: { noDiscovery: true },
     resolve: { alias: { "react-router-dom": "react-router" } }, // the former cannot be loaded by Node here
