@@ -1,10 +1,10 @@
 import assert from "node:assert/strict";
-import { readFileSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import { test } from "node:test";
 import { readable } from "../server/pageText.js";
 import { pageHtml, sitemap } from "../server/sitePages.js";
 import { findPage, pages, siteUrl } from "../src/data/pages.js";
-import { navItems } from "../src/data/site.js";
+import { logo, logoSymbol, navItems } from "../src/data/site.js";
 
 const index = readFileSync(new URL("../index.html", import.meta.url), "utf8");
 
@@ -36,6 +36,13 @@ test("la page construite porte ses textes, et l'admin reste hors de Google", () 
 test("le plan du site liste chaque page, sans l'admin", () => {
   assert.equal(sitemap().match(/<loc>/g).length, pages.length);
   assert.doesNotMatch(sitemap(), /admin|accueil/);
+});
+
+test("Google trouve le logo : fichier, plan du site, page À propos et fiche de l'entreprise", () => {
+  for (const file of [logo.src, logoSymbol]) assert.ok(existsSync(new URL(`../public${file}`, import.meta.url)), file);
+  assert.ok(sitemap().includes(`<image:loc>${siteUrl}${logo.src}</image:loc>`));
+  assert.ok(pageHtml(index, findPage("/")).includes(`"logo":"${siteUrl}${logoSymbol}"`));
+  assert.equal(readable(`<p>Logo</p><img class="a" src="${logo.src}" alt="Logo SenDev Vision"/>`).replace(/\s+/g, " "), `<p>Logo</p> <img src="${logo.src}" alt="Logo SenDev Vision">`);
 });
 
 test("le texte pour les robots garde les titres et les liens, sans les décors", () => {

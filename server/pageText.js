@@ -6,6 +6,7 @@ const tag = /<(\/?)([a-zA-Z][\w-]*)((?:"[^"]*"|[^>"])*)>/g;
 
 /**
  * Keeps the text, titles, lists and links of a page drawn by React, without drawings, classes or styles.
+ * Pictures of public/ with a description stay, so that Google can list them.
  * What is hidden from screen readers is left out too: it repeats or decorates the rest.
  */
 export function readable(html) {
@@ -17,7 +18,9 @@ export function readable(html) {
     const alone = attributes.endsWith("/");
     if (!depth) output += html.slice(position, match.index);
     position = match.index + whole.length;
-    if (depth) {
+    if (!depth && name === "img" && / src="\/(?!src\/)/.test(attributes) && / alt="[^"]+"/.test(attributes)) {
+      output += `<img${/ src="[^"]*"/.exec(attributes)[0]}${/ alt="[^"]*"/.exec(attributes)[0]}>`;
+    } else if (depth) {
       if (!alone) depth += closing ? -1 : 1;
     } else if (!closing && (dropped.has(name) || / (aria-hidden="true"|role="img")/.test(attributes))) {
       if (!alone) depth = 1;

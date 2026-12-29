@@ -1,5 +1,5 @@
 import { pageReader } from "./pageText.js";
-import { contact } from "../src/data/site.js";
+import { contact, logo, logoSymbol, socials } from "../src/data/site.js";
 import { pages, siteUrl } from "../src/data/pages.js";
 
 const escape = (text) => text.replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;");
@@ -15,7 +15,9 @@ const company = {
       "@type": "Organization",
       name: "SenDev Vision",
       url: addressOf("/"),
-      logo: `${siteUrl}/apple-touch-icon-180.png`,
+      logo: siteUrl + logoSymbol,
+      image: siteUrl + logo.src,
+      ...(socials.length && { sameAs: socials }),
       email: contact.email,
       telephone: contact.phone,
       address: { "@type": "PostalAddress", addressLocality: "Dakar", addressCountry: "SN" },
@@ -45,8 +47,8 @@ export function pageHtml(html, page, text = "") {
 }
 
 export const sitemap = () => `<?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-${pages.map(({ path }) => `  <url><loc>${addressOf(path)}</loc></url>`).join("\n")}
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+${pages.map(({ path }) => `  <url><loc>${addressOf(path)}</loc>${path === "/apropos" ? `<image:image><image:loc>${siteUrl}${logo.src}</image:loc></image:image>` : ""}</url>`).join("\n")}
 </urlset>
 `;
 
