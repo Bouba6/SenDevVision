@@ -33,16 +33,6 @@ export const T = ({ x, y, size = 18, fill = INK, bold = true, end, middle, mono,
   );
 };
 
-/* Button in the brand form: square left, half-round right. */
-export function Pill({ x, y, w, h = 36, size = 17, fill = INK, color = WHITE, children }) {
-  return (
-    <g>
-      <path d={`M${x} ${y}H${x + w - h / 2}A${h / 2} ${h / 2} 0 0 1 ${x + w - h / 2} ${y + h}H${x}Z`} fill={fill} />
-      <T x={x + (w - h / 6) / 2} y={y + h / 2 + size * 0.35} size={size} fill={color} middle>{children}</T>
-    </g>
-  );
-}
-
 /* Objects, drawn in a 60x60 box. */
 const at = (x, y, size) => `translate(${x} ${y}) scale(${size / 60})`;
 export const Shirt = ({ x, y, size = 60, fill = EMERALD }) => (
@@ -97,17 +87,6 @@ export function Browser({ x, y, w, h, url, children }) {
       {url
         ? <T x={w / 2} y={19.5} size={15} fill={WHITE} bold={false} middle>{url}</T>
         : <rect x={w * 0.32} y="8" width={w * 0.4} height="12" rx="6" fill={WHITE} opacity=".16" />}
-      {children}
-    </g>
-  );
-}
-
-export function Phone({ x, y, w, h, children }) {
-  return (
-    <g transform={`translate(${x} ${y})`}>
-      <rect width={w} height={h} rx={w * 0.15} fill={INK} />
-      <rect x="7" y="7" width={w - 14} height={h - 14} rx={w * 0.11} fill={WHITE} />
-      <rect x={w / 2 - w * 0.14} y="14" width={w * 0.28} height="8" rx="4" fill={INK} />
       {children}
     </g>
   );
