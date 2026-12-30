@@ -7,7 +7,7 @@ export const team = {
     strengths: ["Team spirit", "Communication"],
   },
   sadikh: {
-    role: "Full-stack developer",
+    role: "AI Engineer | Developer",
     quote:
       "I have developed a strong ability to work in a team and to move projects forward together. SenDev Vision is the fruit of that shared passion, and I am convinced that we will go far with this group.",
     strengths: ["Team spirit", "Rigour", "Adaptability"],
@@ -30,7 +30,7 @@ export const team = {
     strengths: ["Composure", "Communication"],
   },
   ousseynou: {
-    role: "Full-stack and motion designer",
+    role: "Software developer | Data & AI",
     quote:
       "Technology is only a lever. The power to shape the world has always rested, and always will, in the kindness and ingenuity of those who take hold of it. I am ambitious and determined to bring innovative, effective solutions that meet our clients' needs.",
     strengths: ["Team spirit", "Adaptability"],
