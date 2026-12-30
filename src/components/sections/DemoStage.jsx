@@ -11,7 +11,7 @@ import { cn } from "@/lib/utils";
  * then scaled down: it is only mounted near the screen, only plays on screen, and cannot be touched here.
  * On a narrow screen a computer app shows its phone version, which stays readable.
  */
-export function DemoStage({ demo, name, className }) {
+export function DemoStage({ demo, title, className }) {
   const { t } = useLanguage();
   const reduced = useReducedMotion();
   const box = useRef(null);
@@ -42,7 +42,7 @@ export function DemoStage({ demo, name, className }) {
   const handset = (scale, props) => scaled(scale, 414, 804, <PhoneFrame className="aspect-auto h-full">{<App {...props} />}</PhoneFrame>);
 
   return (
-    <Link to={`/demo/${id}`} aria-label={t(`Essayer ${name}`, `Try ${name}`)} className={cn("group block", className)}>
+    <Link to={`/demo/${id}`} aria-label={t(`Essayer : ${title.toLowerCase()}`, `Try: ${title.toLowerCase()}`)} className={cn("group block", className)}>
       <div ref={box}>
         {width > 0 && (phone ? (
           <div className="flex items-center justify-center gap-[5%] overflow-hidden rounded-br-[7rem] bg-haze py-8 md:py-12">
@@ -60,7 +60,7 @@ export function DemoStage({ demo, name, className }) {
         ))}
       </div>
       <span className="mt-6 inline-flex items-center gap-4 text-lead font-medium">
-        {t(`Essayer ${name}`, `Try ${name}`)}
+        {t(`Essayer : ${title.toLowerCase()}`, `Try: ${title.toLowerCase()}`)}
         <span className="grid size-11 place-items-center rounded-l-[4px] rounded-r-full bg-mint transition-colors duration-200 group-hover:bg-emerald group-hover:text-on-accent">
           <ArrowRight className="size-5" aria-hidden="true" />
         </span>

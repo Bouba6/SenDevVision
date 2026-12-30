@@ -47,7 +47,7 @@ function Order({ state, dispatch, t, language }) {
       <div className="erp-body">
         <button type="button" className="erp-link back" onClick={() => setPaper(false)}><ArrowLeft aria-hidden="true" />{t("Commande", "Order")} {order.id}</button>
         <article className="erp-paper">
-          <header><p>Grenier<small>{t("Dépôt de Colobane, Dakar", "Colobane warehouse, Dakar")}</small></p><h2>{t("Facture", "Invoice")}<small>F-{order.id}</small></h2></header>
+          <header><p><span className="demo-blur" aria-hidden="true">Produit</span><small>{t("Dépôt de Colobane, Dakar", "Colobane warehouse, Dakar")}</small></p><h2>{t("Facture", "Invoice")}<small>F-{order.id}</small></h2></header>
           <div><p><small>{t("Pour", "To")}</small>{client.name}<br />{client.area}</p><p><small>{t("Date", "Date")}</small>{dateText(new Date(), { day: "numeric", month: "long", year: "numeric" }, language)}</p></div>
           <table><tbody>{Object.entries(order.lines).map(([id, quantity]) => <tr key={id}><td>{quantity}</td><td>{t(...productOf[id].name)}</td><td>{money(quantity * productOf[id].price)}</td></tr>)}</tbody><tfoot><tr><td /><td>Total</td><td>{money(total)}</td></tr></tfoot></table>
           <p className={`erp-seal${order.pay === "credit" ? " due" : ""}`}>{order.pay === "credit" ? t("À payer", "Due") : t("Payée", "Paid")}</p>
@@ -114,7 +114,7 @@ function Client({ state, dispatch, t, at }) {
         {client.debt > 0 && client.late > 0 && (
           <section className="erp-chat">
             <h3>{t("Rappel WhatsApp", "WhatsApp reminder")}</h3>
-            <p>{t(`Bonjour, votre compte chez Grenier est à ${money(client.debt)} depuis ${client.late} jours. Vous pouvez payer par Wave ou passer au dépôt. Merci, Mariama.`, `Hello, your account at Grenier has been at ${money(client.debt)} for ${client.late} days. You can pay with Wave or come by the warehouse. Thank you, Mariama.`)}</p>
+            <p>{t(`Bonjour, votre compte chez nous est à ${money(client.debt)} depuis ${client.late} jours. Vous pouvez payer par Wave ou passer au dépôt. Merci, Mariama.`, `Hello, your account with us has been at ${money(client.debt)} for ${client.late} days. You can pay with Wave or come by the warehouse. Thank you, Mariama.`)}</p>
             <button type="button" className="erp-ghost" disabled={client.reminded} onClick={() => dispatch({ type: "remind", id: client.id })}>{client.reminded ? <><Check aria-hidden="true" />{t("Envoyé à l'instant", "Sent just now")}</> : t("Envoyer le rappel", "Send the reminder")}</button>
           </section>
         )}

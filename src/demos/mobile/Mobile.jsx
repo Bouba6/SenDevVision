@@ -17,8 +17,8 @@ export default function Mobile({ auto = false, start = {} }) {
   const [tab, setTab] = useState(start.tab ?? "home");
   const [shop, setShop] = useState(start.shop ?? null);
   const [panel, setPanel] = useState(start.screen ? { type: start.screen, dish: start.dish } : null);
-  const [basket, setBasket] = useStored("bolbi-basket", start.basket?.map((id) => line(id)) ?? [], live);
-  const [saved, setSaved] = useStored("bolbi-saved", ["mafe", "gambas"], live);
+  const [basket, setBasket] = useStored("livraison-basket", start.basket?.map((id) => line(id)) ?? [], live);
+  const [saved, setSaved] = useStored("livraison-saved", ["mafe", "gambas"], live);
   const [place, setPlace] = useState("maison");
   const [order, setOrder] = useState(start.share ? { id: 1042, shop: "fatou", lines: [line("thieb")], total: 3700, share: start.share } : null);
   const main = useRef(null);
@@ -86,7 +86,7 @@ export default function Mobile({ auto = false, start = {} }) {
     <div className="bb">
       <div className="bb-app">
         <header className="bb-top">
-          <button type="button" className="bb-logo" onClick={() => go("home")}>bol bi</button>
+          <button type="button" className="bb-logo" aria-label={t("Accueil", "Home")} onClick={() => go("home")}><span className="demo-blur" aria-hidden="true">produit</span></button>
           <label className="bb-place">
             <MapPin aria-hidden="true" />
             <span className="bb-hide">{t("Adresse de livraison", "Delivery address")}</span>

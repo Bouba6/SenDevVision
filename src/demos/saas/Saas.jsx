@@ -9,7 +9,7 @@ import { initial, reducer } from "./state";
 import { Activity, Patients, Talk } from "./views";
 import "./saas.css";
 
-/* Monrang ("my turn"): the day of a medical practice, sold by subscription. Every screen shares the same appointments. */
+/* The day of a medical practice, sold by subscription. Every screen shares the same appointments. */
 const views = { plan: Plan, people: Patients, talk: Talk, online: Online, stats: Activity };
 
 export default function Saas({ auto = false }) {
@@ -48,7 +48,7 @@ export default function Saas({ auto = false }) {
     <div className="rdv">
       <div className={`rdv-app at-${state.view}`}>
         <aside className="rdv-rail">
-          <p className="rdv-mark" aria-label="Monrang"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="15.5" /><path d="M20 11v9.5l6.5 4" /></svg></p>
+          <p className="rdv-mark demo-blur" aria-hidden="true"><svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="15.5" /><path d="M20 11v9.5l6.5 4" /></svg></p>
           <nav aria-label={t("Écrans", "Screens")}>
             {nav.map(([id, Icon, label, count]) => <button key={id} type="button" aria-current={state.view === id ? "page" : undefined} onClick={() => dispatch({ type: "go", view: id })}><span><Icon aria-hidden="true" />{Boolean(count) && <em>{count}</em>}</span>{label}</button>)}
           </nav>

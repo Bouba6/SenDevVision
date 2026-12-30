@@ -11,7 +11,7 @@ export function DemoIntro() {
   if (!texts) return null;
   return (
     <main className="sr-only">
-      <h1>{`${texts.name}, ${texts.title.toLowerCase()}`}</h1>
+      <h1>{texts.title}</h1>
       <p>{texts.text}</p>
       <Link to="/demos">{t("Toutes les démos", "All demos")}</Link>
     </main>

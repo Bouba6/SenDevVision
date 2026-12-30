@@ -80,6 +80,7 @@
 .pon-foot > div { display: flex; flex-wrap: wrap; gap: 24px 60px; align-items: center; padding: 26px 4cqw 92px; }
 .pon-foot .pon-cta { margin-left: auto; background: var(--ink); color: #fff; }
 .pon-big { padding-top: 40px; font-size: 23cqw; line-height: .92; white-space: nowrap; text-align: center; letter-spacing: -.05em; }
+.pon-big span { filter: blur(.09em); }
 .pon-float { position: sticky; z-index: 4; bottom: 18px; left: 100%; display: flex; align-items: center; gap: 26px; width: fit-content; min-height: 60px; margin: -78px 18px 18px; padding: 8px 22px; border-radius: 3px; background: var(--paper); box-shadow: 0 8px 30px #0b17164d; line-height: 1.2; animation: pon-in .4s; }
 .pon-float b { font-weight: 500; }
 

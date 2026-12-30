@@ -74,7 +74,7 @@ export default function Web({ auto = false }) {
     <div className="pon">
       <div className="pon-page" ref={page} onScroll={scroll}>
         <header className={`pon-head${scrolled || booking ? " solid" : ""}`}>
-          <button type="button" className="pon-name" onClick={() => go(null)}>Le Ponton</button>
+          <button type="button" className="pon-name" aria-label={t("Accueil", "Home")} onClick={() => go(null)}><span className="demo-blur" aria-hidden="true">Le Lodge</span></button>
           <nav aria-label={t("Le lodge", "The lodge")}>{links.map(([id, label]) => <button key={id} type="button" onClick={() => go(id)}>{label}</button>)}</nav>
           {!booking && <button type="button" className="pon-cta small" onClick={() => setBooking("dates")}>{t("Réserver", "Book")}</button>}
         </header>
@@ -84,7 +84,7 @@ export default function Web({ auto = false }) {
         ) : (
           <main>
             <section className="pon-hero">
-              <img src={hero} alt={t("Les cases du Ponton au crépuscule, au-dessus de la lagune", "The cabins of Le Ponton at dusk, above the lagoon")} />
+              <img src={hero} alt={t("Les cases du lodge au crépuscule, au-dessus de la lagune", "The cabins of the lodge at dusk, above the lagoon")} />
               <h2>{t("Dormir", "Sleep")} <span>{t("au-dessus", "above")}</span> {t("de l'eau", "the water")}</h2>
               <div className="pon-ask">
                 <button type="button" onClick={() => setBooking("dates")}><small>{t("Arrivée", "Arrival")}</small>{day(stay.from)}</button>
@@ -144,7 +144,7 @@ export default function Web({ auto = false }) {
             </section>
 
             <footer className="pon-foot">
-              <p className="pon-big" aria-hidden="true">Le Ponton</p>
+              <p className="pon-big" aria-hidden="true"><span className="demo-blur">Le Lodge</span></p>
               <div><p>Mar Lodj, {t("delta du Saloum", "Saloum delta")}<br />{t("Sénégal", "Senegal")}</p><p>{t("Nous répondons sur WhatsApp", "We answer on WhatsApp")}<br />{t("de 8 h à 20 h", "from 8:00 to 20:00")}</p><button type="button" className="pon-cta" onClick={() => setBooking("dates")}>{t("Réserver", "Book")}</button></div>
             </footer>
           </main>

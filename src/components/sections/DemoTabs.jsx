@@ -24,11 +24,11 @@ export function DemoTabs() {
           {(demo) => (
             <div className="grid gap-x-12 gap-y-7 lg:grid-cols-12">
               <div className="lg:order-2 lg:col-span-3">
-                <h3 className="text-title">{demo.name}</h3>
+                <h3 className="text-title">{demo.title}</h3>
                 <p className="mt-4 text-slate">{demo.text}</p>
                 <TextLink to="/demos" className="mt-6 inline-block max-lg:hidden">{t("Voir toutes les démos", "See all the demos")}</TextLink>
               </div>
-              <DemoStage demo={demo} name={demo.name} className="min-w-0 lg:col-span-9" />
+              <DemoStage demo={demo} title={demo.title} className="min-w-0 lg:col-span-9" />
             </div>
           )}
         </Tabs>

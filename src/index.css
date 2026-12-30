@@ -591,6 +591,10 @@
 .scene-wipe { animation: scene-wipe 0.8s cubic-bezier(0.65, 0, 0.35, 1) backwards; }
 [data-held="true"] :is(.scene-rise, .scene-drop, .scene-settle, .scene-wipe) { animation-play-state: paused; }
 
+/* Hides the name and the logo of a sample product. Em: the blur follows the size of the text. */
+span.demo-blur { display: inline-block; }
+.demo-blur { filter: blur(0.32em); user-select: none; pointer-events: none; }
+
 .map-dot { animation: map-dot 0.7s ease-out backwards; transform-box: fill-box; transform-origin: center; }
 .map-ring { animation: map-ring 3s ease-out infinite; }
 .page-in { animation: page-in 0.35s ease-out; }
