@@ -33,7 +33,7 @@ export const team = [
   {
     id: "sadikh",
     name: "Seydina Aboubacar Sadikh Bathily",
-    role: "Développeur full-stack",
+    role: "AI Engineer | Développeur",
     image: sadikh,
     frame: { ratio: 563 / 647, cx: 0.503, top: 0.003, chin: 0.472 },
     quote:
@@ -86,7 +86,7 @@ export const team = [
   {
     id: "ousseynou",
     name: "Ousseynou Ndiaye",
-    role: "Full-stack et motion designer",
+    role: "Développeur logiciel | Data & IA",
     image: ousseynou,
     frame: { ratio: 890 / 1008, cx: 0.481, top: 0.199, chin: 0.716 },
     quote:
