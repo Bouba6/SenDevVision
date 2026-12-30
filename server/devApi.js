@@ -7,7 +7,7 @@ export function devApi() {
     apply: "serve",
     configureServer(server) {
       const env = loadEnv("development", server.config.root, "");
-      if (env.ADMIN_PASSWORD) process.env.ADMIN_PASSWORD ??= env.ADMIN_PASSWORD;
+      for (const name of ["ADMIN_PASSWORD", "BREVO_API_KEY"]) if (env[name]) process.env[name] ??= env[name];
       server.middlewares.use(async (req, res, next) => {
         const route = /^\/api\/([a-z]+)(?:\?|$)/.exec(req.url)?.[1];
         if (!route) return next();

@@ -13,8 +13,6 @@ export default defineConfig({
     sitePages(),
   ],
   base: '/',
-  // These names end up in the public code of the site. The Web3Forms key is public by design.
-  envPrefix: ['VITE_', 'WEB3_FORMS_API_KEY'],
   resolve: {
     alias: {
       '@': fileURLToPath(new URL('./src', import.meta.url)),

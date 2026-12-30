@@ -8,7 +8,7 @@ const parts = {
   fr: [
     {
       title: "Quand vous nous écrivez",
-      body: "Le formulaire de contact nous transmet votre nom, votre e-mail, votre téléphone, le service choisi et votre message. Ils servent uniquement à vous répondre. L'envoi passe par le service Web3Forms, qui nous les remet par e-mail.",
+      body: "Le formulaire de contact nous transmet votre nom, votre e-mail, votre téléphone, le service choisi et votre message. Ils servent uniquement à vous répondre. L'envoi passe par le service Brevo, qui nous les remet par e-mail et vous envoie une confirmation.",
     },
     {
       title: "La mesure d'audience",
@@ -34,7 +34,7 @@ const parts = {
   en: [
     {
       title: "When you write to us",
-      body: "The contact form sends us your name, email, phone number, chosen service and message. They are only used to reply to you. The form is sent through Web3Forms, which delivers it to us by email.",
+      body: "The contact form sends us your name, email, phone number, chosen service and message. They are only used to reply to you. The form is sent through Brevo, which delivers it to us by email and sends you a confirmation.",
     },
     {
       title: "Audience measurement",
@@ -73,7 +73,7 @@ export default function PrivacyPage() {
           </div>
         ))}
       </div>
-      <p className="mt-6 text-[0.9375rem] text-slate">{t("Dernière mise à jour : 28 décembre 2026.", "Last updated: 28 December 2026.")}</p>
+      <p className="mt-6 text-[0.9375rem] text-slate">{t("Dernière mise à jour : 29 décembre 2026.", "Last updated: 29 December 2026.")}</p>
     </section>
   );
 }

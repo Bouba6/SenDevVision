@@ -5,22 +5,11 @@ import { LoaderCircle } from "lucide-react";
 import { Button } from "@/components/ui/Button";
 import { Field } from "@/components/ui/Field";
 import { Select } from "@/components/ui/Select";
-import { emptyForm, maxLengths, sendContactForm, suggestEmail, validateField, validateForm } from "@/lib/contactForm";
+import { emptyForm, maxLengths, sendContactForm, services, suggestEmail, validateField, validateForm } from "@/lib/contactForm";
 import { trackEvent } from "@/lib/analytics";
 import { useLanguage } from "@/lib/language";
 
-/* The team always receives the French name. The English one is only shown. */
-const englishServices = {
-  "Développement Web": "Web Development",
-  "Applications Mobiles": "Mobile Apps",
-  "Solutions Sur Mesure": "Custom Solutions",
-  "Data et IA": "Data and AI",
-  "Déploiement Cloud": "Cloud Deployment",
-  "Consulting IT": "IT Consulting",
-  "Maintenance & Support": "Maintenance & Support",
-  "Autre": "Other",
-};
-const serviceOptions = Object.keys(englishServices);
+const serviceOptions = Object.keys(services);
 
 /* By name of error, see validateField. */
 const errorTexts = {
@@ -68,9 +57,9 @@ export function ContactForm() {
 
     setStatus("sending");
     try {
-      const data = await sendContactForm(form.current);
+      const data = await sendContactForm(form.current, language);
       if (!data.success) {
-        toast.error(data.message || failure);
+        toast.error(failure);
         setStatus("idle");
         return;
       }
@@ -124,7 +113,7 @@ export function ContactForm() {
 
   return (
     <form ref={form} onSubmit={handleSubmit} noValidate>
-      {/* Trap for robots: Web3Forms drops any message where this box is ticked. */}
+      {/* Trap for robots: api/contact.js drops any message where this box is ticked. */}
       <input type="checkbox" name="botcheck" className="hidden" tabIndex={-1} autoComplete="off" aria-hidden="true" />
       <h2 className="text-[1.75rem] leading-tight tracking-tight">{t("Décrivez votre projet", "Describe your project")}</h2>
       <p className="mt-2 text-slate">{t("Plus vous nous en dites, mieux nous pouvons vous aider.", "The more you tell us, the better we can help.")}</p>
@@ -132,7 +121,7 @@ export function ContactForm() {
         <Field label={t("Nom complet", "Full name")} placeholder={t("Votre nom", "Your name")} autoComplete="name" {...field("name")} />
         <Field label={t("E-mail", "Email")} type="email" placeholder={t("votre@email.com", "you@email.com")} autoComplete="email" hint={emailHint} {...field("email")} />
         <Field label={t("Téléphone", "Phone")} type="tel" placeholder="+221 77 123 45 67" autoComplete="tel" {...field("phone")} />
-        <Select label={t("Service souhaité", "Service needed")} placeholder={t("Sélectionnez un service", "Select a service")} options={serviceOptions} labels={language === "en" ? englishServices : undefined} {...field("service")} />
+        <Select label={t("Service souhaité", "Service needed")} placeholder={t("Sélectionnez un service", "Select a service")} options={serviceOptions} labels={language === "en" ? services : undefined} {...field("service")} />
         <div className="sm:col-span-2">
           <Field
             as="textarea"
