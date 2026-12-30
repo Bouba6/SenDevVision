@@ -173,7 +173,7 @@ export default function ServiceDetailPage() {
           <div className="shell">
             <h2 className="text-title mb-10">{t("À essayer tout de suite", "Try it right now")}</h2>
             <div className={cn("grid gap-x-10 gap-y-14", examples.length > 1 && "lg:grid-cols-2")}>
-              {examples.map((demo) => <DemoStage key={demo.id} demo={demo} name={demo.name} className="min-w-0" />)}
+              {examples.map((demo) => <DemoStage key={demo.id} demo={demo} title={demo.title} className="min-w-0" />)}
             </div>
           </div>
         </section>

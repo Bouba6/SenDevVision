@@ -23,7 +23,7 @@ export default function DemosPage() {
       </section>
       <ul className="space-y-[clamp(4rem,9vw,8rem)] pb-[clamp(4rem,8.5vw,7.5rem)]">
         {demos.map((demo, index) => {
-          const { title, name, text } = texts[index];
+          const { title, text } = texts[index];
           const service = services.find(({ id }) => id === demo.service);
           return (
             <li key={demo.id} className="shell">
@@ -37,7 +37,7 @@ export default function DemosPage() {
                   </p>
                 </div>
               </div>
-              <DemoStage demo={demo} name={name} className={cn(index === 1 && "lg:ml-[8%]", index === 0 && "lg:mr-[8%]")} />
+              <DemoStage demo={demo} title={title} className={cn(index === 1 && "lg:ml-[8%]", index === 0 && "lg:mr-[8%]")} />
             </li>
           );
         })}

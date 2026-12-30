@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { existsSync, readFileSync } from "node:fs";
+import { existsSync, readFileSync, readdirSync } from "node:fs";
 import { test } from "node:test";
 import { readable } from "../server/pageText.js";
 import { pageHtml, sitemap } from "../server/sitePages.js";
@@ -31,6 +31,12 @@ test("chaque démo a ses textes, sa page et son application", () => {
   const ids = [...readFileSync(new URL("../src/demos/index.js", import.meta.url), "utf8").matchAll(/\{ id: "([\w-]+)"/g)].map(([, id]) => id);
   assert.deepEqual(ids, demoIds);
   for (const id of demoIds) assert.ok(findPage(`/demo/${id}`), id);
+});
+
+test("les noms des produits d'exemple ne sont écrits nulle part", () => {
+  const src = new URL("../src/", import.meta.url);
+  for (const file of readdirSync(src, { recursive: true }).filter((name) => /\.(jsx?|css)$/.test(name)))
+    assert.doesNotMatch(readFileSync(new URL(file, src), "utf8"), /Grenier|Monrang|[Bb]ol [Bb]i\b|Le Ponton/, file);
 });
 
 test("la page construite porte ses textes, et l'admin reste hors de Google", () => {

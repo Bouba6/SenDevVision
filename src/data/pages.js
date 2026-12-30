@@ -49,9 +49,9 @@ export const pages = [
   },
   ...demoIds.map((id, index) => ({
     path: `/demo/${id}`,
-    title: `${demos[index].name}, démo : ${demos[index].title.toLowerCase()} | ${brand}`,
+    title: `Démo : ${demos[index].title.toLowerCase()} | ${brand}`,
     description: demos[index].text,
-    en: { title: `${englishDemos[index].name}, demo: ${englishDemos[index].title.toLowerCase()} | ${brand}`, description: englishDemos[index].text },
+    en: { title: `Demo: ${englishDemos[index].title.toLowerCase()} | ${brand}`, description: englishDemos[index].text },
   })),
   {
     path: "/apropos",

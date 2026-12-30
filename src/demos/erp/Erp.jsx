@@ -64,7 +64,7 @@ export default function Erp({ auto = false }) {
     <div className="erp">
       <div className={`erp-app at-${state.view}`}>
         <aside className="erp-side">
-          <p className="erp-brand"><i aria-hidden="true"><b /><b /><b /></i><span>Grenier<small>{t("Dépôt de Colobane", "Colobane warehouse")}</small></span></p>
+          <p className="erp-brand"><i className="demo-blur" aria-hidden="true"><b /><b /><b /></i><span><span className="demo-blur" aria-hidden="true">Produit</span><small>{t("Dépôt de Colobane", "Colobane warehouse")}</small></span></p>
           <button type="button" className="erp-find" onClick={() => setFinding(true)}><Search aria-hidden="true" /><span>{t("Chercher", "Search")}</span><kbd><Command aria-hidden="true" />K</kbd></button>
           <nav aria-label={t("Écrans", "Screens")}>
             {nav.map(([id, Icon, label, count]) => (
