@@ -1,6 +1,7 @@
 export const navItems = [
   { label: "Accueil", to: "/accueil" },
   { label: "Services", to: "/services" },
+  { label: "Démos", to: "/demos" },
   { label: "À propos", to: "/apropos" },
   { label: "Contact", to: "/contact" },
 ];

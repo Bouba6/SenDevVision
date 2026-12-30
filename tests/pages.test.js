@@ -3,7 +3,8 @@ import { existsSync, readFileSync } from "node:fs";
 import { test } from "node:test";
 import { readable } from "../server/pageText.js";
 import { pageHtml, sitemap } from "../server/sitePages.js";
-import { findPage, pages, siteUrl } from "../src/data/pages.js";
+import { demos } from "../src/data/content.js";
+import { demoIds, findPage, pages, siteUrl } from "../src/data/pages.js";
 import { logo, logoSymbol, navItems } from "../src/data/site.js";
 
 const index = readFileSync(new URL("../index.html", import.meta.url), "utf8");
@@ -22,6 +23,14 @@ test("chaque lien du menu a sa page, et l'accueil n'a qu'une adresse officielle"
   assert.equal(findPage("/accueil").path, "/");
   assert.equal(findPage("/services/").path, "/services");
   assert.equal(findPage("/inconnue"), undefined);
+});
+
+test("chaque démo a ses textes, sa page et son application", () => {
+  assert.equal(demoIds.length, demos.length);
+  /* Lu comme du texte : le fichier importe des composants. */
+  const ids = [...readFileSync(new URL("../src/demos/index.js", import.meta.url), "utf8").matchAll(/\{ id: "([\w-]+)"/g)].map(([, id]) => id);
+  assert.deepEqual(ids, demoIds);
+  for (const id of demoIds) assert.ok(findPage(`/demo/${id}`), id);
 });
 
 test("la page construite porte ses textes, et l'admin reste hors de Google", () => {

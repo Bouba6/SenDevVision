@@ -2,6 +2,7 @@
 export const navLabels = {
   "/accueil": "Home",
   "/services": "Services",
+  "/demos": "Demos",
   "/apropos": "About",
   "/contact": "Contact",
 };

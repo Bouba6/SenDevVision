@@ -1,5 +1,7 @@
 import { services as englishServices } from "./en/services.js";
 import { services } from "./services.js";
+import { demos } from "./content.js";
+import { demos as englishDemos } from "./en/content.js";
 
 /*
  * What Google and shared links show for each address. Read by the site and, at build time, by
@@ -7,6 +9,9 @@ import { services } from "./services.js";
  */
 export const siteUrl = "https://sendevvision.com";
 const brand = "SenDev Vision";
+
+/* Same order as `demos` in content.js. */
+export const demoIds = ["gestion", "rendez-vous", "livraison", "lodge"];
 
 export const pages = [
   {
@@ -32,6 +37,21 @@ export const pages = [
     title: `${title} à Dakar | ${brand}`,
     description,
     en: { title: `${englishServices[id].title} in Dakar | ${brand}`, description: englishServices[id].description },
+  })),
+  {
+    path: "/demos",
+    title: `Démos : quatre applications à essayer | ${brand}`,
+    description: "Un logiciel de gestion, un service de rendez-vous, une application mobile et un site web à essayer tout de suite, sans compte. Conçus par SenDev Vision, à Dakar.",
+    en: {
+      title: `Demos: four apps to try | ${brand}`,
+      description: "Business software, an online booking service, a mobile app and a website to try right away, no account needed. Made by SenDev Vision in Dakar.",
+    },
+  },
+  ...demoIds.map((id, index) => ({
+    path: `/demo/${id}`,
+    title: `${demos[index].name}, démo : ${demos[index].title.toLowerCase()} | ${brand}`,
+    description: demos[index].text,
+    en: { title: `${englishDemos[index].name}, demo: ${englishDemos[index].title.toLowerCase()} | ${brand}`, description: englishDemos[index].text },
   })),
   {
     path: "/apropos",

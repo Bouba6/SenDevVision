@@ -11,7 +11,13 @@
     "preview": "vite preview"
   },
   "dependencies": {
+    "@fontsource-variable/figtree": "^6.0.0",
+    "@fontsource-variable/geist": "^6.0.1",
     "@fontsource-variable/host-grotesk": "^6.0.0",
+    "@fontsource-variable/jost": "^6.0.0",
+    "@fontsource-variable/ojuju": "^6.0.1",
+    "@fontsource-variable/onest": "^6.0.1",
+    "@fontsource/gilda-display": "^6.0.1",
     "@fontsource/playfair-display": "^6.0.1",
     "@tailwindcss/vite": "^4.1.10",
     "@vercel/blob": "^3.0.1",
